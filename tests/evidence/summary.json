@@ -1,0 +1,86 @@
+{
+  "result": "pass",
+  "mode": "--full",
+  "generatedAt": "2026-12-16T02:10:01.677796+00:00",
+  "steps": [
+    {
+      "name": "static",
+      "command": "bash -c for f in public/js/*.js server/server.mjs tests/e2e.test.mjs tests/e2e-helpers.mjs; do node --check \"$f\" || exit 1; done",
+      "exitCode": 0,
+      "log": "tests/evidence/static.log"
+    },
+    {
+      "name": "tests",
+      "command": "npm test",
+      "exitCode": 0,
+      "log": "tests/evidence/tests.log"
+    },
+    {
+      "name": "e2e",
+      "command": "node tests/e2e.test.mjs",
+      "exitCode": 0,
+      "log": "tests/evidence/e2e.log"
+    }
+  ],
+  "e2e": {
+    "result": "pass",
+    "generatedAt": "2026-12-16T02:10:00.338Z",
+    "baseUrl": "http://127.0.0.1:4399",
+    "browser": "Chrome via Playwright",
+    "viewports": [
+      "1280x720",
+      "1440x900",
+      "1920x1080"
+    ],
+    "serverModes": {
+      "simulation": true,
+      "deepseek": false,
+      "nativeClaude": false
+    },
+    "durationMs": 63089,
+    "results": [
+      {
+        "name": "first run: onboarding \u2192 ch00 six stages \u2192 reload \u2192 ch01",
+        "status": "pass",
+        "ms": 10263
+      },
+      {
+        "name": "hints, solution, local tutor, and secure API boundary",
+        "status": "pass",
+        "ms": 1814
+      },
+      {
+        "name": "all ten chapters: every stage completes in a real browser",
+        "status": "pass",
+        "ms": 42923
+      },
+      {
+        "name": "library, glossary, sources, and 3 viewports",
+        "status": "pass",
+        "ms": 3751
+      },
+      {
+        "name": "settings mode switch, no-key boundary, progress export, and reset",
+        "status": "pass",
+        "ms": 1085
+      },
+      {
+        "name": "no external network requests",
+        "status": "pass"
+      },
+      {
+        "name": "no console/page errors",
+        "status": "pass"
+      },
+      {
+        "name": "no successful AI tutor API calls during no-key run",
+        "status": "pass",
+        "note": "Only refused local probes (400/503) were observed."
+      }
+    ],
+    "externalRequests": [],
+    "consoleErrors": [],
+    "tutorResponses": []
+  },
+  "note": "Evidence contains only outputs of commands actually run by scripts/verify.sh."
+}

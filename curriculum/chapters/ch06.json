@@ -1,0 +1,344 @@
+{
+  "id": "ch06",
+  "number": "06",
+  "title": "Multi-Agent Architecture",
+  "subtitle": "Too Many Captains on the Bridge",
+  "mechanism": "AI Mission Control",
+  "mechanismBlurb": "Compare single-agent and multi-agent designs against quality, latency, cost, and dependency constraints.",
+  "mechanismTags": ["Architecture Comparison", "Simulation", "Resource Tradeoffs"],
+  "skills": ["multi_agent", "evaluation"],
+  "prerequisites": ["ch05"],
+  "difficulty": "Architect",
+  "minutes": 35,
+  "client": "Sasha Miller — Pinecrest Emergency Network (fictional)",
+  "objectives": [
+    "Explain orchestrator, worker, parallel execution, task decomposition, coordination cost, and failure propagation.",
+    "Choose a single agent or multi-agent design based on the task's shape and explicit limits.",
+    "Explain why more agents can be slower, more expensive, and less reliable.",
+    "Recognize when a fixed workflow is enough."
+  ],
+  "learnOutcomes": [
+    "Multi-agent design vocabulary and tradeoffs",
+    "Architecture comparison before commitment"
+  ],
+  "provenance": {
+    "summary": "The decomposition and production multi-agent patterns come from cwc-workshops agent-decomposition and production-ready-agent, supplemented by Anthropic Cookbooks orchestrator/worker patterns. The game's comparison numbers are invented simulations.",
+    "refs": [
+      {
+        "source": "cwc",
+        "officialTitle": "StockPilot — Compose multi-agent systems with Skills and MCP",
+        "path": "agent-decomposition/README.md",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/agent-decomposition/README.md",
+        "points": ["Decompose an overgrown agent", "Skills + code execution + a well-placed subagent", "Run evals after each change"],
+        "official": "The workshop decomposes a legacy inventory agent and measures improvements with evals.",
+        "adaptation": "The game asks the learner to compare architectures before committing; numeric outcomes are simplified teaching assumptions.",
+        "supplement": "Coordination cost and failure propagation are explicit beginner notes."
+      },
+      {
+        "source": "cwc",
+        "officialTitle": "Deal Desk — Claude Managed Agents workshop",
+        "path": "production-ready-agent/README.md",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/production-ready-agent/README.md",
+        "points": ["Coordinator delegates to four research sub-agents in parallel", "Gated tool calls", "Graded investment thesis"],
+        "official": "The workshop shows a real multi-agent coordinator/worker topology with MCP and approval gates.",
+        "adaptation": "The game's architecture cards show the shape but do not call Managed Agents.", 
+        "supplement": "The game adds failure propagation and 'do not use multi-agent by default' discipline."
+      },
+      {
+        "source": "cookbooks",
+        "officialTitle": "Building Effective Agents — orchestrator/workers and latency patterns",
+        "path": "patterns/agents/README.md",
+        "url": "https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/README.md",
+        "points": ["Prompt chaining and routing", "Orchestrator-subagents", "Multi-agent teams under latency pressure and budgets"],
+        "official": "The cookbook contains reference notebooks for common workflow and multi-agent patterns.",
+        "adaptation": "The game uses the pattern names and tradeoff questions, not the notebooks' code.",
+        "supplement": "All simulated numbers and task cases are original."
+      }
+    ]
+  },
+  "art": {
+    "accent": "#983E32",
+    "scene": "mission",
+    "character": "sasha",
+    "mood": "decisive"
+  },
+  "story": {
+    "title": "Too Many Captains on the Bridge",
+    "premise": "An emergency network wants to add three agents to every request. The team does not know whether the work is actually decomposable.",
+    "panels": [
+      {
+        "art": "mission",
+        "caption": "Pinecrest Emergency Network · fictional operations floor",
+        "speaker": "Sasha",
+        "role": "Operations lead",
+        "line": "供应商说多 Agent 一定更强。结果只是回答一个常见流程问题，也拆成了三个 worker，成本翻倍、延迟变长，还开始互相矛盾。",
+        "aside": "Multi-Agent（多智能体）is not a higher difficulty setting. It is a different architecture with new costs."
+      },
+      {
+        "art": "studio",
+        "caption": "Mission control board",
+        "speaker": "Dr. Ward",
+        "role": "Senior engineer",
+        "line": "先问任务能不能独立分解。能并行，才可能更快；必须顺序依赖，拆开只会让错传得更远。",
+        "aside": "Orchestrator（编排器）coordinates; Worker Agent（工作智能体）does a scoped task. Coordination itself costs tokens and time."
+      },
+      {
+        "art": "bench",
+        "caption": "Kilo shows two paths",
+        "speaker": "Kilo",
+        "role": "Bench bot",
+        "line": "Single: one trace, simple retries. Multi: more parallel workers, more interfaces, more ways to fail.",
+        "aside": "More agents can reduce latency only for truly independent work; otherwise the merge step and duplicated context add overhead."
+      },
+      {
+        "art": "mission",
+        "caption": "Mission brief",
+        "speaker": "Sasha",
+        "role": "Operations lead",
+        "line": "给我一套决策流程：哪些任务值得并行，哪些应该由一个 Agent 完成，以及如何用模拟证明选择。",
+        "aside": "Your deliverable: architecture choices for different task shapes with evidence."
+      }
+    ]
+  },
+  "learn": {
+    "title": "When to Split — and When Not To",
+    "bridge": "多 Agent 的价值来自“可分离的工作”。如果任务不可分离，协调成本会变成净损失。",
+    "conceptIds": ["multi-agent", "orchestrator", "worker-agent", "parallel-execution", "task-decomposition", "coordination-cost", "failure-propagation"],
+    "interactive": {
+      "type": "archMini",
+      "title": "Two Architectures, One Task",
+      "instruction": "Toggle the architecture and run the simulated comparison. Both outcomes are fictional forecasts.",
+      "task": "Analyze three independent service logs and return a simple incident summary.",
+      "single": { "quality": 78, "cost": 4, "latency": 9, "risk": "low", "note": "One agent reads all three logs; it is slow and has limited quality on this mix." },
+      "multi": { "quality": 92, "cost": 12, "latency": 4, "risk": "medium", "note": "Three workers read independently, then an orchestrator merges. Faster and higher quality, with more cost and a new merge failure risk." },
+      "constraints": { "qualityMin": 85, "latencyMax": 6, "budget": 15 }
+    },
+    "comparison": {
+      "bad": {
+        "title": "Split everything",
+        "code": "orchestrator → agent for billing\n              → agent for billing\n              → agent for billing\n# same answer, three times the bill",
+        "note": "Duplicated work, no clear interface, and errors propagate upward."
+      },
+      "good": {
+        "title": "Split only independent work",
+        "code": "if tasks_are_independent and gain > coordination_cost:\n    delegate(tasks, scoped_workers, interfaces)\nelse:\n    use_one_agent()",
+        "note": "Test the architecture. Compare quality, latency, cost, and failure modes."
+      }
+    },
+    "keyTakeaways": [
+      "Decompose only when tasks are genuinely separable and the benefit is measured.",
+      "Parallel workers can cut latency, but merging has a cost and can hide disagreements.",
+      "Failure in one worker must not silently become a confident final answer."
+    ]
+  },
+  "practice": {
+    "id": "ch06-practice",
+    "type": "archCompare",
+    "title": "Pinecrest Architecture Board",
+    "objective": "Choose the architecture that best meets each task's quality, latency, and cost limits.",
+    "why": "Architecture is a decision under constraints, not a style preference.",
+    "steps": [
+      "Read both task briefs and their targets.",
+      "Choose Single or Multi for each task.",
+      "Run the simulated comparison.",
+      "Read the outcomes for both architectures and adjust if needed."
+    ],
+    "completion": "Both architecture choices are the better fit for their stated constraints.",
+    "difficulty": "Guided",
+    "skills": ["multi_agent", "evaluation"],
+    "hints": [
+      "The first task is one short report. Extra workers add cost without a clear quality gain.",
+      "The second task has three independent regions. Check whether a single agent can meet the quality and latency targets.",
+      "Compare the selected architecture against all constraints, not just quality.",
+      "Task 1: Single. Task 2: Multi. One is cheaper; the other is needed to meet quality and latency."
+    ],
+    "solution": "Task 1 (single incident report) → Single. Task 2 (three independent regional logs) → Multi-agent. The multi-agent design only wins because the task is parallel and the single agent misses the quality/latency targets.",
+    "data": {
+      "scenario": "Pinecrest Emergency Network (fictional) · architecture comparison drill",
+      "tasks": [
+        {
+          "id": "p1",
+          "title": "Brief one incident report",
+          "brief": "Summarize one 2-page after-action report for a manager who needs the top three lessons. The same writer can do it in one pass.",
+          "target": { "minQuality": 80, "maxLatency": 3, "maxCost": 5 },
+          "single": { "quality": 85, "cost": 2, "latency": 2, "risk": "low", "note": "One coherent trace; cheap and fast." },
+          "multi": { "quality": 87, "cost": 7, "latency": 4, "risk": "medium", "note": "Slightly higher quality, but over latency and cost limits; a second trace adds little." },
+          "best": "single",
+          "why": "The task is small and sequential. Multi-agent adds cost and latency without enough gain."
+        },
+        {
+          "id": "p2",
+          "title": "Three regional outage analyses",
+          "brief": "Analyze three independent regional outage logs, each with different local metadata, and return a combined brief. You have a quality floor and a six-hour deadline.",
+          "target": { "minQuality": 88, "maxLatency": 6, "maxCost": 12 },
+          "single": { "quality": 80, "cost": 4, "latency": 10, "risk": "medium", "note": "One agent tries all regions; it misses the quality and latency targets." },
+          "multi": { "quality": 91, "cost": 9, "latency": 4, "risk": "medium", "note": "Three parallel region workers plus a coordinator; meets all targets, with merge risk." },
+          "best": "multi",
+          "why": "The work is independent and parallel; the single agent cannot meet the quality and latency limits. Keep the merge trace and test the workers."
+        }
+      ]
+    }
+  },
+  "challenge": {
+    "id": "ch06-challenge",
+    "type": "archCompare",
+    "title": "Mercer Rail Mission Control",
+    "objective": "Plan four different tasks under budgets, deadlines, and safety constraints.",
+    "why": "Different task shapes need different architectures. This scenario is new and includes sequential work that should not be split.",
+    "steps": [
+      "Read each of the four mission briefs.",
+      "Choose Single or Multi for each.",
+      "Run the simulated mission.",
+      "Use the cost, latency, quality, and risk results to revise if needed."
+    ],
+    "completion": "All four architecture choices are the better fit under their constraints.",
+    "difficulty": "Independent",
+    "skills": ["multi_agent", "evaluation"],
+    "hints": [
+      "A sequential database change is not parallel work; splitting can duplicate side effects.",
+      "Look for tasks with independent data and specialist needs; those are the multi-agent candidates.",
+      "Check every target: one option can be better on quality but over cost.",
+      "Two tasks favor single (brief checklist, sequential migration), two favor multi (independent inspections, four independent notices)."
+    ],
+    "solution": "1) Single for the known checklist. 2) Multi for four independent inspection reports. 3) Single for the sequential migration with rollback. 4) Multi for four independent notices needing different specialists.",
+    "data": {
+      "scenario": "Mercer Rail Operations (fictional) · mission control planning board",
+      "tasks": [
+        {
+          "id": "m1",
+          "title": "One known compliance checklist",
+          "brief": "Fill a fixed 12-item checklist for one known route. The steps are stable.",
+          "target": { "minQuality": 85, "maxLatency": 3, "maxCost": 4 },
+          "single": { "quality": 90, "cost": 2, "latency": 2, "risk": "low", "note": "A fixed workflow/one agent fits the stable steps." },
+          "multi": { "quality": 91, "cost": 7, "latency": 4, "risk": "medium", "note": "Extra coordination adds cost and latency, and risks inconsistent checklist items." },
+          "best": "single",
+          "why": "The task is stable and sequential; use one agent or a workflow."
+        },
+        {
+          "id": "m2",
+          "title": "Four independent inspection reports",
+          "brief": "Four depots send independent inspection reports with different safety metadata. Each needs a specialist rubric and they all need a merged review by the deadline.",
+          "target": { "minQuality": 90, "maxLatency": 8, "maxCost": 14 },
+          "single": { "quality": 84, "cost": 5, "latency": 14, "risk": "medium", "note": "Too slow and weak on the combined specialist rubric." },
+          "multi": { "quality": 93, "cost": 12, "latency": 6, "risk": "medium", "note": "Parallel depot workers plus an orchestrator; meets the targets, with a merge-review risk." },
+          "best": "multi",
+          "why": "Independent work, specialist needs, and a deadline make parallel decomposition valuable. Keep a merge check."
+        },
+        {
+          "id": "m3",
+          "title": "Sequential database migration",
+          "brief": "Apply a schema migration in order, verify each step, then roll back if any step fails. A single misordered write is dangerous.",
+          "target": { "minQuality": 90, "maxLatency": 10, "maxCost": 6 },
+          "single": { "quality": 93, "cost": 3, "latency": 6, "risk": "low", "note": "One trace with explicit checkpoints and rollback." },
+          "multi": { "quality": 92, "cost": 8, "latency": 9, "risk": "high", "note": "Parallel workers can double-apply side effects or ignore ordering; exceeds cost limit." },
+          "best": "single",
+          "why": "The work is ordered with shared state. Parallelism adds high failure propagation and duplicate side-effect risk."
+        },
+        {
+          "id": "m4",
+          "title": "Four independent customer notices",
+          "brief": "Draft four separate route-change notices: one for accessibility services, one for freight customers, one for school groups, one for local community liaisons. Each uses an independent data source and rubric.",
+          "target": { "minQuality": 88, "maxLatency": 7, "maxCost": 11 },
+          "single": { "quality": 82, "cost": 4, "latency": 12, "risk": "medium", "note": "Misses quality and latency; too much context switching for one agent." },
+          "multi": { "quality": 90, "cost": 9, "latency": 5, "risk": "medium", "note": "Specialist workers in parallel; a coordinator must check consistent claims." },
+          "best": "multi",
+          "why": "Different specialist voices for independent notices. Parallelism meets the deadline; monitor the consistency check."
+        }
+      ]
+    }
+  },
+  "lab": {
+    "id": "ch06",
+    "title": "Lab 06 · Mission Control Simulator",
+    "objective": "Run a local Python model of single-agent vs multi-agent execution and see how worker count, dependency, and coordination affect cost and reliability.",
+    "reference": {
+      "source": "cwc",
+      "originalTitle": "StockPilot — Compose multi-agent systems with evals",
+      "path": "agent-decomposition/README.md",
+      "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/agent-decomposition/README.md",
+      "license": "Apache-2.0"
+    },
+    "requirements": [
+      "Python 3.8+ for the local simulation.",
+      "No API key for the simulation.",
+      "The original workshop requires Managed Agents access, the ant CLI, Python/uv, and a live Anthropic key."
+    ],
+    "codePath": "sources/cwc-workshops/agent-decomposition/README.md",
+    "keyCode": [
+      {
+        "label": "Why the flow graph matters",
+        "code": "# ideal for independent tasks:\nfor worker in workers:\n    result = worker.run(scoped_task)\nmerge(results)\n# add an explicit merge and failure check; workers are not automatically correct",
+        "note": "The official workshop turns a 402-line prompt into Skills, code execution, and a well-placed subagent, with evals after each change."
+      }
+    ],
+    "modifiableParams": [
+      { "name": "architecture", "change": "Compare single and multi for the same task count." },
+      { "name": "tasks", "change": "Increase independent tasks; multi-agent latency may improve, but cost rises." },
+      { "name": "dependencies", "change": "Set true for sequential work and watch failure propagation increase." },
+      { "name": "workers", "change": "Too many workers add coordination overhead without added work." }
+    ],
+    "expectedOutput": [
+      "A JSON comparison with estimated quality, cost, latency, coordination overhead, and risk.",
+      "A recommendation for the given task shape and limits.",
+      "ok: true only when the selected architecture clears the simulation's quality and latency constraints."
+    ],
+    "commonErrors": [
+      { "error": "Multi looks better only by quality.", "fix": "Check cost and latency; more agents often trade higher cost for modest quality." },
+      { "error": "dependencies true makes multi perform worse.", "fix": "That is the intended lesson. Do not split tightly ordered work." },
+      { "error": "The simulation recommends no architecture.", "fix": "Relax a target or choose single; data is fictional." }
+    ],
+    "validation": [
+      "Run single defaults and confirm simulated: true.",
+      "Switch to multi with dependencies true and observe the risk warning.",
+      "Find one configuration that passes the targets and read why."
+    ],
+    "simulation": {
+      "label": "Local Python simulation · not a real multi-agent run",
+      "description": "labs/ch06/simulate.py uses deterministic formulas for this lesson. Coordination overhead and risk are illustrative, not measured from real agents.",
+      "params": [
+        { "name": "architecture", "label": "Architecture", "type": "select", "options": [ { "value": "single", "label": "Single agent" }, { "value": "multi", "label": "Orchestrator + workers" } ], "default": "single" },
+        { "name": "tasks", "label": "Independent tasks", "type": "number", "min": 1, "max": 6, "default": 3 },
+        { "name": "workers", "label": "Workers", "type": "number", "min": 1, "max": 6, "default": 3 },
+        { "name": "dependencies", "label": "Tasks have sequential dependencies", "type": "boolean", "default": false },
+        { "name": "max_latency", "label": "Latency target (minutes, simulated)", "type": "number", "min": 1, "max": 30, "default": 8 }
+      ]
+    },
+    "native": {
+      "status": "native_claude_only",
+      "title": "Optional original: StockPilot (Claude Managed Agents)",
+      "requires": ["Managed Agents access", "ant CLI", "uv", "Anthropic API key", "Python 3.10+"],
+      "command": "cd sources/cwc-workshops/agent-decomposition && uv sync && uv run evals --agent before",
+      "boundary": "The original uses Claude Managed Agents, deployed agents, and live evals. It cannot be run by DeepSeek. The local simulation only teaches the coordination tradeoffs.",
+      "notPortable": ["Managed Agents deployment", "ant CLI agent/environment IDs", "live Claude evals", "server-side Skills/runtime"]
+    }
+  },
+  "review": {
+    "title": "Shift Debrief · 06",
+    "reflectionPrompts": [
+      "Which task would you never parallelize? Why?",
+      "What must an orchestrator check before trusting a worker result?"
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "r06-1",
+        "prompt": "When is a multi-agent design a reasonable investment?",
+        "options": [
+          { "id": "a", "text": "When independent, specialist work benefits enough on quality or latency to outweigh coordination cost and failure risk.", "correct": true },
+          { "id": "b", "text": "Always, because more agents optimize the answer.", "correct": false },
+          { "id": "c", "text": "For a one-step lookup, to reduce cost.", "correct": false }
+        ],
+        "explanation": "Multi-agent is justified by separable work and measured benefit, not by a general rule."
+      },
+      {
+        "id": "r06-2",
+        "prompt": "What is failure propagation in a multi-agent system?",
+        "options": [
+          { "id": "a", "text": "A worker's error or missing tool result contaminates the orchestrator's final result.", "correct": true },
+          { "id": "b", "text": "Each agent automatically retries forever.", "correct": false },
+          { "id": "c", "text": "Cost decreases when a worker fails.", "correct": false }
+        ],
+        "explanation": "Errors cross agent boundaries. Interfaces, checks, and evidence need design."
+      }
+    ]
+  }
+}

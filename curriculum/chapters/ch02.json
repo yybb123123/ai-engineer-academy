@@ -1,0 +1,480 @@
+{
+  "id": "ch02",
+  "number": "02",
+  "title": "Model Selection",
+  "subtitle": "The Budget That Chose the Wrong Brain",
+  "mechanism": "AI Model Marketplace",
+  "mechanismBlurb": "Trade cost, latency, quality, context, and routing against a client's measurable constraints.",
+  "mechanismTags": ["Resource Management", "Simulated Benchmark", "Model Routing"],
+  "skills": ["model_selection", "evaluation"],
+  "prerequisites": ["ch01"],
+  "difficulty": "Analyst",
+  "minutes": 30,
+  "client": "Priya Nandakumar — Cedar & Finch Legal Aid (fictional)",
+  "objectives": [
+    "Compare models by capability, cost, latency, context window, and task quality.",
+    "Reject a 'biggest is best' shortcut and justify a choice with constraints.",
+    "Explain why model selection must be measured on a representative eval set.",
+    "Decide when routing requests between models is worth the added complexity."
+  ],
+  "learnOutcomes": [
+    "Model capability, cost, latency, context window",
+    "Quality evaluation and model routing"
+  ],
+  "provenance": {
+    "summary": "The quality-per-dollar framing, eval audit discipline, and model/parameter sweep come from cwc-workshops rightmodel. All model names and numbers in the game are fictional simulations, not Anthropic model benchmarks.",
+    "refs": [
+      {
+        "source": "cwc",
+        "officialTitle": "Picking the Right Model — audit and sweep",
+        "path": "rightmodel/.claude/skills/eval-audit-and-sweep/references/sweep.md",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/rightmodel/.claude/skills/eval-audit-and-sweep/references/sweep.md",
+        "points": ["Sweep model/thinking/effort grid", "Measure pass rate, cost, latency", "Compare quality-per-dollar and quality-per-second"],
+        "official": "The workshop's skill describes instrumenting a real eval and producing a recommendation from measured dimensions.",
+        "adaptation": "The game uses a fictional marketplace and deterministic simulated results so no paid API call is required.",
+        "supplement": "Context window, routing, and the 'biggest is not always best' framing are added beginner notes."
+      },
+      {
+        "source": "cwc",
+        "officialTitle": "Picking the Right Model — eval health audit",
+        "path": "rightmodel/.claude/skills/eval-audit-and-sweep/references/audit.md",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/rightmodel/.claude/skills/eval-audit-and-sweep/references/audit.md",
+        "points": ["Audit task set and grader before trusting a sweep", "Distinguish measurement noise from capability", "Report quality alongside cost and latency"],
+        "official": "The audit checklist names pitfalls such as ambiguous tasks, label leakage, and metrics conflation.",
+        "adaptation": "The game turns the checklist into a learner decision at the marketplace; data is illustrative.",
+        "supplement": "No benchmark leaderboards or real prices are copied into the game."
+      }
+    ]
+  },
+  "art": {
+    "accent": "#315B7D",
+    "scene": "market",
+    "character": "priya",
+    "mood": "skeptical"
+  },
+  "story": {
+    "title": "The Budget That Chose the Wrong Brain",
+    "premise": "A legal aid team inherited a 'use the biggest model' rule and blew its monthly budget. Priya needs a defensible choice, not a slogan.",
+    "panels": [
+      {
+        "art": "market",
+        "caption": "Cedar & Finch Legal Aid · fictional grant-writing desk",
+        "speaker": "Priya",
+        "role": "Operations lead",
+        "line": "上个月我们把所有摘要都交给最贵的模型，结果预算提前用完，简单的常见问题回答得却和便宜模型差不多。",
+        "aside": "Cost per 1,000 tasks is part of the decision, not an afterthought."
+      },
+      {
+        "art": "studio",
+        "caption": "Model marketplace board",
+        "speaker": "Dr. Ward",
+        "role": "Senior engineer",
+        "line": "模型不是越大越好。先写下质量底线、预算和延迟上限，再用同一组测试比较。",
+        "aside": "Model Capability（模型能力）must be measured on your task; marketing labels are not enough."
+      },
+      {
+        "art": "bench",
+        "caption": "Kilo displays a price tag",
+        "speaker": "Kilo",
+        "role": "Bench bot",
+        "line": "Warning: all numbers on this board are simulated teaching data. Do not put them in a real budget.",
+        "aside": "This game does not reproduce current Anthropic pricing or benchmark scores."
+      },
+      {
+        "art": "market",
+        "caption": "Mission brief",
+        "speaker": "Priya",
+        "role": "Operations lead",
+        "line": "请为资助申请摘要任务选一个配置，在预算内达到质量要求，并告诉我为什么不该用最大模型。",
+        "aside": "Your deliverable: a configuration with a simulated evaluation result and a tradeoff explanation."
+      }
+    ]
+  },
+  "learn": {
+    "title": "The Three-Way Trade",
+    "bridge": "模型选择不是选“最强”，而是选“在这个任务、这个预算、这个延迟下足够好”。",
+    "conceptIds": ["model-capability", "cost-latency", "context-window", "quality-evaluation", "model-routing"],
+    "interactive": {
+      "type": "tradeoffDials",
+      "title": "Simulated Marketplace",
+      "instruction": "Choose each task below and compare the three fictional profiles. Every number is simulated.",
+      "profiles": [
+        {
+          "id": "fast",
+          "name": "Swift-7 (simulated)",
+          "cost": 45,
+          "latency": 1.2,
+          "quality": 80,
+          "context": 8000,
+          "blurb": "Cheap and quick; weaker on ambiguous multi-step work."
+        },
+        {
+          "id": "balanced",
+          "name": "Balanced-14 (simulated)",
+          "cost": 90,
+          "latency": 2.1,
+          "quality": 88,
+          "context": 32000,
+          "blurb": "The middle option; often enough for mixed assistant tasks."
+        },
+        {
+          "id": "reasoner",
+          "name": "Reasoner-32 (simulated)",
+          "cost": 180,
+          "latency": 4.2,
+          "quality": 95,
+          "context": 64000,
+          "blurb": "Highest measured quality in this sim; high cost and latency."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "faq",
+          "label": "Classify a short FAQ",
+          "qualityNeed": 75,
+          "latencyLimit": 2.0,
+          "budget": 60
+        },
+        {
+          "id": "reconcile",
+          "label": "Reconcile three conflicting policy clauses",
+          "qualityNeed": 92,
+          "latencyLimit": 6.0,
+          "budget": 200
+        }
+      ],
+      "completionNote": "Click both tasks, then continue."
+    },
+    "comparison": {
+      "bad": {
+        "title": "One model for every request",
+        "code": "for task in all_tasks:\n    answer = reasoner.run(task)   # quality first, budget last",
+        "note": "A single expensive default can pass quality while failing cost and latency on simple work."
+      },
+      "good": {
+        "title": "Constraints first, then measure",
+        "code": "for config in configs:\n    result = evaluate(config, eval_set)\n    choose(result if result.meets(quality, cost, latency))",
+        "note": "The decision is testable. Routing can help only if the extra policy itself is worth its complexity."
+      }
+    },
+    "keyTakeaways": [
+      "Bigger context or a bigger model does not automatically mean a better product.",
+      "Report quality together with cost and latency.",
+      "A model choice is provisional until your own eval set confirms it."
+    ]
+  },
+  "practice": {
+    "id": "ch02-practice",
+    "type": "resourceSelect",
+    "title": "Choose the Grant Summarizer",
+    "objective": "Pick a model and settings that satisfy a nonprofit's cost, quality, and latency limits.",
+    "why": "A client's constraints turn a vague 'best model' question into a testable tradeoff.",
+    "steps": [
+      "Read the service-level constraints.",
+      "Select one model card and one option for each setting.",
+      "Run the simulated evaluation.",
+      "Adjust and resubmit until the configuration meets every constraint."
+    ],
+    "completion": "The simulated quality, cost per 1,000 tasks, and latency satisfy all three constraints.",
+    "difficulty": "Guided",
+    "skills": ["model_selection", "evaluation"],
+    "hints": [
+      "Start with the quality floor: 85. The reasoner clears it; the fast model needs help.",
+      "The reasoner costs 180 and takes 4.2s (simulated), above the budget and latency limits.",
+      "Balanced-14 costs 90 and takes 2.1s. Adding a full-context pack raises quality by 2 for +20 cost.",
+      "Balanced + short context + low effort: quality 88, cost 90, latency 2.1 — all constraints pass."
+    ],
+    "solution": "Balanced-14 (simulated) with short context and low reasoning effort. Short+low costs 90/1,000 and passes at 88 quality, 2.1s. Full context or medium effort also pass if the combined cost stays within 120.",
+    "data": {
+      "scenario": "Cedar & Finch Legal Aid (fictional) summarizes grant applications for a small team.",
+      "goal": "Choose a model and settings that keep quality at least 85, cost at most 120 per 1,000 tasks, and latency at most 3.0s.",
+      "constraints": { "budget": 120, "minQuality": 85, "maxLatency": 3.0 },
+      "models": [
+        {
+          "id": "swift",
+          "name": "Swift-7 (simulated)",
+          "cost": 45,
+          "latency": 1.2,
+          "quality": 80,
+          "context": 8000,
+          "detail": "Low cost and latency. This simulated profile struggles with long, nuanced applications."
+        },
+        {
+          "id": "balanced",
+          "name": "Balanced-14 (simulated)",
+          "cost": 90,
+          "latency": 2.1,
+          "quality": 88,
+          "context": 32000,
+          "detail": "Mid-range profile. It already meets the quality floor with a short context pack."
+        },
+        {
+          "id": "reasoner",
+          "name": "Reasoner-32 (simulated)",
+          "cost": 180,
+          "latency": 4.2,
+          "quality": 95,
+          "context": 64000,
+          "detail": "Highest quality here, but cost and latency exceed this client's limits."
+        }
+      ],
+      "settings": [
+        {
+          "id": "context",
+          "label": "Context pack",
+          "options": [
+            {
+              "id": "short",
+              "label": "Short excerpts · 4k",
+              "qualityDelta": 0,
+              "costDelta": 0,
+              "latencyDelta": 0
+            },
+            {
+              "id": "full",
+              "label": "Full application pack · 16k",
+              "qualityDelta": 2,
+              "costDelta": 20,
+              "latencyDelta": 0.2
+            }
+          ]
+        },
+        {
+          "id": "effort",
+          "label": "Reasoning effort",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low",
+              "qualityDelta": 0,
+              "costDelta": 0,
+              "latencyDelta": 0
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "qualityDelta": 2,
+              "costDelta": 15,
+              "latencyDelta": 0.3
+            }
+          ]
+        }
+      ],
+      "passScore": 70,
+      "simulationFootnote": "All costs, latencies, quality points, and profiles are fictional teaching values."
+    }
+  },
+  "challenge": {
+    "id": "ch02-challenge",
+    "type": "resourceSelect",
+    "title": "Clinic Intake Routing",
+    "objective": "Design a routing configuration for a clinic intake assistant with a tighter budget and a quality floor.",
+    "why": "The easy default is no longer enough. You must decide whether routing is worth its complexity and verify the numbers.",
+    "steps": [
+      "Read the clinic's stricter constraints.",
+      "Select a model and all three settings, including routing.",
+      "Run the simulated evaluation.",
+      "Submit a configuration that satisfies every constraint."
+    ],
+    "completion": "The simulated configuration meets budget 85, quality 91, and latency 2.4.",
+    "difficulty": "Independent",
+    "skills": ["model_selection", "evaluation"],
+    "hints": [
+      "The quality floor is 91. Balanced-14 starts at 88; routing adds 2 and a quality setting adds another 2.",
+      "The Reasoner still exceeds the budget even with routing. Try the balanced profile.",
+      "Routing reduces the simulated cost by 20 and latency by 0.2, but it adds a policy that must be tested.",
+      "One passing configuration: Balanced-14 + full context + tiered routing. Cost 80, quality 92, latency 2.1. Medium effort also passes: cost 82, quality 92, latency 2.3."
+    ],
+    "solution": "Use Balanced-14 (simulated) with tiered routing and either the full context pack or medium effort. Do not enable both quality boosts: cost 92 exceeds the 85 budget. The simulated result shows that routing can improve cost, but it must be evaluated like any other system change.",
+    "data": {
+      "scenario": "Northbridge Community Clinic (fictional) triages intake forms before a staff member reviews them.",
+      "goal": "Meet quality at least 91, cost at most 85 per 1,000 tasks, and latency at most 2.4s. You may add a routing policy.",
+      "constraints": { "budget": 85, "minQuality": 91, "maxLatency": 2.4 },
+      "models": [
+        {
+          "id": "swift",
+          "name": "Swift-7 (simulated)",
+          "cost": 45,
+          "latency": 1.2,
+          "quality": 80,
+          "context": 8000,
+          "detail": "Still far below this task's quality floor, even with a routing mix."
+        },
+        {
+          "id": "balanced",
+          "name": "Balanced-14 (simulated)",
+          "cost": 90,
+          "latency": 2.1,
+          "quality": 88,
+          "context": 32000,
+          "detail": "Close to the quality floor; routing and one quality setting may be enough."
+        },
+        {
+          "id": "reasoner",
+          "name": "Reasoner-32 (simulated)",
+          "cost": 180,
+          "latency": 4.2,
+          "quality": 95,
+          "context": 64000,
+          "detail": "Far outside the budget and latency limits."
+        }
+      ],
+      "settings": [
+        {
+          "id": "context",
+          "label": "Context pack",
+          "options": [
+            {
+              "id": "short",
+              "label": "Short excerpts · 4k",
+              "qualityDelta": 0,
+              "costDelta": 0,
+              "latencyDelta": 0
+            },
+            {
+              "id": "full",
+              "label": "Full intake pack · 16k",
+              "qualityDelta": 2,
+              "costDelta": 10,
+              "latencyDelta": 0.2
+            }
+          ]
+        },
+        {
+          "id": "effort",
+          "label": "Reasoning effort",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low",
+              "qualityDelta": 0,
+              "costDelta": 0,
+              "latencyDelta": 0
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "qualityDelta": 2,
+              "costDelta": 12,
+              "latencyDelta": 0.4
+            }
+          ]
+        },
+        {
+          "id": "routing",
+          "label": "Routing policy",
+          "options": [
+            {
+              "id": "off",
+              "label": "No routing",
+              "qualityDelta": 0,
+              "costDelta": 0,
+              "latencyDelta": 0
+            },
+            {
+              "id": "tiered",
+              "label": "Fast for simple, balanced for complex · 70/30 mix (simulated)",
+              "qualityDelta": 2,
+              "costDelta": -20,
+              "latencyDelta": -0.2
+            }
+          ]
+        }
+      ],
+      "passScore": 70,
+      "simulationFootnote": "The 70/30 mix, price, latency, and quality improvements are invented teaching data. In a real system, the router and the evaluated mix would need their own test plan."
+    }
+  },
+  "lab": {
+    "id": "ch02",
+    "title": "Lab 02 · Model Sweep Sandbox",
+    "objective": "Run a local simulated sweep over fictional models and settings, then compare it with the official rightmodel audit-and-sweep workflow.",
+    "reference": {
+      "source": "cwc",
+      "originalTitle": "Picking the Right Model — sweep phase",
+      "path": "rightmodel/.claude/skills/eval-audit-and-sweep/references/sweep.md",
+      "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/rightmodel/.claude/skills/eval-audit-and-sweep/references/sweep.md",
+      "license": "Apache-2.0"
+    },
+    "requirements": [
+      "Python 3.8+ for the local simulation.",
+      "No API key for the simulated sweep.",
+      "The original workflow uses Claude Code with the eval-audit-and-sweep skill and measured model runs; it requires Anthropic API access."
+    ],
+    "codePath": "sources/cwc-workshops/rightmodel/.claude/skills/eval-audit-and-sweep/references/sweep.md",
+    "keyCode": [
+      {
+        "label": "What a real sweep measures",
+        "code": "for model in models:\n  for thinking in settings:\n    for effort in efforts:\n      result = run_eval(tasks, model, thinking, effort)\n      record(pass_rate, cost, latency, failures)",
+        "note": "The game replaces the real model calls with a deterministic simulated sweep so no API cost is incurred."
+      }
+    ],
+    "modifiableParams": [
+      { "name": "budget", "change": "Lower it below 60 and watch the recommendation change." },
+      { "name": "min_quality", "change": "Raise it to 95 and see why the reasoner wins on quality but not cost." },
+      { "name": "routing_allowed", "change": "Enable the simulated tiered routing option and compare results." }
+    ],
+    "expectedOutput": [
+      "A JSON table of fictional model configurations with quality, cost, and latency.",
+      "The recommended configuration that meets the supplied constraints.",
+      "ok: false if no simulated configuration under the budget clears the quality floor."
+    ],
+    "commonErrors": [
+      { "error": "budget is too low for any profile.", "fix": "Lower min_quality or raise budget; the lab reports 'no configuration meets constraints'." },
+      { "error": "The output is labeled simulated.", "fix": "That label is intentional. It is not a live benchmark or Anthropic pricing." },
+      { "error": "Enabling routing changes the recommendation.", "fix": "Read the route's simulated effects and consider whether the complexity is measurably worth it." }
+    ],
+    "validation": [
+      "Run with defaults and confirm a recommendation is returned with simulated true.",
+      "Set min_quality to 95 and compare the selected profile and cost.",
+      "Set budget to 10 and confirm ok is false with a clear explanation."
+    ],
+    "simulation": {
+      "label": "Local Python simulation · all model data fictional",
+      "description": "labs/ch02/simulate.py runs a deterministic sweep over fictional profiles. It never calls a model API.",
+      "params": [
+        { "name": "budget", "label": "Budget per 1,000 tasks", "type": "number", "min": 10, "max": 400, "default": 100 },
+        { "name": "min_quality", "label": "Minimum quality (0-100)", "type": "number", "min": 0, "max": 100, "default": 85 },
+        { "name": "max_latency", "label": "Maximum latency (seconds)", "type": "number", "min": 0.5, "max": 10, "step": 0.1, "default": 3 },
+        { "name": "routing_allowed", "label": "Allow simulated routing option", "type": "boolean", "default": false }
+      ]
+    },
+    "native": {
+      "status": "native_claude_only",
+      "title": "Original workflow: eval audit and Claude model sweep",
+      "requires": ["Claude Code", "eval-audit-and-sweep skill", "Anthropic API access", "A real eval suite to sweep"],
+      "command": "Open cwc-workshops/rightmodel in Claude Code and follow the audit-and-sweep skill against your eval.",
+      "boundary": "The original sweep measures real Claude models and inference parameters. It cannot be reproduced with DeepSeek or by the fictional marketplace numbers. This game does not claim the simulated ranking matches any real provider.",
+      "notPortable": ["Claude-specific model and thinking/effort settings", "Live Claude Code skill execution", "Real paid evaluation runs"]
+    }
+  },
+  "review": {
+    "title": "Shift Debrief · 02",
+    "reflectionPrompts": [
+      "What constraint would you tighten first if the client cut the budget in half?",
+      "What evidence would make you trust a routing policy?"
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "r02-1",
+        "prompt": "A client has a strict budget. What should you compare before choosing a model?",
+        "options": [
+          { "id": "a", "text": "Quality on your task, cost per task, and latency together against explicit constraints.", "correct": true },
+          { "id": "b", "text": "Only the model's advertised size.", "correct": false },
+          { "id": "c", "text": "Only which model other teams use.", "correct": false }
+        ],
+        "explanation": "The choice is a measured tradeoff under constraints, not a brand or size contest."
+      },
+      {
+        "id": "r02-2",
+        "prompt": "Why might model routing be risky?",
+        "options": [
+          { "id": "a", "text": "A wrong routing decision can send hard cases to a weaker model; the right policy needs its own evaluation.", "correct": true },
+          { "id": "b", "text": "Routing eliminates all cost.", "correct": false },
+          { "id": "c", "text": "Routing removes the need for a system prompt.", "correct": false }
+        ],
+        "explanation": "Routing adds a policy and another failure point. Measure it, and only keep it if the gain is real."
+      }
+    ]
+  }
+}

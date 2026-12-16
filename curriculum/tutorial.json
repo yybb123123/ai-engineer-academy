@@ -1,0 +1,54 @@
+{
+  "title": "Studio Orientation",
+  "subtitle": "The Request Bench",
+  "intro": "Before your first mission, learn the three parts you will use in every AI request. This is a guided interaction — there are no trick questions.",
+  "request": {
+    "model": "academy-demo-model (simulated)",
+    "system": "You are a careful study coach. Do not invent dates.",
+    "user": "Draft a welcome note for new members. We have not set the first meeting date.",
+    "keyLocation": "server environment variable"
+  },
+  "steps": [
+    {
+      "id": "orient-system",
+      "kind": "click-part",
+      "prompt": "Click the part of the request that sets the assistant's role and boundaries.",
+      "target": "system",
+      "success": "That is the System Prompt（系统提示词）. It sets the role and constraints; it is not a guarantee of truth.",
+      "retry": "Look for the box that describes what the assistant is supposed to be and must not do."
+    },
+    {
+      "id": "orient-user",
+      "kind": "click-part",
+      "prompt": "Click the part that carries this turn's actual task.",
+      "target": "user",
+      "success": "That is the User Message（用户消息）. It is content for this turn, not a trusted operator policy.",
+      "retry": "The request asks for a short welcome note with a missing date. Find that sentence."
+    },
+    {
+      "id": "orient-key",
+      "kind": "choice",
+      "prompt": "Where does the API key live in the safe setup?",
+      "options": [
+        {
+          "id": "browser",
+          "label": "In browser JavaScript so the page can call the model directly",
+          "correct": false,
+          "feedback": "Browser code can be read by users. The local server should read the key instead."
+        },
+        {
+          "id": "server",
+          "label": "In the local server's environment variable, never sent to the page",
+          "correct": true,
+          "feedback": "Correct. The page calls your local server; only the server reads the environment variable."
+        },
+        {
+          "id": "prompt",
+          "label": "Inside the system prompt",
+          "correct": false,
+          "feedback": "Prompts travel to the model and can be logged. They are not a secret store."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "generated": "2026-12-15",
+  "note": "Links below are pinned to the commit hashes of the local source checkouts inspected for this project. Official workshop materials are not maintained by Anthropic; this game is an independent educational adaptation, not an official Anthropic training product.",
+  "sources": [
+    {
+      "id": "ga",
+      "name": "Game-Anything",
+      "repo": "HKUDS/Game-Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "commit": "5583153eb942ab2e9d895acaa24a727dfe5f70c8",
+      "license": "MIT",
+      "localPath": "~/Projects/AI-Engineering-Game-Lab/game-anything (existing, not modified)",
+      "usedFor": [
+        "Lightweight plain-ESM game delivery pattern",
+        "Game-Anything manifest and local-serve conventions",
+        "Playwright browser-verification approach",
+        "Play. Learn. Iterate. product principle"
+      ],
+      "notUsed": [
+        "No Docker or cloud requirement",
+        "No external art assets were copied from its games"
+      ]
+    },
+    {
+      "id": "cwc",
+      "name": "cwc-workshops",
+      "repo": "anthropics/cwc-workshops",
+      "url": "https://github.com/anthropics/cwc-workshops",
+      "commit": "2c65d16c6de16f8f24117d539a712ea706b5dee7",
+      "license": "Apache-2.0",
+      "localPath": "sources/cwc-workshops",
+      "note": "The README states workshop materials are not maintained and do not accept contributions. They are the primary workshop source for this curriculum.",
+      "usedFor": [
+        "Agent fundamentals through Claude platform building blocks",
+        "Eval-driven development",
+        "Multi-agent decomposition and production concerns",
+        "Memory and context management",
+        "Model selection and eval auditing",
+        "Product workflow"
+      ]
+    },
+    {
+      "id": "agent-sdk",
+      "name": "Agent SDK Workshop",
+      "repo": "anthropics/agent-sdk-workshop",
+      "url": "https://github.com/anthropics/agent-sdk-workshop",
+      "commit": "a273fbe2b3776d84cf29f025927d71dcc0982c9f",
+      "license": "Apache-2.0",
+      "localPath": "sources/agent-sdk-workshop",
+      "usedFor": [
+        "Agent loop and tool patterns",
+        "Decision-driven configuration teaching",
+        "Subagent and memory design as supplemental labs"
+      ],
+      "boundary": "Claude Agent SDK experiments require the Anthropic SDK/API and are not silently reimplemented as DeepSeek calls."
+    },
+    {
+      "id": "courses",
+      "name": "Anthropic Courses",
+      "repo": "anthropics/courses",
+      "url": "https://github.com/anthropics/courses",
+      "commit": "f4dbb137d7b02dddaf3cc73e32e20a702d3b5e77",
+      "license": "CC-BY-NC-4.0",
+      "localPath": "sources/courses",
+      "usedFor": [
+        "API fundamentals: system/user messages, models, parameters",
+        "Tool use workflow",
+        "Prompt evaluation and grading",
+        "Real-world prompting"
+      ],
+      "licenseNote": "Attribution-NonCommercial 4.0. This course is a non-commercial educational adaptation. Original course text is not reproduced as a substitute for the course."
+    },
+    {
+      "id": "cookbooks",
+      "name": "Claude Cookbooks",
+      "repo": "anthropics/claude-cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "commit": "6456e20168a6041444f863c702f8b742497b27a1",
+      "license": "MIT",
+      "localPath": "sources/claude-cookbooks",
+      "usedFor": [
+        "Agent security review and prompt-injection review concepts",
+        "Human-in-the-loop approval patterns",
+        "Orchestrator/worker and latency-budget patterns",
+        "Evaluation and tool-use examples"
+      ]
+    },
+    {
+      "id": "jane",
+      "name": "Jane Street Agent Skills — Socratic Tutor",
+      "repo": "janestreet/agent_skills",
+      "url": "https://github.com/janestreet/agent_skills",
+      "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "license": "MIT",
+      "localPath": "sources/agent_skills",
+      "usedFor": [
+        "Skill map with levels 0-5",
+        "Short diagnostic",
+        "One main question at a time",
+        "Earned level increases and spaced review",
+        "Strict but non-flattering feedback"
+      ]
+    }
+  ],
+  "adaptationStatement": "All scenarios, clients, models, costs, benchmarks, school records, names, and dialogues in the game are fictional teaching material unless clearly labelled as an official source. Costs, latencies, and quality numbers are simulated teaching assumptions, not Anthropic benchmarks. Simulated lab output is never presented as a live API result."
+}

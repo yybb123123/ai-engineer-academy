@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+data/
+tests/evidence/*.tmp
+tests/evidence/server.log
+*.log
+sources/*
+!sources/README.md
+__pycache__/
+*.pyc
+.venv/
+dist/

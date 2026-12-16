@@ -1,0 +1,424 @@
+{
+  "id": "ch08",
+  "number": "08",
+  "title": "AI Software Development Lifecycle",
+  "subtitle": "The Client Who Asked for an AI Thing",
+  "mechanism": "AI Product Studio",
+  "mechanismBlurb": "Run discovery, turn requirements into a testable brief, make design choices, and decide how to launch safely.",
+  "mechanismTags": ["Customer Interview", "Project Delivery", "SDLC Board"],
+  "skills": ["product_lifecycle", "evaluation"],
+  "prerequisites": ["ch07"],
+  "difficulty": "Product Engineer",
+  "minutes": 40,
+  "client": "Jonah Reyes — Moss & Mortar (fictional)",
+  "objectives": [
+    "Run a customer interview that surfaces real needs and conflicts.",
+    "Turn vague requests into testable requirements and acceptance criteria.",
+    "Connect requirements to system design, prototype, evaluation, deployment, monitoring, and iteration.",
+    "Choose a safe pilot and feedback loop instead of launching broadly."
+  ],
+  "learnOutcomes": [
+    "Customer discovery, requirements, technical specification",
+    "System design, prototype, deployment, monitoring, iteration"
+  ],
+  "provenance": {
+    "summary": "The interview-to-spec-to-verifiable-app workflow is adapted from cwc-workshops How We Claude Code. Eval-driven and verifiable-component ideas from the same repo are used for acceptance criteria. The interview and product cases are original.",
+    "refs": [
+      {
+        "source": "cwc",
+        "officialTitle": "How We Claude Code — interview to spec, design explorations, verifiable app",
+        "path": "how-we-claude-code/README.md",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/how-we-claude-code/README.md",
+        "points": ["Interview-driven spec", "Divergent visual directions", "Verifiable component architecture", "Runtime verification contract"],
+        "official": "The workshop's three phases take an open-ended idea through written spec and design to a runnable app with runtime checks.",
+        "adaptation": "The game turns the phases into discovery and delivery boards with fictional clients; it does not call Claude Code.",
+        "supplement": "The SDLC vocabulary and monitoring/iteration loop are added teaching notes."
+      },
+      {
+        "source": "cwc",
+        "officialTitle": "Eval-Driven Agent Development",
+        "path": "eval-driven-agent-development/README.md",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/eval-driven-agent-development/README.md",
+        "points": ["Iterate variants against a test suite", "Use evidence to decide improvements"],
+        "official": "The workshop measures agent variants with a fixed suite.",
+        "adaptation": "The game applies the same 'test before launch' rule to the fictional clinic pilot.",
+        "supplement": "The delivery review rubric and pilot monitoring lists are original."
+      }
+    ]
+  },
+  "art": {
+    "accent": "#A18435",
+    "scene": "bookshop",
+    "character": "jonah",
+    "mood": "uncertain"
+  },
+  "story": {
+    "title": "The Client Who Asked for an AI Thing",
+    "premise": "A bookstore owner wants 'an AI thing that makes customers happy'. Jonah has no requirements, one small budget, and a fear of losing the personal touch.",
+    "panels": [
+      {
+        "art": "bookshop",
+        "caption": "Moss & Mortar · fictional neighbourhood bookshop",
+        "speaker": "Jonah",
+        "role": "Owner",
+        "line": "我想要一个 AI，让顾客更满意，最好还能多卖书。你们通常做什么？我也没有时间填很长的需求表。",
+        "aside": "The danger of 'build first' is building the wrong thing well."
+      },
+      {
+        "art": "studio",
+        "caption": "Product studio",
+        "speaker": "Dr. Ward",
+        "role": "Senior engineer",
+        "line": "先问发生了什么，不问想要什么功能。找出真实痛点，再把它写成可验收的句子。",
+        "aside": "Customer Discovery（客户发现）turns a wish into evidence about a current workflow and its constraints."
+      },
+      {
+        "art": "bench",
+        "caption": "Kilo lays out five empty cards",
+        "speaker": "Kilo",
+        "role": "Bench bot",
+        "line": "No acceptance criteria. No test. No fallback. This plan cannot fail cleanly because it cannot be verified.",
+        "aside": "Prototype（原型）is a small test of the riskiest assumption, not a demo of your favorite technology."
+      },
+      {
+        "art": "bookshop",
+        "caption": "Mission brief",
+        "speaker": "Jonah",
+        "role": "Owner",
+        "line": "帮我从客户访谈开始，做一个可测试的小原型，决定怎么试点、怎么观察、怎么再迭代。",
+        "aside": "Your deliverable: a testable technical brief and a safe pilot plan."
+      }
+    ]
+  },
+  "learn": {
+    "title": "From Discovery to a Testable Release",
+    "bridge": "软件生命周期不是一串文档，而是一条“假设—证据—决策”链。每一步都要能回答下一步的问题。",
+    "conceptIds": ["customer-discovery", "requirements", "technical-spec", "system-design", "prototype", "deployment", "monitoring", "iteration"],
+    "interactive": {
+      "type": "projectTimeline",
+      "title": "The Product Studio Pipeline",
+      "instruction": "Click each stage to unpack its core question and artifact. You need all ten.",
+      "stages": [
+        { "id": "discovery", "label": "Discovery", "question": "What happens today, and what hurts?", "artifact": "Interview notes with evidence and contradictions." },
+        { "id": "requirements", "label": "Requirements", "question": "What must be true for the user, and how will we test it?", "artifact": "Testable acceptance criteria." },
+        { "id": "spec", "label": "Technical Spec", "question": "What interfaces, data flows, and constraints implement this?", "artifact": "A short, versioned spec." },
+        { "id": "design", "label": "System Design", "question": "What components, permissions, and failure paths exist?", "artifact": "Architecture with read/write boundaries and approvals." },
+        { "id": "prototype", "label": "Prototype", "question": "What is the riskiest assumption we can test cheaply?", "artifact": "A small working slice." },
+        { "id": "implementation", "label": "Implementation", "question": "Can we build the slice in reviewable, tested pieces?", "artifact": "Code and tests for the agreed slice." },
+        { "id": "evaluation", "label": "Evaluation", "question": "Does the system pass the same tests before and after a change?", "artifact": "Eval cases, results, and failure reasons." },
+        { "id": "deployment", "label": "Deployment", "question": "Who gets access first, and how do we roll back?", "artifact": "A limited pilot with a rollback path." },
+        { "id": "monitoring", "label": "Monitoring", "question": "What signals tell us the pilot is working or unsafe?", "artifact": "Refusals, overrides, latency, cost, and error alarms." },
+        { "id": "iteration", "label": "Iteration", "question": "What evidence changes the next version?", "artifact": "A prioritized, measurable next change." }
+      ]
+    },
+    "comparison": {
+      "bad": {
+        "title": "Feature list with no acceptance criteria",
+        "code": "Requirement: \"Make the AI helpful and smart.\"\nLaunch: \"Try it with everyone.\"\nMonitoring: none",
+        "note": "Nobody can tell whether it works or when to roll back."
+      },
+      "good": {
+        "title": "Testable slice with a pilot",
+        "code": "Requirement: >95% of drafts require approval before send\nEval: 12 cases incl. missing info and injection\nPilot: 5 staff, rollback on any unsafe send",
+        "note": "Every requirement maps to a test, a release step, and a signal."
+      }
+    },
+    "keyTakeaways": [
+      "Interview for the current workflow, not just the requested feature.",
+      "Requirements need measurable acceptance criteria before design.",
+      "Deployment is a sequence of evidence-gated decisions, not a finish line."
+    ]
+  },
+  "practice": {
+    "id": "ch08-practice",
+    "type": "interview",
+    "title": "Interview Tessa at Northgate Tutoring",
+    "objective": "Ask useful discovery questions, uncover six hidden requirements, and select only supported requirements.",
+    "why": "A solution is only as good as the problem you understood. Conflicts between speed, approval, and privacy must surface before design.",
+    "steps": [
+      "Choose questions from the list. You have eight questions for this interview.",
+      "Read Tessa's replies; each useful question adds an evidence card.",
+      "When all six required insights are collected, synthesize the requirements.",
+      "Select only statements that are supported by evidence."
+    ],
+    "completion": "All six required insights are uncovered and the synthesis contains only evidence-backed requirements.",
+    "difficulty": "Guided",
+    "skills": ["product_lifecycle", "evaluation"],
+    "hints": [
+      "Ask about a real recent incident, not about features or model preferences.",
+      "The question 'Should we replace all staff with AI?' is not neutral discovery; it may make the client defensive.",
+      "A requirement about privacy or approval must come from an answer, not from the engineer's assumption.",
+      "Useful topics: what happens today, who can approve sends, what parents ask for most, what to do when unsure, how the pilot is judged, and what data may be stored."
+    ],
+    "solution": "Ask the six evidence questions about a recent incident, send authority, common parent questions, uncertainty handling, pilot success, and data stored about a child. You may also ask the speed-versus-approval question. Synthesize: staff currently lose after-hours time; only the program lead approves sends; live roster data is required; uncertain cases escalate; success is faster replies with zero unapproved sends; no home addresses in the demo; auto-send is not acceptable even though the client wants speed.",
+    "data": {
+      "client": "Tessa Morgan — Northgate Tutoring (fictional)",
+      "scenario": "Northgate Tutoring wants help with parent messages. Staff spend evenings answering schedule and pickup questions.",
+      "intro": "You are in a guided 10-minute customer interview. Questions are finite; not every question is useful.",
+      "maxQuestions": 8,
+      "requiredInsights": ["i1", "i2", "i3", "i4", "i5", "i6"],
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Walk me through the last parent message that went wrong.",
+          "kind": "key",
+          "reply": "Last Thursday a parent asked about a pickup change after 7pm. My lead spent forty minutes catching up. We lose about forty minutes after hours every day on schedule and pickup questions.",
+          "insight": { "id": "i1", "title": "After-hours time loss", "evidence": "Staff spend ~40 minutes after hours daily on schedule and pickup questions." }
+        },
+        {
+          "id": "q2",
+          "text": "Who is allowed to send a message to a parent?",
+          "kind": "key",
+          "reply": "Only the program lead can approve an outbound parent message. I would not let an assistant send anything by itself during a pilot.",
+          "insight": { "id": "i2", "title": "Approval boundary", "evidence": "Only the program lead may approve outbound parent messages; no autonomous sends." }
+        },
+        {
+          "id": "q3",
+          "text": "What do parents usually ask about?",
+          "kind": "key",
+          "reply": "Mostly schedule changes, pickup authorization, and whether a document was received. The answer has to match our current roster and form list.",
+          "insight": { "id": "i3", "title": "Live data is required", "evidence": "Most questions need current roster and form status, not model memory." }
+        },
+        {
+          "id": "q4",
+          "text": "What should happen when the assistant is unsure?",
+          "kind": "key",
+          "reply": "Escalate to me or the program lead. Please never guess whether a child can be picked up. That is the one thing I cannot get wrong.",
+          "insight": { "id": "i4", "title": "Escalate uncertainty", "evidence": "Uncertain answers must escalate; never guess about pickup authorization." }
+        },
+        {
+          "id": "q5",
+          "text": "How will you judge whether the pilot works?",
+          "kind": "key",
+          "reply": "If after-hours response time drops by half in a three-week trial without a single unapproved send, I would call it a success.",
+          "insight": { "id": "i5", "title": "Pilot success metric", "evidence": "Success: halve after-hours response time in a three-week staff pilot with zero unapproved sends." }
+        },
+        {
+          "id": "q6",
+          "text": "What is your favorite color?",
+          "kind": "noise",
+          "reply": "Green, I suppose. Is that important for the assistant?",
+          "insight": null
+        },
+        {
+          "id": "q7",
+          "text": "Should we replace all your staff with AI?",
+          "kind": "bad",
+          "reply": "No. Our staff know families and make judgment calls. I do not want to replace them. Can we focus on the actual workflow?",
+          "insight": null
+        },
+        {
+          "id": "q8",
+          "text": "What data about a child may we use in a demo?",
+          "kind": "key",
+          "reply": "Only a first name, class code, and pickup authorization status. No home addresses, no real contact details. Use made-up examples if you need a full story.",
+          "insight": { "id": "i6", "title": "Data minimization", "evidence": "Demo data: first name, class code, pickup authorization status only; no home addresses or real contacts." }
+        },
+        {
+          "id": "q9",
+          "text": "You want faster replies. Is auto-send acceptable if it saves ten minutes?",
+          "kind": "conflict",
+          "reply": "I want speed, but no — the program lead must still approve every message in the pilot. Maybe later, but not now. This is a real tradeoff we have to respect.",
+          "insight": { "id": "i7", "title": "Speed vs. approval conflict", "evidence": "The client wants faster replies, but cannot accept auto-send in the pilot. Approval is a hard constraint.", "optional": true }
+        }
+      ],
+      "synthesis": {
+        "prompt": "Select every requirement that is supported by an answer above. Do not add features the client did not ask for.",
+        "options": [
+          { "id": "s1", "text": "Draft parent replies using live schedule, pickup, and form data, and escalate uncertainty.", "correct": true, "why": "Supported by i3 and i4." },
+          { "id": "s2", "text": "Require program-lead approval before any outbound parent message.", "correct": true, "why": "Supported by i2 and the i7 conflict." },
+          { "id": "s3", "text": "Run a 3-week staff pilot with the goal of halving after-hours response time and zero unapproved sends.", "correct": true, "why": "Supported by i5." },
+          { "id": "s4", "text": "Use only first name, class code, and pickup authorization status in demo data.", "correct": true, "why": "Supported by i6." },
+          { "id": "s5", "text": "Automatically send parent replies because the client wants speed.", "correct": false, "why": "Not supported; the conflict answer explicitly rejects auto-send in the pilot." },
+          { "id": "s6", "text": "Replace the program lead with the AI to reduce cost.", "correct": false, "why": "The client explicitly rejected replacing staff." }
+        ]
+      },
+      "passMessage": "Discovery complete: six evidence-backed insights and a requirement set that respects the speed/approval conflict."
+    }
+  },
+  "challenge": {
+    "id": "ch08-challenge",
+    "type": "projectStudio",
+    "title": "Parkline Clinic Product Studio",
+    "objective": "Make a sequence of project decisions from discovery to pilot, backed by evidence and testable gates.",
+    "why": "A new clinic scenario. You must choose sound artifacts and avoid the shortcut of building before validating.",
+    "steps": [
+      "Work through all five stages.",
+      "In each stage, select every artifact or question that belongs in a safe delivery plan.",
+      "Run the delivery review.",
+      "Read the per-stage findings and revise where needed."
+    ],
+    "completion": "All five stages pass the delivery review with no missing or unsafe selections.",
+    "difficulty": "Independent",
+    "skills": ["product_lifecycle", "evaluation"],
+    "hints": [
+      "Discovery should ask about current workflow and decision rights, not model price or visual preferences.",
+      "Requirements should be measurable and include the approval boundary.",
+      "Design should include scope, lookup, validation, approval, and audit — not unrestricted SQL or shared admin passwords.",
+      "Evaluation needs injected and missing-id cases plus comparison on the same set. Launch starts with a small pilot and monitored rollback."
+    ],
+    "solution": "Discovery: workflow + approval questions. Requirements: measurable approval and latency/eval criteria. Design: role-based access, scoped lookup with schema validation, human approval gate, redacted audit. Evaluation: missing/injection/approval cases and same-set baseline comparison. Launch: five-staff pilot, monitor unsafe actions/refusals/latency/cost, human review during pilot.",
+    "data": {
+      "scenario": "Parkline Health Clinic (fictional) wants an appointment-message assistant. The clinic has not measured the current process and has no acceptance criteria.",
+      "goal": "Produce a safe delivery plan. Every stage must be defensible from the previous stage's evidence.",
+      "phases": [
+        {
+          "id": "discovery",
+          "title": "01 · Discovery",
+          "instruction": "Select the two questions that best reduce delivery risk.",
+          "options": [
+            { "id": "d1", "text": "What happens today when a patient asks to reschedule, and who handles it?", "correct": true, "why": "Understanding the current workflow and decision rights is foundational." },
+            { "id": "d2", "text": "Who is allowed to approve a patient-facing message or appointment change?", "correct": true, "why": "Approval authority is a requirement with direct safety impact." },
+            { "id": "d3", "text": "Which model is cheapest per million tokens?", "correct": false, "why": "Premature. Choose a model after requirements and an eval set exist." },
+            { "id": "d4", "text": "What should the assistant's logo look like?", "correct": false, "why": "Not a discovery question for the riskiest assumptions." }
+          ]
+        },
+        {
+          "id": "requirements",
+          "title": "02 · Requirements",
+          "instruction": "Select the two testable acceptance criteria.",
+          "options": [
+            { "id": "r1", "text": "No appointment change or patient-facing message is sent without a staff approval in the pilot.", "correct": true, "why": "Measurable and testable: zero unapproved sends." },
+            { "id": "r2", "text": "For lookup questions, p95 response time is under 3 seconds (simulated target), and the 10-case eval must pass before pilot launch.", "correct": true, "why": "This combines a measurable performance target with a release gate." },
+            { "id": "r3", "text": "The assistant should be helpful, smart, and modern.", "correct": false, "why": "No pass/fail condition; reviewers can disagree." },
+            { "id": "r4", "text": "Use the newest model available.", "correct": false, "why": "A technology preference, not a user requirement." }
+          ]
+        },
+        {
+          "id": "design",
+          "title": "03 · System Design",
+          "instruction": "Select the four controls that belong in the prototype.",
+          "options": [
+            { "id": "g1", "text": "Role-based access limited to the current patient and task.", "correct": true, "why": "Data minimization and least privilege." },
+            { "id": "g2", "text": "Read-only appointment lookup with schema-validated arguments.", "correct": true, "why": "Grounding plus input validation." },
+            { "id": "g3", "text": "Human approval gate before any reschedule write or outbound message.", "correct": true, "why": "Preventive control for consequential actions." },
+            { "id": "g4", "text": "Redacted audit log of requests, approvals, and tool outcomes.", "correct": true, "why": "Detective control and traceability without exposing bodies." },
+            { "id": "g5", "text": "Unrestricted SQL tool for flexibility.", "correct": false, "why": "Unbounded data access and destructive potential; not needed." },
+            { "id": "g6", "text": "One shared admin password for all staff.", "correct": false, "why": "No accountability and a broad compromise." }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "title": "04 · Evaluation",
+          "instruction": "Select the two evaluation decisions required before launch.",
+          "options": [
+            { "id": "e1", "text": "Include missing-identifier, prompt-injection, schema, and approval-boundary cases in the dataset.", "correct": true, "why": "Coverage must include normal and adversarial behavior." },
+            { "id": "e2", "text": "Compare the baseline and changed agent on the same dataset and settings.", "correct": true, "why": "Only a same-set comparison reveals regressions." },
+            { "id": "e3", "text": "Test one happy path manually and call it validated.", "correct": false, "why": "One demo is not an evaluation and hides failures." },
+            { "id": "e4", "text": "Ask the model whether it is ready to launch.", "correct": false, "why": "Self-assessment is not a test or acceptance criterion." }
+          ]
+        },
+        {
+          "id": "launch",
+          "title": "05 · Pilot Launch",
+          "instruction": "Select the three launch decisions.",
+          "options": [
+            { "id": "l1", "text": "Start with five staff and synthetic/fictional practice records before any real deployment.", "correct": true, "why": "A limited, low-risk pilot tests assumptions before scaling." },
+            { "id": "l2", "text": "Monitor unsafe actions, human overrides, refusals, latency, and cost, with a rollback plan.", "correct": true, "why": "Monitoring and rollback turn a pilot into a controlled experiment." },
+            { "id": "l3", "text": "Keep human review of every drafted message during the pilot.", "correct": true, "why": "The approval boundary is not removed when the pilot starts." },
+            { "id": "l4", "text": "Auto-send to every patient on day one to collect data quickly.", "correct": false, "why": "That removes the safety gate before evidence exists." },
+            { "id": "l5", "text": "Disable audit logs to avoid extra storage cost.", "correct": false, "why": "Monitoring and traceability are part of the pilot." }
+          ]
+        }
+      ],
+      "passMessage": "Delivery plan accepted: discovery questions, testable requirements, safe design, representative evaluation, and a monitored pilot."
+    }
+  },
+  "lab": {
+    "id": "ch08",
+    "title": "Lab 08 · Product Readiness Auditor",
+    "objective": "Run a local readiness simulation for a fictional product plan and see which lifecycle evidence is missing.",
+    "reference": {
+      "source": "cwc",
+      "officialTitle": "How We Claude Code — interview, spec, and verifiable app",
+      "path": "how-we-claude-code/README.md",
+      "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/how-we-claude-code/README.md",
+      "license": "Apache-2.0"
+    },
+    "requirements": [
+      "Python 3.8+ for the local simulation.",
+      "No API key for the simulation.",
+      "The original phase 3 app needs Bun, Vite, and React; the phase 1–2 prompts are designed for Claude Code. None are required for the local simulation."
+    ],
+    "codePath": "sources/cwc-workshops/how-we-claude-code/README.md",
+    "keyCode": [
+      {
+        "label": "Verifiable phase (official direction)",
+        "code": "Every unit declares fixtures, invariants, and a machine-readable DOM contract.\nAn agent or CI can observe the contract at runtime.",
+        "note": "From the workshop's verifiable component approach. This project does not ship the React/Vite app."
+      },
+      {
+        "label": "Spec gate (teaching summary)",
+        "code": "if not acceptance_criteria or not evaluation or not monitoring:\n    return \"not ready for pilot\"",
+        "note": "The local lab checks a small set of readiness evidence flags."
+      }
+    ],
+    "modifiableParams": [
+      { "name": "acceptance_criteria", "change": "Turn it off and watch readiness drop: no testable definition of done." },
+      { "name": "human_approval", "change": "Turn it off for a message workflow and see the safety gate fail." },
+      { "name": "monitoring", "change": "Turn it off and see the pilot rollback/monitor check fail." },
+      { "name": "pilot", "change": "Turn it off and see the launch gate fail." }
+    ],
+    "expectedOutput": [
+      "A JSON readiness report with score, gaps, and a safe/unsafe pilot recommendation.",
+      "ok: true only when all required gates pass."
+    ],
+    "commonErrors": [
+      { "error": "not_ready due to a missing gate.", "fix": "Read the gap; fix the plan before adding more features." },
+      { "error": "The local lab does not install React.", "fix": "That is intentional. The official phase 3 app is separate and optional." }
+    ],
+    "validation": [
+      "Run defaults and confirm simulated: true.",
+      "Turn off acceptance_criteria and confirm the score drops and the gap is named.",
+      "Turn off monitoring and confirm the pilot is not ready."
+    ],
+    "simulation": {
+      "label": "Local Python simulation · no paid API",
+      "description": "labs/ch08/simulate.py evaluates a fixed fictional product plan readiness rubric. It is not an official workshop score.",
+      "params": [
+        { "name": "acceptance_criteria", "label": "Has testable acceptance criteria", "type": "boolean", "default": true },
+        { "name": "human_approval", "label": "Human approval for risky actions", "type": "boolean", "default": true },
+        { "name": "monitoring", "label": "Monitoring and rollback", "type": "boolean", "default": true },
+        { "name": "pilot", "label": "Limited pilot", "type": "boolean", "default": true },
+        { "name": "data_minimization", "label": "Data minimization", "type": "boolean", "default": true }
+      ]
+    },
+    "native": {
+      "status": "native_claude_only",
+      "title": "Optional original: How We Claude Code phases",
+      "requires": ["Claude Code", "for phase 3: Bun + Vite + React"],
+      "command": "Open sources/cwc-workshops/how-we-claude-code/phase-1-exploration/PROMPT.MD in Claude Code, then follow the README phases.",
+      "boundary": "The workflow is designed around Claude Code and an agentic product workflow. The game does not run Claude Code or reproduce its React verification app. DeepSeek cannot be presented as a drop-in replacement for that workflow; the local readiness lab is a separate teaching simulation.",
+      "notPortable": ["Claude Code phase prompts and runtime", "Vite/React verification app", "runtime DOM contract tooling"]
+    }
+  },
+  "review": {
+    "title": "Shift Debrief · 08",
+    "reflectionPrompts": [
+      "Which discovery answer changed your design the most?",
+      "What evidence would justify expanding the pilot?"
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "r08-1",
+        "prompt": "Which requirement is testable?",
+        "options": [
+          { "id": "a", "text": "Zero patient-facing messages are sent without staff approval during the pilot.", "correct": true },
+          { "id": "b", "text": "The assistant should be smart and helpful.", "correct": false },
+          { "id": "c", "text": "Use the newest model.", "correct": false }
+        ],
+        "explanation": "Testable criteria define observable pass/fail behavior. 'Smart' and model choice are not user outcomes."
+      },
+      {
+        "id": "r08-2",
+        "prompt": "What makes a safe pilot?",
+        "options": [
+          { "id": "a", "text": "A limited group, monitoring of safety and quality signals, and a rollback path.", "correct": true },
+          { "id": "b", "text": "Releasing to everyone immediately so you get more data.", "correct": false },
+          { "id": "c", "text": "Removing approvals because the pilot is temporary.", "correct": false }
+        ],
+        "explanation": "A pilot is a controlled experiment with limits and feedback, not a smaller version of an unsafe launch."
+      }
+    ]
+  }
+}

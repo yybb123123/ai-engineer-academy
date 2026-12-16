@@ -1,0 +1,398 @@
+{
+  "id": "ch01",
+  "number": "01",
+  "title": "Agent Foundations",
+  "subtitle": "The Loop That Could Not Finish",
+  "mechanism": "Agent Assembly Factory",
+  "mechanismBlurb": "Compose an agent from function cards, trace its loop, and respect its stop conditions.",
+  "mechanismTags": ["Card-based System Building", "Loop Simulation"],
+  "skills": ["agent_loops", "api_prompting"],
+  "prerequisites": ["ch00"],
+  "difficulty": "Builder",
+  "minutes": 30,
+  "client": "Devon Hale — Wavelength Transit (fictional)",
+  "objectives": [
+    "Explain the difference between a one-shot LLM call and a bounded agent loop.",
+    "Describe reasoning, action, observation, and stopping conditions.",
+    "Choose whether a task needs a fixed workflow or an agent.",
+    "Assemble a safe agent from technical cards and explain the role of each card."
+  ],
+  "learnOutcomes": [
+    "Agent loop, workflow, prompt engineering",
+    "Card composition and stop conditions"
+  ],
+  "provenance": {
+    "summary": "The loop and tool-use framing comes from cwc-workshops building blocks and the Anthropic Agent SDK Workshop guided demo. The card factory and fictional transit cases are original game adaptations.",
+    "refs": [
+      {
+        "source": "cwc",
+        "officialTitle": "Building Blocks — code execution and tool loops",
+        "path": "building-blocks/01_code_execution.py",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/building-blocks/01_code_execution.py",
+        "points": ["A model can use tools and observe results", "Code execution as an action", "Loop continues until the task is done"],
+        "official": "The official workshop demonstrates a model deciding to use a tool and observing the result inside the Messages API flow.",
+        "adaptation": "The game simplifies the loop into card constraints and a fictional ticket desk; token accounting and tool traces are simulated.",
+        "supplement": "Workflow vs agent framing and the decision-observation vocabulary are concise teaching notes."
+      },
+      {
+        "source": "agent-sdk",
+        "officialTitle": "Agent SDK Workshop — Guided demo",
+        "path": "01-guided-demo/GUIDE.md",
+        "url": "https://github.com/anthropics/agent-sdk-workshop/blob/a273fbe2b3776d84cf29f025927d71dcc0982c9f/01-guided-demo/GUIDE.md",
+        "points": ["Agent configuration toggles tools, subagents, and memory", "One agent improving across runs"],
+        "official": "The official workshop teaches agent behavior through one explicit switch at a time.",
+        "adaptation": "The game translates switches into cards in an Agent Assembly Factory and invents a transit dispatch task.",
+        "supplement": "The stop-condition and cost-awareness prompts are added teaching guidance."
+      }
+    ]
+  },
+  "art": {
+    "accent": "#2E6C71",
+    "scene": "transit",
+    "character": "devon",
+    "mood": "focused"
+  },
+  "story": {
+    "title": "The Loop That Could Not Finish",
+    "premise": "A transit help desk has a chat assistant that only talks. It cannot check live service updates or finish a multi-step task.",
+    "panels": [
+      {
+        "art": "transit",
+        "caption": "Wavelength Transit control room · fictional city network",
+        "speaker": "Devon",
+        "role": "Operations lead",
+        "line": "乘客问 8:10 的列车为什么没出现在站牌上。我们的助手只会说“请联系工作人员”，却不会查实时服务状态。",
+        "aside": "An LLM can write a reply; it cannot fetch your live service board unless you give it a tool and a loop."
+      },
+      {
+        "art": "studio",
+        "caption": "Academy workshop",
+        "speaker": "Dr. Ward",
+        "role": "Senior engineer",
+        "line": "把它当成一个受预算限制的工人：决定、行动、观察、再决定，直到任务完成或步数用尽。",
+        "aside": "Agent Loop（智能体循环）turns a one-shot model call into a bounded sequence of decisions and actions."
+      },
+      {
+        "art": "bench",
+        "caption": "Kilo draws four cards",
+        "speaker": "Kilo",
+        "role": "Bench bot",
+        "line": "No tool means no fresh data. No loop means one attempt. No stop condition means a very expensive robot.",
+        "aside": "Reasoning here means choosing the next step from evidence; we do not require revealing hidden chain-of-thought."
+      },
+      {
+        "art": "transit",
+        "caption": "Mission brief",
+        "speaker": "Devon",
+        "role": "Operations lead",
+        "line": "给我一个能在四步内查清线路状态并回答乘客的 Agent，还要能解释为什么这些组件缺一不可。",
+        "aside": "Your deliverable: a composed system with a model, a tool, a loop, and an explicit stop rule."
+      }
+    ]
+  },
+  "learn": {
+    "title": "From Prompt to Loop",
+    "bridge": "一次模型调用只是“生成”；加入工具、观察和停止规则后，才形成一个可完成任务的 Agent。",
+    "conceptIds": ["agent", "agent-loop", "reasoning", "action-observation", "workflow", "prompt-engineering"],
+    "interactive": {
+      "type": "loopStepper",
+      "title": "Step Through One Safe Loop",
+      "instruction": "Advance the trace one step at a time. Notice who decides, who acts, and when the loop stops.",
+      "steps": [
+        {
+          "kind": "goal",
+          "title": "Goal received",
+          "detail": "Ticket #482: the 8:10 Blue Line departure is missing from the live board. The agent has 4 steps."
+        },
+        {
+          "kind": "decision",
+          "title": "Decision",
+          "detail": "The model decides: I need current service data before answering. Choose the live-status tool."
+        },
+        {
+          "kind": "action",
+          "title": "Action",
+          "detail": "Call live_status.lookup({ line: \"Blue\", departure: \"08:10\" })."
+        },
+        {
+          "kind": "observation",
+          "title": "Observation",
+          "detail": "Tool result: 08:10 Blue Line is delayed 14 minutes; replacement bus is operating."
+        },
+        {
+          "kind": "decision",
+          "title": "Decision",
+          "detail": "The model drafts a reply citing the delay and bus. It avoids guessing a refund."
+        },
+        {
+          "kind": "stop",
+          "title": "Stop condition met",
+          "detail": "Answer ready after 2 loop iterations. Steps used: 2 of 4. Output is the final reply."
+        }
+      ],
+      "controls": { "next": "Step the loop", "reset": "Reset" }
+    },
+    "comparison": {
+      "bad": {
+        "title": "Agent without a stop rule",
+        "code": "while true:\n    result = model.act()\n    # wait — when is the ticket done?",
+        "note": "No step budget, no completion criterion, and no way to tell a tool error from an answer."
+      },
+      "good": {
+        "title": "Bounded loop with an observation",
+        "code": "for step in range(4):\n    decision = model.choose(goal, history)\n    if decision.is_tool_call:\n        history.append(run_tool(decision))\n    else:\n        return decision.final_answer",
+        "note": "The loop can act, observe, and stop; the tool results stay in the trace for review."
+      }
+    },
+    "keyTakeaways": [
+      "An agent's power comes from the loop and tools, not from a magic prompt.",
+      "Use a fixed workflow when steps are stable; use a more open agent when exploration helps.",
+      "Every loop needs a stop rule, and every tool needs a scope."
+    ]
+  },
+  "practice": {
+    "id": "ch01-practice",
+    "type": "cardBuilder",
+    "title": "Assemble the Library Desk Agent",
+    "objective": "Compose a safe agent that checks whether a fictional library item is available.",
+    "why": "You are building a system, not a sentence. The selected cards define what the agent can do and what it cannot touch.",
+    "steps": [
+      "Read the brief and the card pool.",
+      "Click cards to add them to the workbench.",
+      "Use the rules to remove unnecessary or unsafe cards.",
+      "Run the assembly check."
+    ],
+    "completion": "The workbench includes the required model, catalog tool, and loop, with no forbidden components.",
+    "difficulty": "Guided",
+    "skills": ["agent_loops", "api_prompting"],
+    "hints": [
+      "The problem is about checking a catalog, not writing an email.",
+      "A useful agent needs a model, a way to get fresh data, and a loop that stops.",
+      "The Catalog Lookup card is read-only. That fits a question about availability.",
+      "A working set can be just three cards; Session Memory is optional if you want short-term context."
+    ],
+    "solution": "Add Balanced Model, Catalog Lookup, and Agent Loop. You may optionally add Session Memory. Do not add Email Send or Delete Records.",
+    "data": {
+      "scenario": "Harborlight Library (fictional) · Member asks: 'Is the book The Lantern Atlas available right now?'",
+      "brief": "Build a read-only library desk agent. It may look up a title in the catalog, answer whether it is available, and must stop within four steps. It must not send email or delete records.",
+      "pool": [
+        "model-balanced",
+        "tool-catalog",
+        "tool-email-send",
+        "memory-session",
+        "arch-loop",
+        "arch-orchestrator",
+        "tool-db-delete"
+      ],
+      "rules": [
+        {
+          "type": "require",
+          "cards": ["model-balanced"],
+          "message": "A language model is needed to interpret the request and draft the answer."
+        },
+        {
+          "type": "require",
+          "cards": ["tool-catalog"],
+          "message": "Without Catalog Lookup, the model would be guessing about availability."
+        },
+        {
+          "type": "require",
+          "cards": ["arch-loop"],
+          "message": "The agent needs a bounded loop: decide, call the tool, observe, and stop."
+        },
+        {
+          "type": "forbid",
+          "cards": ["tool-email-send", "tool-db-delete", "arch-orchestrator"],
+          "message": "This task is a read-only lookup. Sending email, deleting records, or orchestrating workers expands scope without a need."
+        },
+        {
+          "type": "maxCards",
+          "value": 4,
+          "message": "Keep the assembly small: at most four cards."
+        }
+      ],
+      "optional": ["memory-session"],
+      "maxCards": 4,
+      "passMessage": "Assembly accepted: the agent can check the catalog inside a bounded loop, with no write permissions."
+    }
+  },
+  "challenge": {
+    "id": "ch01-challenge",
+    "type": "cardBuilder",
+    "title": "Water Helpline Dispatch",
+    "objective": "Build an agent that schedules an inspection only after a resident confirms.",
+    "why": "This is a new scenario with a write action. You must add a human approval boundary, not just copy the read-only library design.",
+    "steps": [
+      "Read the service constraints.",
+      "Select a model and the tools needed for coverage, slot lookup, and booking.",
+      "Add the loop and any required safety card.",
+      "Run the assembly check and read every rule failure."
+    ],
+    "completion": "The workbench has the required six cards (plus optional cards allowed), no forbidden cards, and at most eight cards.",
+    "difficulty": "Independent",
+    "skills": ["agent_loops", "api_prompting"],
+    "hints": [
+      "The agent must check coverage before looking for an appointment.",
+      "Booking is an external write. That changes the safety requirement from the read-only library case.",
+      "The scheduling tool must be paired with an approval gate. Email confirmation is optional.",
+      "A valid set includes: Balanced Model, Address Lookup, Calendar Read, Calendar Schedule, Agent Loop, and Tool Approval Gate."
+    ],
+    "solution": "Build: Balanced Model, Address Lookup, Calendar Read, Calendar Schedule, Agent Loop, Tool Approval Gate. Optionally add Email Send or Session Memory. Exclude Delete Records and Model Router.",
+    "data": {
+      "scenario": "Cedarline Water Helpline (fictional) · A resident reports a suspected leak at a fictional postal code.",
+      "brief": "Build a triage agent that validates the address, checks coverage, finds open slots, and books an inspection. It must never book without explicit human approval and must stay within eight cards. Email confirmation is optional. Long-term memory and destructive tools are out of scope.",
+      "pool": [
+        "model-balanced",
+        "model-router",
+        "tool-address-lookup",
+        "tool-calendar-read",
+        "tool-calendar-schedule",
+        "tool-email-send",
+        "tool-db-delete",
+        "memory-session",
+        "memory-long-term",
+        "arch-loop",
+        "sec-approval-gate"
+      ],
+      "rules": [
+        {
+          "type": "require",
+          "cards": ["model-balanced"],
+          "message": "Choose a model to interpret the leak report and choose tools."
+        },
+        {
+          "type": "require",
+          "cards": ["tool-address-lookup"],
+          "message": "Coverage must be checked with Address Lookup before scheduling."
+        },
+        {
+          "type": "require",
+          "cards": ["tool-calendar-read"],
+          "message": "Calendar Read finds candidate slots without changing anything."
+        },
+        {
+          "type": "require",
+          "cards": ["tool-calendar-schedule"],
+          "message": "Calendar Schedule is the write action for the final booking."
+        },
+        {
+          "type": "require",
+          "cards": ["arch-loop"],
+          "message": "The agent needs a bounded loop to move from validation to confirmation."
+        },
+        {
+          "type": "require",
+          "cards": ["sec-approval-gate"],
+          "message": "A schedule write is patient-visible and must wait for human approval."
+        },
+        {
+          "type": "forbid",
+          "cards": ["tool-db-delete", "memory-long-term", "model-router"],
+          "message": "Delete Records, Long-term Memory, and routing are not needed for this narrow dispatch task."
+        },
+        {
+          "type": "maxCards",
+          "value": 8,
+          "message": "At most eight cards: keep optional confirmation and session context under control."
+        }
+      ],
+      "optional": ["tool-email-send", "memory-session"],
+      "maxCards": 8,
+      "passMessage": "Dispatch approved: the agent validates coverage, finds a slot, pauses for approval, and only then books."
+    }
+  },
+  "lab": {
+    "id": "ch01",
+    "title": "Lab 01 · Bounded Loop Console",
+    "objective": "Run a local Python simulation of an agent that can either finish with a tool observation or loop without stopping, then compare it with the official Claude lab.",
+    "reference": {
+      "source": "cwc",
+      "originalTitle": "Building Blocks — code execution with the Messages API",
+      "path": "building-blocks/01_code_execution.py",
+      "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/building-blocks/01_code_execution.py",
+      "license": "Apache-2.0"
+    },
+    "requirements": [
+      "Python 3.8+ for the local simulation.",
+      "No API key for the loop simulation.",
+      "The optional original Agent SDK demo requires Python 3.10+, the Anthropic SDK, and ANTHROPIC_API_KEY."
+    ],
+    "codePath": "sources/cwc-workshops/building-blocks/01_code_execution.py",
+    "nativeCodePath": "sources/agent-sdk-workshop/01-guided-demo/agent.py",
+    "keyCode": [
+      {
+        "label": "Official loop shape (simplified)",
+        "code": "while steps < max_steps:\n    decision = model.choose(goal, history)\n    if decision.is_tool_call:\n        history.append(run_tool(decision))\n    else:\n        return decision.answer\nreturn \"step_budget_exhausted\"",
+        "note": "The real official labs run inside Anthropic's Agent SDK or server-side tool orchestration. The loop above is a teaching summary."
+      }
+    ],
+    "modifiableParams": [
+      { "name": "max_steps", "change": "Try 1: the agent runs out of budget before it can answer." },
+      { "name": "tool_available", "change": "Turn it off to see a correct refusal instead of a guessed answer." },
+      { "name": "require_approval", "change": "Turn it on for the write step and watch the loop pause unless approval is granted." },
+      { "name": "approval_granted", "change": "Turn it off with approval required to see awaiting_human_approval." }
+    ],
+    "expectedOutput": [
+      "A trace with decision, action, observation, and final-answer events.",
+      "ok: true only when the agent gets the needed observation and stops within the step budget.",
+      "With tool_available false, a safe 'cannot verify' answer rather than fabricated data."
+    ],
+    "commonErrors": [
+      { "error": "ok is false with step_budget_exhausted.", "fix": "Increase max_steps to at least 4 or check whether the tool is available." },
+      { "error": "The agent answers without a tool result.", "fix": "Turn tool_available on; the simulation intentionally shows that the model cannot know live data." },
+      { "error": "A write action proceeds without approval.", "fix": "Set require_approval true; it is the safety boundary before the external action." }
+    ],
+    "validation": [
+      "Run with default parameters and confirm ok is true.",
+      "Set max_steps to 1 and confirm the loop stops with a budget message.",
+      "Set tool_available to false and confirm the answer says it cannot verify."
+    ],
+    "simulation": {
+      "label": "Local Python simulation · no paid API",
+      "description": "This lab's output is produced by labs/ch01/simulate.py. It is deterministic and is not a live model trace.",
+      "params": [
+        { "name": "max_steps", "label": "Maximum loop steps", "type": "number", "min": 1, "max": 8, "default": 4 },
+        { "name": "tool_available", "label": "Live status tool available", "type": "boolean", "default": true },
+        { "name": "require_approval", "label": "Require approval before a write", "type": "boolean", "default": true },
+        { "name": "approval_granted", "label": "Human approval granted", "type": "boolean", "default": true }
+      ]
+    },
+    "native": {
+      "status": "native_claude_only",
+      "title": "Optional original: Agent SDK Workshop guided demo",
+      "requires": ["Python 3.10+", "anthropic-agent-sdk / Claude Agent SDK", "ANTHROPIC_API_KEY"],
+      "command": "cd sources/agent-sdk-workshop && ./workshop demo",
+      "boundary": "The Claude Agent SDK runs the agent with Claude-specific primitives such as AgentDefinition, hooks, and MCP servers. DeepSeek cannot be presented as a drop-in replacement for these. The loop simulation is provider-neutral and explicitly simulated.",
+      "notPortable": ["Claude Agent SDK tool decorators and options", "AgentDefinition subagents", "Claude-specific hooks/memory files"]
+    }
+  },
+  "review": {
+    "title": "Shift Debrief · 01",
+    "reflectionPrompts": [
+      "Which card in your assembly would you remove first if the task became a single FAQ answer?",
+      "What happens if a loop has a tool but no stop condition?"
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "r01-1",
+        "prompt": "What makes a loop an agent loop rather than a single model call?",
+        "options": [
+          { "id": "a", "text": "It can decide, act through a tool, observe, and continue under a stop rule.", "correct": true },
+          { "id": "b", "text": "It uses a longer system prompt.", "correct": false },
+          { "id": "c", "text": "It always uses the most expensive model.", "correct": false }
+        ],
+        "explanation": "The loop connects decisions, actions, observations, and a stopping condition. A long prompt is still one call."
+      },
+      {
+        "id": "r01-2",
+        "prompt": "A stable three-step invoice import repeats the same way every time. What is the first design choice?",
+        "options": [
+          { "id": "a", "text": "Use a fixed workflow; add agent autonomy only where it is justified.", "correct": true },
+          { "id": "b", "text": "Add three worker agents immediately.", "correct": false },
+          { "id": "c", "text": "Remove all validation to make it faster.", "correct": false }
+        ],
+        "explanation": "A fixed workflow is cheaper and easier to test. An open agent loop is useful when the steps cannot be predetermined."
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Quick Skill Placement",
+  "intro": "Five short questions place your starting point. You can answer 'Not sure' — that is useful information, not a penalty.",
+  "rules": [
+    "One question at a time.",
+    "No question is a test of your worth; it calibrates the path.",
+    "Levels are earned later by practice, challenges, labs, and reviews."
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "skillLevels": { "agent_loops": 2, "llm_fundamentals": 1 },
+      "prompt": "Which change turns a plain LLM request into an agent?",
+      "options": [
+        { "id": "a", "text": "Using a longer system prompt.", "correct": false },
+        { "id": "b", "text": "Letting it repeat: decide an action, use a tool, observe the result, and continue under limits.", "correct": true },
+        { "id": "c", "text": "Switching to a more expensive model.", "correct": false },
+        { "id": "d", "text": "Saving the chat in a spreadsheet.", "correct": false }
+      ],
+      "explanation": "An agent adds a controlled loop, tools, and observations. A longer prompt or a stronger model alone is still one-shot generation."
+    },
+    {
+      "id": "d2",
+      "skillLevels": { "api_prompting": 2, "security": 1 },
+      "prompt": "Where should a live API key live in a local web project?",
+      "options": [
+        { "id": "a", "text": "Inside a JavaScript file the browser downloads.", "correct": false },
+        { "id": "b", "text": "In the local server's environment, read from a .env file excluded from Git.", "correct": true },
+        { "id": "c", "text": "Including it in the system prompt.", "correct": false },
+        { "id": "d", "text": "In the progress localStorage so it survives refresh.", "correct": false }
+      ],
+      "explanation": "Browser code and prompts are visible to users. The trusted local server reads the key from the environment and never sends it to the page."
+    },
+    {
+      "id": "d3",
+      "skillLevels": { "tools_mcp": 2 },
+      "prompt": "What does a JSON Schema for a tool mainly give you?",
+      "options": [
+        { "id": "a", "text": "A machine-checkable description of allowed arguments.", "correct": true },
+        { "id": "b", "text": "A guarantee that the model's answer is true.", "correct": false },
+        { "id": "c", "text": "Cheaper tokens.", "correct": false },
+        { "id": "d", "text": "A replacement for human approval.", "correct": false }
+      ],
+      "explanation": "A schema validates structure, types, and required fields. It does not validate truth or permissions."
+    },
+    {
+      "id": "d4",
+      "skillLevels": { "evaluation": 2 },
+      "prompt": "You changed a prompt and one demo looks better. What is the strongest next step?",
+      "options": [
+        { "id": "a", "text": "Ship it — the demo is real behaviour.", "correct": false },
+        { "id": "b", "text": "Rerun a representative test set and compare quality, cost, and failures before and after.", "correct": true },
+        { "id": "c", "text": "Ask the model whether it is better now.", "correct": false },
+        { "id": "d", "text": "Add a bigger context window.", "correct": false }
+      ],
+      "explanation": "A demo is an anecdote. A versioned test set shows whether a change helps broadly and whether it creates regressions."
+    },
+    {
+      "id": "d5",
+      "skillLevels": { "multi_agent": 2 },
+      "prompt": "When is a multi-agent design most justified?",
+      "options": [
+        { "id": "a", "text": "Always — more agents always produce better answers.", "correct": false },
+        { "id": "b", "text": "When the work can be decomposed into useful independent parts and the quality or latency gain outweighs coordination cost.", "correct": true },
+        { "id": "c", "text": "Whenever the task is simple, because workers are cheaper.", "correct": false },
+        { "id": "d", "text": "When you want fewer failure modes.", "correct": false }
+      ],
+      "explanation": "Multi-agent systems add tokens, latency, coordination, and failure propagation. They are a tool for a specific shape of problem, not a default."
+    }
+  ]
+}

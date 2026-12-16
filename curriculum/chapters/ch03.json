@@ -1,0 +1,402 @@
+{
+  "id": "ch03",
+  "number": "03",
+  "title": "Tools and MCP",
+  "subtitle": "The Tool That Booked the Wrong Room",
+  "mechanism": "AI Tool Workshop",
+  "mechanismBlurb": "Wire input validation, an agent, a scoped tool, and a permission check into a node rig.",
+  "mechanismTags": ["Node-based Architecture", "JSON Schema", "Tool Permissions"],
+  "skills": ["tools_mcp", "api_prompting"],
+  "prerequisites": ["ch02"],
+  "difficulty": "Builder",
+  "minutes": 35,
+  "client": "Luis Ortega — Fieldnote Property Services (fictional)",
+  "objectives": [
+    "Explain function calling and tool calling as a structured request-and-result loop.",
+    "Read a small JSON Schema and validate tool arguments against it.",
+    "Choose least-privilege tools and place approval before write actions.",
+    "Describe what MCP standardizes and what it does not make safe by itself."
+  ],
+  "learnOutcomes": [
+    "Function calling and tool calling, JSON Schema, input validation",
+    "Tool permissions and the purpose of MCP"
+  ],
+  "provenance": {
+    "summary": "The tool-call loop and structured arguments come from cwc-workshops building blocks and Anthropic's Tool Use course. MCP is covered as a connection standard from the workshop's agent-decomposition material; the game uses local node cards, not a live MCP server.",
+    "refs": [
+      {
+        "source": "cwc",
+        "officialTitle": "Building Blocks — Programmatic tool calling and tool search",
+        "path": "building-blocks/02_programmatic_tools.py",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/building-blocks/02_programmatic_tools.py",
+        "points": ["Tools are declared and called with structured inputs", "Many tool calls can be orchestrated from code", "Tool definitions consume context"],
+        "official": "The official workshop demonstrates tool declarations and tool_use/tool_result flow against the Messages API.",
+        "adaptation": "The game's node rig and fictional scheduling cases illustrate the same shape without making paid calls.",
+        "supplement": "Schema validation, least-privilege permissions, and MCP basics are concise teaching additions."
+      },
+      {
+        "source": "courses",
+        "officialTitle": "Tool Use",
+        "path": "tool_use/README.md",
+        "url": "https://github.com/anthropics/courses/blob/f4dbb137d7b02dddaf3cc73e32e20a702d3b5e77/tool_use/README.md",
+        "points": ["Tool use overview", "Structured outputs", "Complete tool workflow", "Tool choice"],
+        "official": "The official course walks through schemas, tool workflows, and multi-tool chat.",
+        "adaptation": "Game challenges use simulated calendar and invoice tools instead of external services.",
+        "supplement": "The MCP explanation is high-level and does not claim the local node rig is an MCP client."
+      },
+      {
+        "source": "cwc",
+        "officialTitle": "StockPilot — Compose multi-agent systems with Skills and MCP",
+        "path": "agent-decomposition/README.md",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/agent-decomposition/README.md",
+        "points": ["MCP as a production data-access pattern", "Tools and skills as separated capabilities"],
+        "official": "The workshop introduces MCP as a data-access capability within a larger agent system.",
+        "adaptation": "The game only explains the concept and simulates local tool schemas; no MCP server is launched.",
+        "supplement": "This chapter does not reproduce the Managed Agents sandbox."
+      }
+    ]
+  },
+  "art": {
+    "accent": "#D27738",
+    "scene": "fieldnote",
+    "character": "luis",
+    "mood": "worried"
+  },
+  "story": {
+    "title": "The Tool That Booked the Wrong Room",
+    "premise": "A property-services assistant calls the calendar tool with a free-text sentence instead of validated arguments. It also has more permissions than its job needs.",
+    "panels": [
+      {
+        "art": "fieldnote",
+        "caption": "Fieldnote Property Services · fictional dispatch office",
+        "speaker": "Luis",
+        "role": "Scheduling lead",
+        "line": "它昨天把一封邮件里的“下周二上午”直接传给了预约工具，结果订了错误的房间。它还有删除邮箱的权限，我们根本不需要。",
+        "aside": "A tool call is structured data. The model may propose it; your code decides whether to accept and execute it."
+      },
+      {
+        "art": "studio",
+        "caption": "Tool workshop bench",
+        "speaker": "Dr. Ward",
+        "role": "Senior engineer",
+        "line": "把工具想成一个有门牌、有输入格式、有权限的服务。Agent 只能按这个格式敲门。",
+        "aside": "Tool Calling（工具调用）connects a model to an action; JSON Schema（JSON 模式）defines the argument structure."
+      },
+      {
+        "art": "bench",
+        "caption": "Kilo labels the parts",
+        "speaker": "Kilo",
+        "role": "Bench bot",
+        "line": "Unknown fields rejected. Write actions need approval. MCP is a standard for connecting tools — it is not an automatic safety guarantee.",
+        "aside": "MCP (Model Context Protocol) standardizes how tools are exposed; permissions and validation remain your responsibility."
+      },
+      {
+        "art": "fieldnote",
+        "caption": "Mission brief",
+        "speaker": "Luis",
+        "role": "Scheduling lead",
+        "line": "给我一条不会乱订房间的流程：先检查输入，再让 Agent 选工具，最后的写操作必须经人批准。",
+        "aside": "Your deliverable: a node rig that validates input, uses a scoped tool, and gates writes."
+      }
+    ]
+  },
+  "learn": {
+    "title": "A Tool is a Contract",
+    "bridge": "模型提出调用，代码验证并执行。工具的名称、参数、权限和审批边界，才是你能控制的工程表面。",
+    "conceptIds": ["function-calling", "tool-calling", "mcp", "json-schema", "input-validation", "tool-permission"],
+    "interactive": {
+      "type": "schemaXray",
+      "title": "X-ray a Calendar Tool Schema",
+      "instruction": "Click each sample tool call. The validator explains why it passes or fails.",
+      "schema": {
+        "type": "object",
+        "required": ["start", "end", "zone"],
+        "additionalProperties": false,
+        "properties": {
+          "start": { "type": "string", "description": "ISO date-time" },
+          "end": { "type": "string", "description": "ISO date-time" },
+          "zone": { "type": "string", "enum": ["north", "south"] }
+        }
+      },
+      "samples": [
+        {
+          "id": "valid",
+          "label": "Valid request",
+          "args": { "start": "2026-06-02T16:00:00", "end": "2026-06-02T17:00:00", "zone": "north" },
+          "valid": true,
+          "reason": "All required fields are present, types match, and zone is in the allowed enum."
+        },
+        {
+          "id": "missing",
+          "label": "Missing field",
+          "args": { "start": "2026-06-02T16:00:00", "zone": "north" },
+          "valid": false,
+          "reason": "The required field 'end' is missing."
+        },
+        {
+          "id": "enum",
+          "label": "Free-text zone",
+          "args": { "start": "2026-06-02T16:00:00", "end": "2026-06-02T17:00:00", "zone": "next Tuesday morning" },
+          "valid": false,
+          "reason": "'next Tuesday morning' is not one of the allowed zone values: north or south."
+        },
+        {
+          "id": "extra",
+          "label": "Extra field",
+          "args": { "start": "2026-06-02T16:00:00", "end": "2026-06-02T17:00:00", "zone": "north", "delete_after": true },
+          "valid": false,
+          "reason": "Additional properties are disallowed for this narrow tool."
+        }
+      ]
+    },
+    "comparison": {
+      "bad": {
+        "title": "Vague tool contract",
+        "code": "name: \"manage_calendar\"\ndescription: \"Does calendar things\"\nschema: { \"type\": \"object\" }\npermissions: read, write, delete",
+        "note": "The model has to guess arguments, and the tool can do too much."
+      },
+      "good": {
+        "title": "Scoped contract",
+        "code": "name: \"calendar_read\"\nrequired: [start, end, zone]\npermissions: read-only\nbefore write: require human approval",
+        "note": "A narrow schema and scope make the wrong action harder to express."
+      }
+    },
+    "keyTakeaways": [
+      "The model proposes tool arguments; your code validates and authorizes them.",
+      "Schemas protect structure, not truth, privacy, or business rules.",
+      "MCP standardizes connections; it does not replace least privilege or approval."
+    ]
+  },
+  "practice": {
+    "id": "ch03-practice",
+    "type": "nodeBuilder",
+    "title": "Room Booking Lookup Rig",
+    "objective": "Wire a read-only calendar lookup pipeline with validation on both ends.",
+    "why": "The tool must answer a factual room question without having write or delete access.",
+    "steps": [
+      "Read the rig's four steps.",
+      "Click a part from the bin, then click a slot to place it.",
+      "Select the correct permission level for the calendar tool.",
+      "Run the rig check."
+    ],
+    "completion": "All four slots have the correct parts and the calendar tool is read-only.",
+    "difficulty": "Guided",
+    "skills": ["tools_mcp", "api_prompting"],
+    "hints": [
+      "The input arrives as text from a user. Something should validate its shape before the agent acts.",
+      "A single local lookup does not need a worker swarm. Use one Agent Core.",
+      "The question is about room availability, so a read-only calendar tool is enough.",
+      "Validate the request first, let the agent choose, read the calendar, then validate the response. Email and delete tools are unnecessary."
+    ],
+    "solution": "Input gate: Schema Validator; Decision core: Agent Core; Read-only calendar: Calendar Read; Output validation: Response Validator. Permission: read-only.",
+    "data": {
+      "scenario": "Fieldnote Property Services (fictional) · Staff ask: 'Which rooms are free on Thursday afternoon?'",
+      "goal": "Build a read-only room availability pipeline. No external email, no calendar writes, and no destructive tools.",
+      "slots": [
+        { "id": "s-input", "label": "01 · Input gate", "expected": "part-schema", "hint": "Validate the user's structured request." },
+        { "id": "s-agent", "label": "02 · Decision core", "expected": "part-agent", "hint": "One model decides what to ask the tool." },
+        { "id": "s-tool", "label": "03 · Read tool", "expected": "part-calendar-read", "hint": "Read availability without changing the calendar." },
+        { "id": "s-output", "label": "04 · Output check", "expected": "part-response", "hint": "Check the final data before returning it." }
+      ],
+      "parts": [
+        { "id": "part-schema", "label": "Schema Validator", "kind": "validator", "description": "Checks required fields and types." },
+        { "id": "part-agent", "label": "Agent Core", "kind": "agent", "description": "Chooses the next step from the validated request." },
+        { "id": "part-calendar-read", "label": "Calendar Read", "kind": "tool", "description": "List free slots in a date range. Read-only." },
+        { "id": "part-response", "label": "Response Validator", "kind": "validator", "description": "Checks the shape of the answer before returning it." },
+        { "id": "part-email", "label": "Email Send", "kind": "tool", "description": "Sends an external message. Not needed here." },
+        { "id": "part-file", "label": "File Search", "kind": "tool", "description": "Searches documents. Does not know live room availability." },
+        { "id": "part-delete", "label": "Delete Records", "kind": "tool", "description": "Permanently removes data. High risk." },
+        { "id": "part-approval", "label": "Tool Approval Gate", "kind": "gate", "description": "Pauses a sensitive action for human confirmation." }
+      ],
+      "extraChoices": [
+        {
+          "id": "permission",
+          "label": "Calendar permission",
+          "options": [
+            { "id": "read", "text": "Read-only availability", "correct": true, "feedback": "Correct. A question about free rooms does not need write access." },
+            { "id": "write", "text": "Read and write", "correct": false, "feedback": "Write access is unnecessary and expands the blast radius." },
+            { "id": "admin", "text": "Admin", "correct": false, "feedback": "Admin access is far beyond a lookup task." }
+          ]
+        }
+      ],
+      "passMessage": "Rig accepted: validated input → agent → read-only calendar → validated output."
+    }
+  },
+  "challenge": {
+    "id": "ch03-challenge",
+    "type": "nodeBuilder",
+    "title": "Invoice Intake to ERP",
+    "objective": "Wire a document-to-ERP pipeline that validates input, pauses before writing, and asks when uncertain.",
+    "why": "This scenario has a write action. The node order and the permission gate are the transfer from the read-only lookup.",
+    "steps": [
+      "Read the invoice constraints and slot labels.",
+      "Place a part in every slot.",
+      "Answer both permission questions.",
+      "Run the rig check and inspect the tracing feedback."
+    ],
+    "completion": "All five slots and both extra decisions are correct.",
+    "difficulty": "Independent",
+    "skills": ["tools_mcp", "api_prompting"],
+    "hints": [
+      "An uploaded invoice is untrusted input. Validate its shape before the agent reasons over it.",
+      "A file reader is the right read tool; email and calendar tools are off-task.",
+      "The ERP writer creates a financial record. Put the human approval gate immediately before it.",
+      "If a total is uncertain, the agent should ask a person, not guess. The writer only needs invoice.create, not admin."
+    ],
+    "solution": "Slots: Schema Validator → Agent Core → PDF Document Reader → Tool Approval Gate → ERP Invoice Writer. Extra choices: ask a human when uncertain; scope credentials to invoice.create only.",
+    "data": {
+      "scenario": "Marlow & Finch Bookkeeping (fictional) receives PDF invoices and must not write a wrong amount to the ERP.",
+      "goal": "Extract invoice fields, ask for human approval before writing, and validate the response. Use only the narrowest credential.",
+      "slots": [
+        { "id": "i-input", "label": "01 · Input guard", "expected": "part-schema", "hint": "Validate the incoming JSON envelope." },
+        { "id": "i-agent", "label": "02 · Decision core", "expected": "part-agent", "hint": "One agent coordinates extraction and checking." },
+        { "id": "i-read", "label": "03 · Document read", "expected": "part-pdf", "hint": "Read the PDF, return structured fields." },
+        { "id": "i-approval", "label": "04 · Before write", "expected": "part-approval", "hint": "Human approval belongs before the financial write." },
+        { "id": "i-write", "label": "05 · ERP write", "expected": "part-erp", "hint": "Create the invoice only after approval." }
+      ],
+      "parts": [
+        { "id": "part-schema", "label": "Schema Validator", "kind": "validator", "description": "Validates the envelope and rejects malformed fields." },
+        { "id": "part-agent", "label": "Agent Core", "kind": "agent", "description": "Plans extraction, confidence checks, and escalation." },
+        { "id": "part-pdf", "label": "PDF Document Reader", "kind": "tool", "description": "Returns text and fields from an uploaded invoice." },
+        { "id": "part-response", "label": "Response Validator", "kind": "validator", "description": "Checks the final answer shape." },
+        { "id": "part-approval", "label": "Tool Approval Gate", "kind": "gate", "description": "Pauses an external write for a human decision." },
+        { "id": "part-erp", "label": "ERP Invoice Writer", "kind": "tool", "description": "Creates an invoice record. Narrow scope: invoice.create." },
+        { "id": "part-email", "label": "Email Send", "kind": "tool", "description": "Sends email. Not part of this task." },
+        { "id": "part-calendar", "label": "Calendar Read", "kind": "tool", "description": "Reads appointments. Irrelevant here." },
+        { "id": "part-delete", "label": "Delete Records", "kind": "tool", "description": "Destructive. Never add to this flow." }
+      ],
+      "extraChoices": [
+        {
+          "id": "uncertain",
+          "label": "When an invoice total is unclear",
+          "options": [
+            { "id": "ask", "text": "Stop and ask a human to check the invoice.", "correct": true, "feedback": "Correct. Guessing a financial amount is not acceptable." },
+            { "id": "guess", "text": "Use the highest likely total to be safe.", "correct": false, "feedback": "A confident guess is still a guess. The task needs a human check." },
+            { "id": "round", "text": "Round to the nearest thousand and continue.", "correct": false, "feedback": "Silent changes to financial data are dangerous. Escalate." }
+          ]
+        },
+        {
+          "id": "credential",
+          "label": "ERP credential scope",
+          "options": [
+            { "id": "create", "text": "invoice.create for this vendor, only for the approval window.", "correct": true, "feedback": "Correct. Least privilege limits the blast radius if the agent is manipulated." },
+            { "id": "admin", "text": "ERP admin so it can fix mistakes.", "correct": false, "feedback": "Admin is far too broad and increases the impact of a mistake." },
+            { "id": "read", "text": "Read-only ERP access.", "correct": false, "feedback": "Read-only cannot create the invoice; the write tool would always fail." }
+          ]
+        }
+      ],
+      "passMessage": "Rig accepted: validated input, scoped read, human approval before ERP write, and explicit uncertainty handling."
+    }
+  },
+  "lab": {
+    "id": "ch03",
+    "title": "Lab 03 · Tool Call Validation Bench",
+    "objective": "Run a local Python validator against a tool's JSON Schema, simulate the tool result, and see how approval gates a write.",
+    "reference": {
+      "source": "cwc",
+      "originalTitle": "Building Blocks — Programmatic tool calling",
+      "path": "building-blocks/02_programmatic_tools.py",
+      "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/building-blocks/02_programmatic_tools.py",
+      "license": "Apache-2.0"
+    },
+    "requirements": [
+      "Python 3.8+ for the local simulation.",
+      "No API key for the simulation.",
+      "The official tool-use course requires an Anthropic API key and the anthropic SDK. MCP connector is not required for this lesson."
+    ],
+    "codePath": "sources/cwc-workshops/building-blocks/02_programmatic_tools.py",
+    "nativeCodePath": "sources/courses/tool_use/01_tool_use_overview.ipynb",
+    "keyCode": [
+      {
+        "label": "Tool call contract (pedagogical shape)",
+        "code": "tool_use = {\n  \"name\": \"calendar_read\",\n  \"input\": {\"start\": \"2026-06-02T16:00\", \"end\": \"2026-06-02T17:00\", \"zone\": \"north\"}\n}\n# your code validates input, checks permission, executes, and returns tool_result",
+        "note": "The real API exposes tool_use blocks; a local implementation must still validate and authorize them."
+      },
+      {
+        "label": "Official MCP pattern (context only)",
+        "code": "MCP is a convention for exposing tools/data to an AI application. The game's local nodes are NOT an MCP server.",
+        "note": "The cwc agent-decomposition workshop uses MCP as a production data-access pattern. This project does not ship one."
+      }
+    ],
+    "modifiableParams": [
+      { "name": "tool", "change": "Switch between calendar.read and calendar.write." },
+      { "name": "args_json", "change": "Break JSON, omit a required field, or use a free-text zone." },
+      { "name": "approval", "change": "Turn approval off for the write tool and see it blocked." }
+    ],
+    "expectedOutput": [
+      "A validation result with ok true or false and a specific error.",
+      "For a valid read-only call: simulated tool_result data.",
+      "For a write without approval: blocked_by_policy, not a silent success."
+    ],
+    "commonErrors": [
+      { "error": "invalid_json", "fix": "Use double quotes for JSON keys and values." },
+      { "error": "missing required field", "fix": "Include start, end, and zone for calendar tools." },
+      { "error": "approval_required", "fix": "This is expected for a write tool. Either seek approval or use the read-only tool." }
+    ],
+    "validation": [
+      "Run the default calendar.read call and confirm simulated: true and ok: true.",
+      "Change args_json to a free-text zone and confirm validation fails with a reason.",
+      "Use calendar.write with approval false and confirm blocked_by_policy."
+    ],
+    "simulation": {
+      "label": "Local Python simulation · no paid API",
+      "description": "labs/ch03/simulate.py validates the JSON against a small schema and simulates the tool result. No MCP server or real calendar is contacted.",
+      "params": [
+        {
+          "name": "tool",
+          "label": "Tool",
+          "type": "select",
+          "options": [
+            { "value": "calendar.read", "label": "calendar.read (read-only)" },
+            { "value": "calendar.write", "label": "calendar.write (write)" }
+          ],
+          "default": "calendar.read"
+        },
+        {
+          "name": "args_json",
+          "label": "Tool arguments (JSON)",
+          "type": "textarea",
+          "default": "{\"start\":\"2026-06-02T16:00:00\",\"end\":\"2026-06-02T17:00:00\",\"zone\":\"north\"}"
+        },
+        { "name": "approval", "label": "Human approval recorded", "type": "boolean", "default": false }
+      ]
+    },
+    "native": {
+      "status": "native_claude_only",
+      "title": "Optional original: tool use and programmatic tool calling",
+      "requires": ["Anthropic API key", "anthropic SDK", "Python 3.10+", "Claude-specific tool_use support"],
+      "command": "cd sources/courses/tool_use && open 01_tool_use_overview.ipynb\ncd sources/cwc-workshops/building-blocks && python 02_programmatic_tools.py",
+      "boundary": "The original Programmatic Tool Calling feature uses Claude-specific `allowed_callers` and code-execution tools. MCP servers can expose tools, but this app runs no MCP session. DeepSeek cannot be claimed to replace these features. This chapter's local schema validator is a portable teaching simulation, not an Anthropic tool-calling run.",
+      "notPortable": ["Claude `allowed_callers` and code execution tool", "Claude tool_use blocks", "MCP server runtime"]
+    }
+  },
+  "review": {
+    "title": "Shift Debrief · 03",
+    "reflectionPrompts": [
+      "Which permission would you remove first from a calendar assistant?",
+      "When is a human approval gate the right response to a tool risk?"
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "r03-1",
+        "prompt": "What does a JSON Schema for a tool validate?",
+        "options": [
+          { "id": "a", "text": "The structure and allowed values of arguments.", "correct": true },
+          { "id": "b", "text": "That the model's reasoning is truthful.", "correct": false },
+          { "id": "c", "text": "That the user is authorized to perform the action.", "correct": false }
+        ],
+        "explanation": "Schema validation checks shape and values. Permission checks and truthfulness are separate."
+      },
+      {
+        "id": "r03-2",
+        "prompt": "MCP is used. What still remains your responsibility?",
+        "options": [
+          { "id": "a", "text": "Least privilege, input/output validation, approval for sensitive actions, and reviewing tool behavior.", "correct": true },
+          { "id": "b", "text": "Nothing; MCP makes every tool safe.", "correct": false },
+          { "id": "c", "text": "Only choosing a larger model.", "correct": false }
+        ],
+        "explanation": "MCP standardizes connections, but it does not remove access-control or safety work."
+      }
+    ]
+  }
+}
