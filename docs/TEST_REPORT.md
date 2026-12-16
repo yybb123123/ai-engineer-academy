@@ -21,12 +21,12 @@ bash scripts/verify.sh --full
 | 门禁步骤 | 命令 | 结果 | 证据 |
 |---|---|---|---|
 | 静态语法 | 对前端/服务端/E2E 文件运行 `node --check` | exit 0 | `tests/evidence/static.log` |
-| Node 测试 | `npm test` | exit 0；**27/27 pass** | `tests/evidence/tests.log` |
-| 浏览器 E2E | `node tests/e2e.test.mjs` | exit 0；**8/8 results pass** | `tests/evidence/e2e-summary.json`、`tests/evidence/e2e.log` |
+| Node 测试 | `npm test` | exit 0；**28/28 pass** | `tests/evidence/tests.log` |
+| 浏览器 E2E | `node tests/e2e.test.mjs` | exit 0；**9/9 results pass** | `tests/evidence/e2e-summary.json`、`tests/evidence/e2e.log` |
 
-`npm test` 细分：**13 个单元测试**、**10 个数据/课程测试**、**4 个实验模拟测试**。
+`npm test` 细分：**14 个单元测试**、**10 个数据/课程测试**、**4 个实验模拟测试**。
 
-完整运行的 E2E 耗时约 **58 秒**；总测试套件（含单元/数据/实验测试）更久，但仍只是一次简短的本地验证。所有证据都位于 `tests/evidence/` 下。
+完整运行的 E2E 耗时约 **61 秒**；总测试套件（含单元/数据/实验测试）更久，但仍只是一次简短的本地验证。所有证据都位于 `tests/evidence/` 下。
 
 ## 浏览器测试（通过 Playwright 驱动真实 Chrome）
 
@@ -52,7 +52,7 @@ E2E 测试套件为 `tests/e2e.test.mjs`。它会启动 Chrome，操作真实界
 14. 从章节头部打开“来源”弹窗，其中包含官方仓库/文件链接。
 15. 作品集下载了 JSON、CSV 和 Python 模拟文件；JSON 中包含真实记录的产物。
 
-**结果：** PASS（最后一次完整运行中用时 11.1 秒）。
+**结果：** PASS（最后一次完整运行中用时 10.3 秒）。
 
 ### 2. 提示、完整解答门槛、模拟导师与 API 边界
 
@@ -81,7 +81,7 @@ E2E 测试套件为 `tests/e2e.test.mjs`。它会启动 Chrome，操作真实界
 - 完成摘要可见；
 - 第 09 章还额外检查最终项目产物已进入作品集，并且全部十个章节都计为完成。
 
-**结果：** 第 01–09 章为 PASS；用时 37.9 秒。第 00 章由首次运行测试覆盖，用时 11.1 秒。
+**结果：** 第 01–09 章为 PASS；用时 38.4 秒。第 00 章由首次运行测试覆盖，用时 10.3 秒。
 
 ### 4. 卡牌库、术语表、来源与 3 种视口
 
@@ -103,11 +103,23 @@ E2E 测试套件为 `tests/e2e.test.mjs`。它会启动 Chrome，操作真实界
 - 可选择原生 Claude 模式用于引导；模式徽标会变化；不会发起 Anthropic 网络请求。
 - 可以切回模拟模式。
 - 进度 JSON 下载的文件名符合预期，且不包含 API 密钥。
-- 重置会打开确认对话框，清除章节进度并返回欢迎页。
+- 重置会打开确认对话框，清除章节进度、字号和字体风格并返回欢迎页。
 
 **结果：** PASS。
 
-### 6. 无外部网络 / 无控制台或页面错误
+### 6. 字体设置：字号与字体风格
+
+- 在设置页选择“特大 130%”后，根 CSS 变量为 `1.3`，根字号为 `20.8px`，显示值与本地进度一致。
+- 选择“清晰黑体”和“书卷宋体”后，根元素字体风格与标题字体栈随之切换；选择“编辑风（默认）”可恢复原设计。
+- 在 1280×720、130% 字号下，设置页、首页和练习页均无横向溢出；首页按钮未重叠。
+- 刷新后字号、字体风格和当前值仍然保留。
+- 拖动滑块到 110% 可实时更新；点击“恢复标准字号”恢复 100%。
+- 修改过的字体设置会随重置恢复为 100% 与编辑风。
+- 手动执行了 130% 字号下的全章节/全阶段横向溢出扫描：默认字体风格 60 个页面，书卷宋体与清晰黑体各 60 个页面；全部无横向溢出、无控制台错误。
+
+**结果：** PASS。
+
+### 7. 无外部网络 / 无控制台或页面错误
 
 - 测试套件运行期间的请求：本地源之外为 **0**（忽略 `data:`/`blob:` 下载 URL）。
 - 控制台/页面错误：**0**。
@@ -127,6 +139,7 @@ E2E 测试套件为 `tests/e2e.test.mjs`。它会启动 Chrome，操作真实界
 - `home-after-ch00-1280.png`、`home-1280x720.png`、`home-1440x900.png`、`home-1920x1080.png`
 - `practice-1280x720.png`、`practice-1440x900.png`、`practice-1920x1080.png`
 - `ch01-story-1280.png`、`ch09-review-complete-1280.png`
+- `font-scale-130-1280.png`（130% 字号与书卷宋体）、`home-font-130-1280.png`、`practice-font-130-1280.png`
 - `tutor-1280.png`、`portfolio-1280.png`、`settings-1280.png`、`cards-1280.png`、`glossary-1280.png`、`sources-1280.png`
 
 视觉评审说明见 [VISUAL_REVIEW.md](./VISUAL_REVIEW.md)。

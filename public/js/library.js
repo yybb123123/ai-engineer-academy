@@ -2,7 +2,9 @@ import { escapeHtml, qsa, downloadText, openModal } from './dom.js';
 import { portrait, icon } from './art.js';
 import {
   nextAction, overallCompletion, chapterUnlocked, stageCompleted, firstIncompleteStage,
-  getDueReviews, SKILLS, LEVELS, ONBOARDING_STEPS
+  getDueReviews, SKILLS, LEVELS, ONBOARDING_STEPS,
+  FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_SCALE_DEFAULT, clampFontScale,
+  normalizeFontFamily
 } from './progress.js';
 import { STAGE_LABELS } from './mission-meta.js';
 import { buildPortfolio } from './portfolio.js';
@@ -15,6 +17,17 @@ const EXPERIENCE_LABELS = {
   working: '在职程序员',
   'ai-curious': '用过 AI API'
 };
+const FONT_PRESETS = [
+  { value: 0.9, id: 'small', label: '小', percent: '90%' },
+  { value: 1, id: 'standard', label: '标准', percent: '100%' },
+  { value: 1.15, id: 'large', label: '大', percent: '115%' },
+  { value: 1.3, id: 'xlarge', label: '特大', percent: '130%' }
+];
+const FONT_FAMILY_OPTIONS = [
+  { id: 'editorial', label: '编辑风（默认）' },
+  { id: 'sans', label: '清晰黑体' },
+  { id: 'serif', label: '书卷宋体' }
+];
 
 function levelBar(level) {
   const active = Math.max(0, Math.min(5, Number(level) || 0));
@@ -249,6 +262,10 @@ export function renderPortfolioView(view, ctx) {
 export function renderSettingsView(view, ctx) {
   const { status, progress } = ctx;
   const modes = status.modes || {};
+  const fontScale = clampFontScale(progress.settings.fontScale);
+  const fontPercent = Math.round(fontScale * 100);
+  const fontFamily = normalizeFontFamily(progress.settings.fontFamily);
+  const fontFamilyLabel = FONT_FAMILY_OPTIONS.find((option) => option.id === fontFamily)?.label || '编辑风';
   const missingProfile = !progress.learner.name ? '学徒' : progress.learner.name;
   const skillRows = SKILLS.map((skill) => {
     const level = progress.skills[skill.id]?.level || 0;
@@ -257,6 +274,27 @@ export function renderSettingsView(view, ctx) {
   view.innerHTML = `<div class="library-view settings-view">
     <header class="library-head"><div><div class="kicker">本地设置</div><h1>你的工作室，你的数据。</h1><p>选择运行模式。模拟模式始终可用。你的进度保存在此浏览器中，且绝不包括 API 密钥值。</p></div></header>
     <div class="settings-grid">
+      <section class="settings-card settings-font">
+        <div class="section-kicker">显示</div>
+        <h2>字体</h2>
+        <p>调整整个游戏界面的字号和字体风格。更改会立即生效，并保存在此浏览器中。</p>
+        <div class="font-scale-row">
+          <label for="font-scale">字号</label>
+          <input id="font-scale" type="range" min="${FONT_SCALE_MIN}" max="${FONT_SCALE_MAX}" step="0.05" value="${fontScale}" data-font-scale data-testid="font-scale" aria-label="字号">
+          <output for="font-scale" data-font-scale-value data-testid="font-scale-value">${fontPercent}%</output>
+        </div>
+        <div class="font-presets" role="group" aria-label="字号预设">
+          ${FONT_PRESETS.map((preset) => `<button class="chip-button ${Math.abs(fontScale - preset.value) < 0.001 ? 'is-active' : ''}" type="button" data-font-preset="${preset.value}" data-testid="font-preset-${preset.id}" aria-pressed="${Math.abs(fontScale - preset.value) < 0.001}">${preset.label} ${preset.percent}</button>`).join('')}
+        </div>
+        <div class="font-family-label">字体风格</div>
+        <div class="font-presets" role="group" aria-label="字体风格">
+          ${FONT_FAMILY_OPTIONS.map((option) => `<button class="chip-button ${option.id === fontFamily ? 'is-active' : ''}" type="button" data-font-family="${option.id}" data-testid="font-family-${option.id}" aria-pressed="${option.id === fontFamily}">${option.label}</button>`).join('')}
+        </div>
+        <div class="action-row">
+          <button class="btn btn-quiet btn-small" type="button" data-reset-font-scale data-testid="reset-font-scale">恢复标准字号</button>
+        </div>
+        <p class="microcopy font-scale-note">当前字号：<span data-font-scale-note data-testid="font-scale-note">${fontPercent}%</span>；字体风格：<span data-font-family-note data-testid="font-family-note">${escapeHtml(fontFamilyLabel)}</span>。界面中的代码、路径与技术术语保留原文。</p>
+      </section>
       <section class="settings-card">
         <div class="section-kicker">运行模式</div>
         <div class="mode-cards">
@@ -302,6 +340,49 @@ export function renderSettingsView(view, ctx) {
   view.querySelectorAll('[data-mode]').forEach((button) => button.addEventListener('click', () => {
     ctx.setMode(button.dataset.mode);
   }));
+  const fontInput = view.querySelector('[data-font-scale]');
+  const fontValue = view.querySelector('[data-font-scale-value]');
+  const fontNote = view.querySelector('[data-font-scale-note]');
+  const fontPresetButtons = [...view.querySelectorAll('[data-font-preset]')];
+  const fontFamilyNote = view.querySelector('[data-font-family-note]');
+  const fontFamilyButtons = [...view.querySelectorAll('[data-font-family]')];
+  function syncFontControls(scale) {
+    const percent = Math.round(scale * 100);
+    fontInput.value = String(scale);
+    fontValue.textContent = `${percent}%`;
+    fontNote.textContent = `${percent}%`;
+    fontPresetButtons.forEach((button) => {
+      const active = Math.abs(Number(button.dataset.fontPreset) - scale) < 0.001;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+  function applyFontSetting(scale) {
+    const applied = ctx.setFontScale(scale);
+    syncFontControls(applied);
+  }
+  fontInput.addEventListener('input', () => applyFontSetting(Number(fontInput.value)));
+  fontPresetButtons.forEach((button) => {
+    button.addEventListener('click', () => applyFontSetting(Number(button.dataset.fontPreset)));
+  });
+  view.querySelector('[data-reset-font-scale]').addEventListener('click', () => {
+    applyFontSetting(FONT_SCALE_DEFAULT);
+  });
+  function syncFontFamilyControls(family) {
+    const label = FONT_FAMILY_OPTIONS.find((option) => option.id === family)?.label || '编辑风（默认）';
+    fontFamilyNote.textContent = label;
+    fontFamilyButtons.forEach((button) => {
+      const active = button.dataset.fontFamily === family;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+  fontFamilyButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const applied = ctx.setFontFamily(button.dataset.fontFamily);
+      syncFontFamilyControls(applied);
+    });
+  });
   view.querySelector('[data-refresh-status]').addEventListener('click', async () => {
     await ctx.refreshStatus();
   });
@@ -312,7 +393,7 @@ export function renderSettingsView(view, ctx) {
     openModal({
       title: '重置所有本地进度？',
       testId: 'reset-modal',
-      body: `<p class="lead-copy">这会清除你的技能地图、章节进度、提示、作品集产物和新手引导。除非你已经导出备份，否则无法撤销。</p>
+      body: `<p class="lead-copy">这会清除你的技能地图、章节进度、提示、作品集产物、字体设置和新手引导。除非你已经导出备份，否则无法撤销。</p>
         <div class="action-row"><button class="btn btn-danger" type="button" data-reset-confirm data-testid="reset-confirm">是，重置所有内容</button><button class="btn btn-quiet" type="button" data-modal-close>取消</button></div>`
     });
     const confirm = document.querySelector('[data-reset-confirm]');

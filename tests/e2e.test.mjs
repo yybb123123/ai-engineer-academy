@@ -400,6 +400,10 @@ async function testSettingsModeSwitchAndReset() {
   const saved = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
   assert(!JSON.stringify(saved).includes('DEEPSEEK_API_KEY') && !JSON.stringify(saved).includes('sk-'), 'progress export must not contain API keys');
   await page.screenshot({ path: path.join(EVIDENCE, 'settings-1280.png') });
+  await click(page, '[data-testid="font-preset-xlarge"]');
+  assert(await page.evaluate(() => document.documentElement.style.getPropertyValue('--font-scale')) === '1.3', 'font scale should be changeable before reset');
+  await click(page, '[data-testid="font-family-serif"]');
+  assert(await page.evaluate(() => document.documentElement.dataset.fontFamily) === 'serif', 'font family should be changeable before reset');
   await click(page, '[data-testid="reset-progress"]');
   await page.waitForSelector('[data-testid="reset-modal"]');
   await click(page, '[data-testid="reset-confirm"]');
@@ -407,6 +411,77 @@ async function testSettingsModeSwitchAndReset() {
   assert(page.url().includes('#/onboarding'), 'reset should return to onboarding');
   const afterReset = await page.evaluate(() => JSON.parse(localStorage.getItem('aie-academy-progress-v1')));
   assert(Object.keys(afterReset.chapters).length === 0, 'reset should clear chapters');
+  assert(afterReset.settings.fontScale === 1, 'reset should restore the default font scale');
+  assert(await page.evaluate(() => document.documentElement.style.getPropertyValue('--font-scale')) === '1', 'reset should restore the rendered font scale');
+  assert(afterReset.settings.fontFamily === 'editorial', 'reset should restore the default font family');
+  assert(await page.evaluate(() => document.documentElement.dataset.fontFamily) === 'editorial', 'reset should restore the rendered font family');
+  await context.close();
+}
+
+async function testFontSizeControl() {
+  // Seed once through localStorage rather than addInitScript: addInitScript would
+  // overwrite the saved font scale again on reload and hide persistence bugs.
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const page = await context.newPage();
+  track(page, 'font-size');
+  await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
+    'aie-academy-progress-v1',
+    JSON.stringify(seedForChapter('ch02', ['story', 'learn']))
+  ]);
+  await page.goto(`${BASE}/?font-test=1#/settings`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('[data-testid="font-preset-xlarge"]');
+  assert((await page.locator('[data-testid="font-scale-value"]').innerText()).includes('100%'), 'font control should start at 100%');
+  assert(await page.evaluate(() => document.documentElement.dataset.fontFamily) === 'editorial', 'font family should start as editorial');
+  await click(page, '[data-testid="font-preset-xlarge"]');
+  assert((await page.locator('[data-testid="font-scale-value"]').innerText()).includes('130%'), 'font preset should show 130%');
+  assert(await page.locator('[data-testid="font-scale"]').inputValue() === '1.3', 'font slider should reflect the preset');
+  const scale = await page.evaluate(() => document.documentElement.style.getPropertyValue('--font-scale'));
+  assert(scale === '1.3', 'font scale CSS variable should be 1.3');
+  const rootSize = await page.evaluate(() => getComputedStyle(document.documentElement).fontSize);
+  assert(rootSize === '20.8px', 'root font size should scale to 130%');
+  const savedScale = await page.evaluate(() => JSON.parse(localStorage.getItem('aie-academy-progress-v1')).settings.fontScale);
+  assert(savedScale === 1.3, 'font scale should be saved in local progress');
+  await click(page, '[data-testid="font-family-sans"]');
+  assert(await page.evaluate(() => document.documentElement.dataset.fontFamily) === 'sans', 'sans font family should apply');
+  assert((await page.evaluate(() => getComputedStyle(document.querySelector('.library-head h1')).fontFamily)).includes('Avenir Next'), 'sans style should change headings to the sans stack');
+  await click(page, '[data-testid="font-family-serif"]');
+  assert(await page.evaluate(() => document.documentElement.dataset.fontFamily) === 'serif', 'serif font family should apply');
+  assert((await page.evaluate(() => getComputedStyle(document.querySelector('.library-head h1')).fontFamily)).includes('Songti SC'), 'serif style should add the Songti fallback');
+  assert(await page.evaluate(() => JSON.parse(localStorage.getItem('aie-academy-progress-v1')).settings.fontFamily) === 'serif', 'font family should be saved');
+  await assertNoHorizontalOverflow(page, 'settings font 130%');
+  await page.screenshot({ path: path.join(EVIDENCE, 'font-scale-130-1280.png') });
+
+  await gotoHash(page, '#/');
+  await page.waitForSelector('[data-testid="continue-learning"]');
+  await assertNoHorizontalOverflow(page, 'home font 130%');
+  await assertNoOverlappingButtons(page, 'home font 130%');
+  await page.screenshot({ path: path.join(EVIDENCE, 'home-font-130-1280.png') });
+  await gotoHash(page, '#/chapter/ch02/practice');
+  await waitStage(page, 'practice');
+  await page.waitForSelector('.activity-resource');
+  await assertNoHorizontalOverflow(page, 'practice font 130%');
+  await page.screenshot({ path: path.join(EVIDENCE, 'practice-font-130-1280.png') });
+
+  await gotoHash(page, '#/settings');
+  await page.waitForSelector('[data-testid="font-preset-xlarge"]');
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('[data-testid="font-preset-xlarge"]');
+  assert((await page.locator('[data-testid="font-scale-value"]').innerText()).includes('130%'), 'font scale should survive reload');
+  assert(await page.evaluate(() => document.documentElement.style.getPropertyValue('--font-scale')) === '1.3', 'font CSS should survive reload');
+  assert(await page.evaluate(() => document.documentElement.dataset.fontFamily) === 'serif', 'font family should survive reload');
+  assert((await page.locator('[data-testid="font-family-note"]').innerText()).includes('书卷宋体'), 'font family label should survive reload');
+  await click(page, '[data-testid="font-family-editorial"]');
+  assert(await page.evaluate(() => document.documentElement.dataset.fontFamily) === 'editorial', 'editorial font family should be restorable');
+  await page.locator('[data-testid="font-scale"]').evaluate((input) => {
+    input.value = '1.1';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  assert((await page.locator('[data-testid="font-scale-value"]').innerText()).includes('110%'), 'slider should update the displayed value');
+  assert(await page.evaluate(() => document.documentElement.style.getPropertyValue('--font-scale')) === '1.1', 'slider should update the CSS scale');
+  await click(page, '[data-testid="reset-font-scale"]');
+  assert((await page.locator('[data-testid="font-scale-value"]').innerText()).includes('100%'), 'reset should restore 100%');
+  assert(await page.evaluate(() => document.documentElement.style.getPropertyValue('--font-scale')) === '1', 'reset should restore the root scale');
   await context.close();
 }
 
@@ -419,6 +494,7 @@ async function main() {
   await runTest('all ten chapters: every stage completes in a real browser', testAllChapters);
   await runTest('library, glossary, sources, and 3 viewports', testLibraryAndViewports);
   await runTest('settings mode switch, no-key boundary, progress export, and reset', testSettingsModeSwitchAndReset);
+  await runTest('font settings: size and family apply, persist, reset, and survive 130% reflow', testFontSizeControl);
 
   const failures = results.filter((r) => r.status === 'fail');
   const noExternal = externalRequests.length === 0;

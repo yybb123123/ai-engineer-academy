@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {
   createProgress, normalizeProgress, applyDiagnostic, introduceSkills, recordSkillCheck,
   markStageComplete, chapterUnlocked, stageUnlocked, stageCompleted, scheduleReviews,
-  getDueReviews, nextAction, applyOutcome, STAGE_ORDER, firstIncompleteStage
+  getDueReviews, nextAction, applyOutcome, STAGE_ORDER, firstIncompleteStage,
+  clampFontScale, FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_SCALE_DEFAULT,
+  normalizeFontFamily, FONT_FAMILY_DEFAULT
 } from '../public/js/progress.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -18,11 +20,30 @@ test('new progress starts with zero skills and welcome onboarding', () => {
   const p = createProgress(1000);
   assert.equal(p.onboarding.step, 'welcome');
   assert.equal(Object.keys(p.skills).length, 11);
+  assert.equal(p.settings.fontScale, FONT_SCALE_DEFAULT);
   for (const skill of Object.values(p.skills)) {
     assert.equal(skill.level, 0);
     assert.equal(skill.checks.length, 0);
   }
   assert.equal(p.chapters.ch00, undefined);
+});
+
+test('font scale setting is clamped and repaired during normalization', () => {
+  assert.equal(clampFontScale(0.1), FONT_SCALE_MIN);
+  assert.equal(clampFontScale(99), FONT_SCALE_MAX);
+  assert.equal(clampFontScale('not-a-number'), FONT_SCALE_DEFAULT);
+  assert.equal(normalizeFontFamily('sans'), 'sans');
+  assert.equal(normalizeFontFamily('not-a-family'), FONT_FAMILY_DEFAULT);
+  const p = createProgress();
+  p.settings.fontScale = 9;
+  const normalized = normalizeProgress(p);
+  assert.equal(normalized.settings.fontScale, FONT_SCALE_MAX);
+  const repaired = normalizeProgress({ ...p, settings: { ...p.settings, fontScale: 'bad' } });
+  assert.equal(repaired.settings.fontScale, FONT_SCALE_DEFAULT);
+  assert.equal(normalizeProgress(createProgress()).settings.fontScale, FONT_SCALE_DEFAULT);
+  const repairedFamily = normalizeProgress({ ...p, settings: { ...p.settings, fontFamily: 'bogus' } });
+  assert.equal(repairedFamily.settings.fontFamily, FONT_FAMILY_DEFAULT);
+  assert.equal(normalizeProgress(createProgress()).settings.fontFamily, FONT_FAMILY_DEFAULT);
 });
 
 test('diagnostic places only answered skills and leaves unsure at zero', () => {

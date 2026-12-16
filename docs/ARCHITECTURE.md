@@ -27,6 +27,7 @@ Browser (127.0.0.1:4320)
 | 课程内容 | `curriculum/chapters/*.json`、`curriculum/*.json` | 学习内容的唯一来源；生成的文档由它派生 |
 | 进度规则 | `public/js/progress.js` | 纯函数；不依赖 DOM 或存储；有单元测试 |
 | 应用编排 | `public/js/app.js` | 路由、localStorage、模态框、导师、模式/档案 |
+| 启动前字号 | `public/js/preboot.js` | 在主应用启动前从本地进度恢复 `--font-scale`，避免刷新跳变 |
 | 新手引导 | `public/js/onboarding.js` | 欢迎 / 个人资料 / 能力检查 / 交互教程 |
 | 任务外壳 | `public/js/mission.js` | 章节轨道、阶段标签页、阶段分发、完成摘要 |
 | 阶段视图 | `mission-meta.js`、`mission-rail.js`、`mission-labs.js`、`mission-review.js` | 元数据、提示/导师侧栏、实验表单、复盘检查 |
@@ -160,7 +161,10 @@ welcome → profile → assessment → tutorial → firstMission
 ## 8. 本地持久化
 
 - 键：浏览器 `localStorage` 中的 `aie-academy-progress-v1`。
-- 每次有意义的变更都会保存（新手引导、阶段完成、使用提示、模式、重置）。
+- 每次有意义的变更都会保存（新手引导、阶段完成、使用提示、模式、字号、重置）。
+- 设置中包含 `settings.fontScale`（0.9–1.3，默认 1.0）与 `settings.fontFamily`（`editorial` / `sans` / `serif`，默认 `editorial`）。前者由根 CSS 变量 `--font-scale` 控制全站字号，后者通过根元素 `data-font-family` 切换字体栈。
+- 页面加载时，`preboot.js` 先恢复字号与字体风格；`boot()` 在读取进度后再次调用 `applyFontScale`、`applyFontFamily`。设置滑块、预设按钮、字体风格按钮和“恢复标准字号”会立即更新并保存。
+- 把本地进度重置为全新对象时，也会把字号恢复为 100%、字体风格恢复为编辑风。
 - 启动时，`normalizeProgress(JSON.parse(raw))` 会修复缺失字段，并把等级限制在 0–5。
 - 如果存储损坏或不可用，应用会新建一份进度对象并显示一条提示；不会静默失败。
 - 不会向服务器发送任何学习数据。可下载的进度 JSON 是本地副本。
@@ -243,7 +247,7 @@ welcome → profile → assessment → tutorial → firstMission
 - `tests/unit.test.mjs`：纯进度规则。
 - `tests/data.test.mjs`：课程结构、引用、卡牌/术语覆盖、源文件存在性。
 - `tests/labs.test.mjs`：所有 Python 模拟、默认值、不安全输入、确定性。
-- `tests/e2e.test.mjs`：真实 Chrome Playwright；覆盖新手引导、Ch00 全流程、刷新、下一章、提示/完整解答/导师、全部十章、3 种视口、资料库视图、下载、模式、重置、无外部请求、无密钥边界。
+- `tests/e2e.test.mjs`：真实 Chrome Playwright；覆盖新手引导、Ch00 全流程、刷新、下一章、提示/完整解答/导师、全部十章、3 种视口、资料库视图、下载、模式、重置、字体设置（130% 重排/持久化/恢复/字体风格）、无外部请求、无密钥边界。
 - `tests/e2e-helpers.mjs`：可复用的浏览器求解器，尽可能从课程数据推导答案。
 - `scripts/verify.sh --full`：运行静态语法检查、Node 测试和浏览器测试套件；写入 `tests/evidence/summary.json`。
 

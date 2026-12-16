@@ -3,7 +3,8 @@ import { logoMark, icon } from './art.js';
 import {
   STORAGE_KEY, CHAPTER_IDS, SKILLS, LEVELS, ONBOARDING_STEPS, STAGE_ORDER,
   createProgress, normalizeProgress, markStageComplete, introduceSkills, applyOutcome,
-  recordSkillCheck, scheduleReviews, stageCompleted, firstIncompleteStage, nextAction
+  recordSkillCheck, scheduleReviews, stageCompleted, firstIncompleteStage, nextAction,
+  clampFontScale, normalizeFontFamily
 } from './progress.js';
 import { renderHomeView, renderCardsView, renderGlossaryView, renderSourcesView, renderPortfolioView, renderSettingsView } from './library.js';
 import { renderOnboardingView } from './onboarding.js';
@@ -43,6 +44,16 @@ function modeLabel(mode) {
 
 function modeClass(mode) {
   return mode === 'deepseek' ? 'mode-deepseek' : mode === 'native_claude' ? 'mode-native' : 'mode-simulation';
+}
+
+function applyFontScale(scale) {
+  const value = clampFontScale(scale);
+  document.documentElement.style.setProperty('--font-scale', String(value));
+  document.documentElement.dataset.fontScale = String(value);
+}
+
+function applyFontFamily(family) {
+  document.documentElement.dataset.fontFamily = normalizeFontFamily(family);
 }
 
 function saveProgress(ctx) {
@@ -412,6 +423,8 @@ function completeReviewStage(chapter, { score, correct, total, answers }) {
 function resetProgress() {
   const ctx = APP;
   ctx.progress = createProgress(Date.now());
+  applyFontScale(ctx.progress.settings.fontScale);
+  applyFontFamily(ctx.progress.settings.fontFamily);
   ctx.ui = { replay: null, assessmentResult: null };
   saveProgress(ctx);
   const modalRoot = document.getElementById('modal-root');
@@ -464,6 +477,24 @@ function setMode(mode) {
       : '原生 Claude 模式已启用（用于引导）。本应用仍不会代理 Anthropic 调用。');
 }
 
+function setFontScale(scale) {
+  const ctx = APP;
+  const value = clampFontScale(scale);
+  ctx.progress.settings.fontScale = value;
+  ctx.save();
+  applyFontScale(value);
+  return value;
+}
+
+function setFontFamily(family) {
+  const ctx = APP;
+  const value = normalizeFontFamily(family);
+  ctx.progress.settings.fontFamily = value;
+  ctx.save();
+  applyFontFamily(value);
+  return value;
+}
+
 function createAppContext(data, progress) {
   const ctx = {
     progress,
@@ -501,6 +532,8 @@ function createAppContext(data, progress) {
   ctx.completeReviewStage = completeReviewStage;
   ctx.refreshStatus = refreshStatus;
   ctx.setMode = setMode;
+  ctx.setFontScale = setFontScale;
+  ctx.setFontFamily = setFontFamily;
   ctx.resetProgress = resetProgress;
   ctx.downloadPythonPrototype = downloadPythonPrototype;
   return ctx;
@@ -527,6 +560,8 @@ async function boot() {
     const loaded = loadStoredProgress();
     storedWarning = loaded.warning;
     APP = createAppContext({ status, diagnostic, tutorial, cards, glossary, sources, chapters }, loaded.progress);
+    applyFontScale(APP.progress.settings.fontScale);
+    applyFontFamily(APP.progress.settings.fontFamily);
     if (!APP.initialized) {
       APP.initialized = true;
       window.addEventListener('hashchange', () => {

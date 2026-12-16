@@ -30,6 +30,21 @@ export const LEVELS = [
 
 export const STAGE_ORDER = ['story', 'learn', 'practice', 'challenge', 'lab', 'review'];
 export const CHAPTER_IDS = ['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09'];
+export const FONT_SCALE_MIN = 0.9;
+export const FONT_SCALE_MAX = 1.3;
+export const FONT_SCALE_DEFAULT = 1;
+export const FONT_FAMILIES = ['editorial', 'sans', 'serif'];
+export const FONT_FAMILY_DEFAULT = 'editorial';
+
+export function clampFontScale(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return FONT_SCALE_DEFAULT;
+  return Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, Math.round(number * 100) / 100));
+}
+
+export function normalizeFontFamily(value) {
+  return FONT_FAMILIES.includes(value) ? value : FONT_FAMILY_DEFAULT;
+}
 
 export const ONBOARDING_STEPS = [
   { id: 'welcome', label: '欢迎' },
@@ -89,7 +104,9 @@ export function createProgress(now = Date.now()) {
     skills,
     chapters: {},
     settings: {
-      mode: 'simulation'
+      mode: 'simulation',
+      fontScale: FONT_SCALE_DEFAULT,
+      fontFamily: FONT_FAMILY_DEFAULT
     },
     history: [],
     artifacts: {},
@@ -107,6 +124,8 @@ export function normalizeProgress(input, now = Date.now()) {
   progress.learner = { ...base.learner, ...(input.learner || {}) };
   progress.onboarding = { ...base.onboarding, ...(input.onboarding || {}) };
   progress.settings = { ...base.settings, ...(input.settings || {}) };
+  progress.settings.fontScale = clampFontScale(progress.settings.fontScale);
+  progress.settings.fontFamily = normalizeFontFamily(progress.settings.fontFamily);
   progress.stats = { ...base.stats, ...(input.stats || {}) };
   progress.history = Array.isArray(input.history) ? input.history.slice(-200) : [];
   progress.artifacts = input.artifacts && typeof input.artifacts === 'object' ? input.artifacts : {};

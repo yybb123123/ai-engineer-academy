@@ -19,6 +19,7 @@
 - 不要在页面加载或普通点击时发起外部 AI API 调用。
 - 即使没有 API 密钥，所有核心学习路径也必须可用。
 - 学习进度保存在本地（`localStorage`），刷新后必须保留。
+- 字体设置保存在 `progress.settings.fontScale`（0.9–1.3）与 `progress.settings.fontFamily`（`editorial` / `sans` / `serif`）；`public/js/preboot.js` 在启动前恢复设置。CSS 字号使用 `rem`，保持 130% 下无横向溢出。
 - 课程内容放在 `curriculum/*.json` 中，不要硬编码到界面。
 - 实验保持为本地模拟脚本，并标记 `simulated: true`；原生 Claude 实验需要各自的 Anthropic 环境，本应用不代理。
 - DeepSeek 是苏格拉底式导师的可选项，不能替代 Claude Agent SDK 或 Managed Agents。
