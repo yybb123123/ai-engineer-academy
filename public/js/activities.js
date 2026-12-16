@@ -22,6 +22,6 @@ export function renderActivity(container, chapter, task, ctx) {
     case 'projectStudio': return renderProjectStudio(container, task, ctx);
     case 'capstone': return renderCapstone(container, chapter, task, ctx);
     default:
-      container.innerHTML = `<div class="callout">Unknown activity type: ${escapeHtml(task.type)}</div>`;
+      container.innerHTML = `<div class="callout">未知活动类型：${escapeHtml(task.type)}</div>`;
   }
 }

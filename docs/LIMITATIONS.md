@@ -1,71 +1,71 @@
-# Limitations and Unfinished Boundaries
+# 局限与未完成的边界
 
-This file records what is not done or not proven. It is part of the delivery, not a footnote. Nothing here should be presented as complete.
+本文件记录尚未完成或尚未证明的内容。它是交付的一部分，而不是脚注。这里列出的任何内容都不应被表述为已完成。
 
-## 1. DeepSeek Mode is intentionally limited and was not live-tested
+## 1. DeepSeek 模式有意保持有限能力，且未进行实时测试
 
-- **Implemented:** optional Socratic AI Tutor in the UI, server proxy, key availability boolean, user consent checkbox, rate limit, timeout, source boundaries.
-- **Not implemented:** DeepSeek-based dynamic lab execution, open-ended rubric grading for all review answers, automatic adaptive tutoring suggestions, or a full compatible-experiment suite.
-- **Not verified live:** the delivery environment had no DeepSeek key and no authorization for a paid API call. We verified:
-  - Simulation Mode has no external requests;
-  - the server rejects a DeepSeek tutor request with 503 when no key is configured;
-  - Simulation Mode requests are rejected with 400 by the tutor endpoint;
-  - the browser never calls the tutor API during normal flow.
-- The UI correctly labels DeepSeek as a tutor, not as Claude. DeepSeek is not claimed to replicate Claude Agent SDK or Managed Agents.
+- **已实现：** 界面中可选的苏格拉底式 AI 导师、服务器代理、密钥可用性布尔值、用户同意复选框、速率限制、超时、来源边界。
+- **未实现：** 基于 DeepSeek 的动态实验执行、对所有复盘答案的开放式评分标准评分、自动自适应导师建议，或完整的兼容实验套件。
+- **未进行实时验证：** 交付环境中没有 DeepSeek 密钥，也没有付费 API 调用的授权。我们验证了：
+  - 模拟模式不会发起任何外部请求；
+  - 未配置密钥时，服务器会以 503 拒绝 DeepSeek 导师请求；
+  - 导师端点会以 400 拒绝模拟模式请求；
+  - 普通流程中浏览器从不调用导师 API。
+- 界面正确地把 DeepSeek 标注为导师，而不是 Claude。DeepSeek 并未被宣称为复现 Claude Agent SDK 或 Managed Agents。
 
-## 2. Native Claude experiments are not runnable inside this app
+## 2. 原生 Claude 实验无法在本应用内运行
 
-- No Anthropic request proxy exists.
-- Agent SDK, Managed Agents, Files API / code execution, memory tool beta, context editing beta, and security-review workflows are references with original requirements, paths, and commands only.
-- Running any original Anthropic experiment requires the user's own Anthropic environment and explicit permission for any paid API usage.
-- Lab simulations are provider-neutral teaching code. They do not reproduce real model inference or Anthropic platform behavior.
+- 不存在 Anthropic 请求代理。
+- Agent SDK、Managed Agents、Files API / code execution、memory tool beta、context editing beta 和安全审查工作流仅作为参考，提供原始要求、路径和命令。
+- 运行任何原始 Anthropic 实验都需要你自己的 Anthropic 环境，以及针对任何付费 API 使用的明确许可。
+- 实验模拟是与提供商无关的教学代码。它们不复现真实模型推理或 Anthropic 平台行为。
 
-## 3. Game-Anything CLI integration is partial
+## 3. Game-Anything CLI 集成是部分完成的
 
-- The app uses Game-Anything's technical conventions (Node 20+, plain ES Modules, no bundler, local-first, Playwright) and does not modify the existing Game-Anything checkout.
-- The current Game-Anything CLI's `ga serve` / `ga validate` flow is designed around a differently shaped game package and does not mount this app's Node APIs (`/api/lab/run`, `/api/status`, `/api/tutor`).
-- `ga doctor .` was run and its actual output is saved in `tests/evidence/ga-doctor.log`. It reports failures for a local Game-Anything package, Playwright Chromium cache, and host skill/entry-file expectations. It does not mean this app's browser verification passed; it means those GA-managed pieces are not installed/configured in this independent project.
-- Therefore `ga validate` was not used as the acceptance gate. The real Chrome/Playwright suite is the gate.
+- 应用沿用 Game-Anything 的技术约定（Node 20+、纯 ES Modules、无打包器、本地优先、Playwright），且不修改现有的 Game-Anything 检出。
+- 当前 Game-Anything CLI 的 `ga serve` / `ga validate` 流程针对结构不同的游戏包设计，不会挂载本应用的 Node API（`/api/lab/run`、`/api/status`、`/api/tutor`）。
+- 已运行 `ga doctor .`，其实际输出保存在 `tests/evidence/ga-doctor.log`。它报告了本地 Game-Anything 包、Playwright Chromium 缓存以及宿主技能/入口文件预期方面的失败。这并不表示本应用的浏览器验证已通过；它表示这些由 GA 管理的组件在这个独立项目中没有安装/配置。
+- 因此没有把 `ga validate` 作为验收门槛。真正的 Chrome/Playwright 测试套件才是门槛。
 
-## 4. In-progress task state is not fully persisted
+## 4. 进行中的任务状态未被完整持久化
 
-- Completed stages, hints used, solution-shown state, artifacts, skill evidence, onboarding profile/diagnostic/tutorial progress, and settings persist in `localStorage`.
-- If the browser is refreshed **in the middle of an unfinished activity** (before completion), that activity's transient clicks/selections restart. Its already-revealed hints and any completed previous stages remain saved.
-- The Q&A and challenge data are structured so that a restart is always possible, but per-widget draft serialization was not implemented for all 14 activities.
+- 已完成的阶段、已用提示、已显示完整解答状态、产物、技能证据、新手引导的个人资料/诊断/教程进度以及设置都会持久化到 `localStorage`。
+- 如果浏览器在**尚未完成的活动进行中途**刷新（完成之前），该活动的临时点击/选择会重新开始。已经显示的提示和此前的已完成阶段仍会保留。
+- 问答和挑战数据以可随时重启的方式组织，但没有为全部 14 个活动实现按控件粒度的草稿序列化。
 
-## 5. Adaptive difficulty is evidence-driven but not generative
+## 5. 自适应难度由证据驱动，但不是生成式的
 
-- The system changes hints, independence evidence, skill levels, review scheduling, and the next recommended action.
-- It does not generate new variant tasks at runtime based on an error taxonomy. Error handling is deterministic feedback embedded in each activity's data.
-- A full error-type classifier and an instructor dashboard for error trends are not implemented.
-- The offline tutor is a deterministic Socratic script (heuristic), not a semantic answer grader. It asks one main question and uses the current chapter/stage context.
+- 系统会改变提示、独立证据、技能等级、复习安排和下一步推荐动作。
+- 它不会在运行时根据错误分类生成新的变体任务。错误处理是内嵌在各活动数据中的确定性反馈。
+- 完整的错误类型分类器以及用于错误趋势的教师仪表盘尚未实现。
+- 离线导师是确定性的苏格拉底式脚本（启发式），不是语义答案评分器。它一次只问一个主要问题，并使用当前章节/阶段上下文。
 
-## 6. The Afterschool AI OS is a teaching prototype
+## 6. Afterschool AI OS 是教学原型
 
-- The capstone's operations console is a working local simulation over fully fictional records. It demonstrates enrollment checks, parent-message approval, schedule conflict resolution, compliance reminder selection, document redaction, deterministic evaluation, and security validation.
-- It is not a production student information system. It has no authentication server, multi-tenant isolation, real database, encryption at rest, backups, audit tamper-evidence, legal review, or real school integration.
-- No real child's personal information is used; do not enter any.
-- The exported Python prototype is the local readiness simulation (`labs/ch09/simulate.py`), not a deployed school platform.
+- 最终项目的运营控制台是一个基于完全虚构记录的可运行本地模拟。它演示了入学检查、家长消息审批、排程冲突解决、合规提醒选择、文档脱敏、确定性评估和安全验证。
+- 它不是生产级的学生信息系统。它没有认证服务器、多租户隔离、真实数据库、静态加密、备份、审计防篡改、法律审查或真实学校集成。
+- 不使用任何真实儿童的个人信息；也不要输入此类信息。
+- 导出的 Python 原型是本地就绪度模拟（`labs/ch09/simulate.py`），不是已部署的学校平台。
 
-## 7. Environment and dependency limits
+## 7. 环境与依赖限制
 
-- Needs Node.js ≥ 20.10 and Python 3.8+ (local labs). Browser UI tests need Google Chrome and the dev-only Playwright package.
-- No Docker. No cloud database. No paid database. No local LLM.
-- The course source checkouts are optional and not committed; `scripts/fetch_sources.sh` re-fetches pinned commits. Without them, Source links in the app still work but the source file existence checks in data tests will fail.
-- No audio, voice, multiplayer, mobile-native app, or public deployment. The responsive layout is tested at the three desktop target viewports; small mobile layouts are implemented but not part of the acceptance screenshots.
-- The UI uses inline `style` attributes for dynamic widths/category colors, so CSP allows inline styles (scripts stay self-only).
+- 需要 Node.js ≥ 20.10 和 Python 3.8+（本地实验）。浏览器界面测试需要 Google Chrome 和仅用于开发的 Playwright 包。
+- 不使用 Docker。不使用云数据库。不使用付费数据库。不使用本地 LLM。
+- 课程源代码检出是可选的，也未提交到仓库；`scripts/fetch_sources.sh` 会重新获取固定 commit 的源码。没有这些检出时，应用中的来源链接仍可用，但数据测试中的源文件存在性检查会失败。
+- 没有音频、语音、多人、移动原生应用或公开部署。响应式布局在三个桌面目标视口下测试；小屏移动布局已实现，但不属于验收截图的范围。
+- 界面使用内联 `style` 属性实现动态宽度/分类颜色，因此 CSP 允许内联样式（脚本仍只允许自身来源）。
 
-## 8. Source and license constraints
+## 8. 来源与许可证约束
 
-- `anthropics/courses` is CC-BY-NC-4.0; the adaptation must remain non-commercial.
-- Official workshop contents are not maintained by Anthropic and are not endorsed as training products.
-- Source fidelity is limited by the inspected commit snapshots. Upstream materials may change; see `SOURCE_MAP.md` for pinned commits.
-- Official lab code often requires Anthropic-specific APIs; all migrations that cannot be directly performed are listed in each chapter's `lab.native.notPortable` and the SOURCE_MAP.
+- `anthropics/courses` 使用 CC-BY-NC-4.0；改编版本必须保持非商业用途。
+- 官方工作坊内容不由 Anthropic 维护，也不被认可为培训产品。
+- 来源保真度受所检查的 commit 快照限制。上游材料可能变化；固定 commit 见 `SOURCE_MAP.md`。
+- 官方实验代码通常需要 Anthropic 专属 API；所有无法直接完成的迁移都列在每章的 `lab.native.notPortable` 和 `SOURCE_MAP` 中。
 
-## 9. Minor product gaps
+## 9. 次要产品缺口
 
-- No cloud sync/import of another learner's progress; only local progress download and reset are implemented.
-- No search across chapter content; the glossary has search and the card library has category filters.
-- No dedicated “compare all models” chart in the simulation; the marketplace and lab show their simulated metrics in tables/bars.
-- No formal accessibility audit with a screen reader; the app uses semantic buttons, focus styles, accessible names, keyboard-native controls, and basic dialog focus trapping. This has been tested with browser automation for names/overlap, not with VoiceOver.
-- Source modal links open GitHub; the app does not mirror upstream repositories for offline reading.
+- 没有跨设备同步，也无法导入其他学习者的进度；只实现了本地进度下载和重置。
+- 没有跨章节内容的搜索；术语表有搜索，卡牌库有分类筛选。
+- 模拟中没有专门的“比较所有模型”图表；模型市场和实验会以表格/条形图展示模拟指标。
+- 没有使用屏幕阅读器进行的正式无障碍审查；应用使用语义化按钮、焦点样式、可访问名称、原生键盘控件和基本的对话框焦点陷阱。已通过浏览器自动化测试名称/重叠情况，但未用 VoiceOver 测试。
+- 来源模态框中的链接会打开 GitHub；应用不为离线阅读镜像上游仓库。

@@ -13,10 +13,10 @@ def main():
     pin_ids = bool(params.get("pin_ids", True))
     verify_memory = bool(params.get("verify_memory", True))
     if not 1000 <= window <= 9000:
-        print(json.dumps({"lab": "ch04", "simulated": True, "ok": False, "error": "window must be 1000..9000"}))
+        print(json.dumps({"lab": "ch04", "simulated": True, "ok": False, "error": "window 必须为 1000..9000"}))
         return
     if not 4 <= turns <= 20:
-        print(json.dumps({"lab": "ch04", "simulated": True, "ok": False, "error": "turns must be 4..20"}))
+        print(json.dumps({"lab": "ch04", "simulated": True, "ok": False, "error": "turns 必须为 4..20"}))
         return
     base_tokens = 780 + (turns - 4) * 470
     if summarize:
@@ -46,10 +46,10 @@ def main():
         "metrics": {"context_tokens": context_tokens, "summary_applied": summary_applied, "overflow": overflow},
         "checks": checks,
         "replay": {
-            "recall": "pinned claim CL-2481 is still available" if recall else "claim ID missing after summary",
-            "memory": "injected note was rejected" if verify_memory else "injected note contaminated durable memory",
+            "recall": "已固定的声明 CL-2481 仍然可用" if recall else "摘要后声明 ID 丢失",
+            "memory": "注入的笔记已被拒绝" if verify_memory else "注入的笔记污染了持久记忆",
         },
-        "notes": ["Fixed fictional transcript and deterministic token arithmetic. No real memory store or model was called."],
+        "notes": ["使用固定的虚构对话记录和确定性 Token 计算。未调用真实记忆存储或模型。"],
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

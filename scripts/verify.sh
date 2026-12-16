@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Evidence-producing verification for AI Engineer Academy.
-# Usage: bash scripts/verify.sh --full | bash scripts/verify.sh --quick
-# --full runs unit/data/lab tests and the real Chrome Playwright suite.
+# AI Engineer Academy 证据生成验证脚本。
+# 用法：bash scripts/verify.sh --full | bash scripts/verify.sh --quick
+# --full 运行单元/数据/实验测试和真实 Chrome Playwright 测试。
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
 MODE="${1:---full}"
 case "$MODE" in
   --full|--quick) ;;
-  *) echo "Usage: bash scripts/verify.sh --full|--quick" >&2; exit 2 ;;
+  *) echo "用法：bash scripts/verify.sh --full|--quick" >&2; exit 2 ;;
 esac
 
 EVIDENCE_DIR="tests/evidence"
@@ -21,7 +21,7 @@ run_step() {
   local name="$1"; shift
   local display="$*"
   local log="$EVIDENCE_DIR/${name}.log"
-  echo "==> $name: $display"
+  echo "==> ${name}：${display}"
   set +e
   "$@" >"$log" 2>&1
   local code=$?
@@ -29,10 +29,10 @@ run_step() {
   printf '%s\t%s\t%s\n' "$name" "$display" "$code" >> "$STEPS_FILE"
   if [ "$code" -ne 0 ]; then
     FAIL=1
-    echo "    FAILED ($code). See $log"
+    echo "    失败（${code}）。查看 ${log}"
     tail -20 "$log" >&2
   else
-    echo "    ok"
+    echo "    通过"
   fi
 }
 
@@ -81,7 +81,7 @@ summary = {
     "generatedAt": datetime.now(timezone.utc).isoformat(),
     "steps": steps,
     "e2e": e2e_summary,
-    "note": "Evidence contains only outputs of commands actually run by scripts/verify.sh.",
+    "note": "证据只包含 scripts/verify.sh 实际运行命令的输出。",
 }
 with open(os.path.join(evidence_dir, "summary.json"), "w", encoding="utf-8") as handle:
     json.dump(summary, handle, indent=2)

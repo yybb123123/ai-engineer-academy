@@ -1,13 +1,13 @@
-# Technical Architecture
+# 技术架构
 
-## 1. Overview
+## 1. 概述
 
-AI Engineer Academy is a local, two-process application:
+AI Engineer Academy 是一个本地运行的双进程应用：
 
-1. **Node HTTP server** (`server/server.mjs`) — static files, local lab execution, optional DeepSeek proxy, and mode availability.
-2. **Browser ES Modules** (`public/js/*.js`) — all UI, game logic, progress, SVG art, and local portfolio generation.
+1. **Node HTTP 服务器**（`server/server.mjs`）——静态文件、本地实验执行、可选的 DeepSeek 代理，以及模式可用性。
+2. **浏览器 ES Modules**（`public/js/*.js`）——全部界面、游戏逻辑、进度、SVG 美术和本地作品集生成。
 
-No bundler, framework, database, Docker, or cloud service is required. The browser has no direct model API access and never receives key values.
+不需要打包器、框架、数据库、Docker 或云服务。浏览器不能直接访问模型 API，也永远不会收到密钥值。
 
 ```text
 Browser (127.0.0.1:4320)
@@ -19,52 +19,52 @@ Browser (127.0.0.1:4320)
         └─ only if key configured; explicit user consent; server calls DeepSeek
 ```
 
-## 2. Project layout and ownership
+## 2. 项目布局与职责归属
 
-| Area | Files | Owner / rule |
+| 区域 | 文件 | 负责方 / 规则 |
 |---|---|---|
-| Server | `server/server.mjs` | Routes, static safety, CSP, lab process, tutor proxy |
-| Curriculum | `curriculum/chapters/*.json`, `curriculum/*.json` | Single source of learning content; generated docs derive from it |
-| Progress rules | `public/js/progress.js` | Pure functions; no DOM or storage; unit-tested |
-| App orchestration | `public/js/app.js` | Routing, localStorage, modals, tutor, mode/profile |
-| Onboarding | `public/js/onboarding.js` | Welcome/Profile/Skill Check/Tutorial |
-| Mission shell | `public/js/mission.js` | Chapter rail, stage tabs, stage dispatch, completion summaries |
-| Stage views | `mission-meta.js`, `mission-rail.js`, `mission-labs.js`, `mission-review.js` | Metadata, hints/Tutor rail, lab form, review check |
-| Activities | `public/js/activities.js`, `activities-core.js`, `activities-eval.js`, `activities-capstone.js` | 14 data-driven task renderers |
-| Learn interactions | `public/js/learn.js` | 10 data-driven interactive teaching demonstrations |
-| Library pages | `public/js/library.js` | Home, cards, glossary, sources, portfolio, settings |
-| Portfolio | `public/js/portfolio.js` | Generates Markdown/JSON/CSV/Python references from progress |
-| SVG art | `public/js/art.js` | All original characters, icons, logo |
-| Labs | `labs/chXX/simulate.py`, `labs/manifest.json` | Deterministic local Python simulations |
+| 服务器 | `server/server.mjs` | 路由、静态文件安全、CSP、实验进程、导师代理 |
+| 课程内容 | `curriculum/chapters/*.json`、`curriculum/*.json` | 学习内容的唯一来源；生成的文档由它派生 |
+| 进度规则 | `public/js/progress.js` | 纯函数；不依赖 DOM 或存储；有单元测试 |
+| 应用编排 | `public/js/app.js` | 路由、localStorage、模态框、导师、模式/档案 |
+| 新手引导 | `public/js/onboarding.js` | 欢迎 / 个人资料 / 能力检查 / 交互教程 |
+| 任务外壳 | `public/js/mission.js` | 章节轨道、阶段标签页、阶段分发、完成摘要 |
+| 阶段视图 | `mission-meta.js`、`mission-rail.js`、`mission-labs.js`、`mission-review.js` | 元数据、提示/导师侧栏、实验表单、复盘检查 |
+| 活动 | `public/js/activities.js`、`activities-core.js`、`activities-eval.js`、`activities-capstone.js` | 14 个数据驱动的任务渲染器 |
+| 学习互动 | `public/js/learn.js` | 10 个数据驱动的互动教学演示 |
+| 资料库页面 | `public/js/library.js` | 首页、卡牌、术语表、来源、作品集、设置 |
+| 作品集 | `public/js/portfolio.js` | 根据进度生成 Markdown/JSON/CSV/Python 参考文件 |
+| SVG 美术 | `public/js/art.js` | 所有原创角色、图标和标志 |
+| 实验 | `labs/chXX/simulate.py`、`labs/manifest.json` | 确定性的本地 Python 模拟 |
 
-## 3. Stage view model
+## 3. 阶段视图模型
 
-`progress.js` defines a strict order:
+`progress.js` 定义了严格顺序：
 
 ```js
 const STAGE_ORDER = ['story', 'learn', 'practice', 'challenge', 'lab', 'review'];
 ```
 
-`stageUnlocked` checks:
+`stageUnlocked` 检查：
 
-- chapter is unlocked (previous chapter Review completed; `ch00` is always open);
-- previous stage in this chapter is complete;
-- the first stage, Story, is always open.
+- 章节已解锁（上一章的复盘已完成；`ch00` 始终开放）；
+- 本章前一阶段已完成；
+- 第一个阶段——剧情——始终开放。
 
-The app reads route `#/chapter/<id>/<stage>`. The chapter shell:
+应用读取路由 `#/chapter/<id>/<stage>`。章节外壳：
 
-- renders a `chapter rail` from the chapter map;
-- renders the stage tabs with done/open/locked state;
-- builds stage metadata with `buildStageMeta`;
-- renders a `shift brief` rail containing objective, why, steps, criteria, skill chips, hints, solution gate, and Tutor button;
-- renders the current stage in `#stage-content`;
-- renders Back/Next with a completion gate.
+- 根据章节地图渲染章节轨道（chapter rail）；
+- 渲染阶段标签页，并显示已完成/开放/锁定状态；
+- 使用 `buildStageMeta` 构建阶段元数据；
+- 渲染“阶段简报”侧栏，包含当前目标、为什么重要、操作步骤、完成标准、技能标签、可用提示、完整解答解锁入口和“向导师提问”按钮；
+- 在 `#stage-content` 中渲染当前阶段；
+- 渲染带完成门槛的“返回/下一步”。
 
-If a chapter or stage is locked, the view shows an explicit gate and a route to the previous required work instead of a blank screen or silent redirect.
+如果章节或阶段被锁定，视图会显示明确的解锁条件，并给出前往所需前置工作的路由，而不是空白页或静默重定向。
 
-## 4. Activity renderer registry
+## 4. 活动渲染器注册表
 
-`public/js/activities.js` dispatches by `task.type`. Supported types:
+`public/js/activities.js` 按 `task.type` 分发。支持的类型：
 
 - `requestComposer`
 - `codePuzzle`
@@ -81,13 +81,13 @@ If a chapter or stage is locked, the view shows an explicit gate and a route to 
 - `projectStudio`
 - `capstone`
 
-Every renderer receives a context with `onSuccess({score, attempts, summary, artifact})`. The app's `completeTaskStage` records evidence via `applyOutcome`, stores the artifact keyed by `${chapterId}-${stage}`, clears the replay flag, saves, and re-renders as a completion summary.
+每个渲染器都会收到一个上下文，其中包含 `onSuccess({score, attempts, summary, artifact})`。应用的 `completeTaskStage` 通过 `applyOutcome` 记录证据，以 `${chapterId}-${stage}` 为键存储产物，清除重玩标记，保存，然后重新渲染为完成摘要。
 
-Renderers own only transient widget state. They are intentionally not persisted mid-stage; completed evidence is durable. This is listed in [LIMITATIONS.md](./LIMITATIONS.md).
+渲染器只拥有临时控件状态。它们有意不在阶段中途持久化；已完成的证据会持久保存。这一点列在 [LIMITATIONS.md](./LIMITATIONS.md) 中。
 
-## 5. Learn interactions
+## 5. 学习互动
 
-`public/js/learn.js` dispatches by `interactive.type`:
+`public/js/learn.js` 按 `interactive.type` 分发：
 
 - `requestXray`
 - `loopStepper`
@@ -100,133 +100,133 @@ Renderers own only transient widget state. They are intentionally not persisted 
 - `projectTimeline`
 - `moduleMap`
 
-The Learn stage requires all concept tabs to be opened and the interactive to be completed before `Finish Learn` enables. Completion introduces the chapter's skills and unlocks Practice.
+学习阶段要求打开全部概念标签页并完成互动演示后，“完成学习”按钮才会启用。完成学习会引入本章技能并解锁练习。
 
-## 6. Progress and adaptive evidence
+## 6. 进度与自适应证据
 
-`progress.js` contains:
+`progress.js` 包含：
 
-- `createProgress()` / `normalizeProgress()`: version 1 state shape and defensive normalization.
-- `applyDiagnostic()`: initial placement; only answered skills are placed; “unsure” remains unplaced.
-- `introduceSkills()`: first learning contact sets Level 1.
-- `recordSkillCheck()`: pure evidence reduction. Tracks stage, score, hint level, attempts, independent flag.
-- `markStageComplete()`: updates stage state, chapter complete time, onboarding progression.
-- `scheduleReviews()`: records `nextReviewAt`, `lastReviewedAt`, `lastReviewScore`.
-- `getDueReviews()`, `nextAction()`, `overallCompletion()`: derived views.
-- `chapterUnlocked()`, `stageUnlocked()`, `firstIncompleteStage()`: navigation gates.
+- `createProgress()` / `normalizeProgress()`：版本 1 状态结构与防御性归一化。
+- `applyDiagnostic()`：初始定位；只为已作答的技能定级；“不确定”保持未定级。
+- `introduceSkills()`：第一次接触学习内容时设为 1 级。
+- `recordSkillCheck()`：纯证据归约。跟踪阶段、得分、提示层级、尝试次数和独立完成标记。
+- `markStageComplete()`：更新阶段状态、章节完成时间和新手引导进度。
+- `scheduleReviews()`：记录 `nextReviewAt`、`lastReviewedAt`、`lastReviewScore`。
+- `getDueReviews()`、`nextAction()`、`overallCompletion()`：派生视图。
+- `chapterUnlocked()`、`stageUnlocked()`、`firstIncompleteStage()`：导航门槛。
 
-Skill level rules:
+技能等级规则：
 
-- practice ≥70 → at least Level 2;
-- strong practice (≥80, ≤1 hint) + challenge ≥70 → at least Level 3;
-- two independent checks (≥80, zero hints) in distinct stages including challenge/lab → at least Level 4;
-- three independent checks (≥90, zero hints) in distinct stages including review and challenge/lab → Level 5;
-- a review check below 60 drops one level and schedules a one-day review.
+- 练习 ≥70 → 至少 2 级；
+- 强练习（≥80，≤1 个提示）+ 挑战 ≥70 → 至少 3 级；
+- 在包含挑战/实验的不同阶段中有两次独立检查（≥80，零提示）→ 至少 4 级；
+- 在包含复盘和挑战/实验的不同阶段中有三次独立检查（≥90，零提示）→ 5 级；
+- 复盘检查低于 60 分则降一级，并安排一天后的复盘。
 
-The independent flag is `hintLevel === 0 && score >= 80`. A high score obtained with hints is still recorded but does not count toward independent evidence.
+独立完成标记为 `hintLevel === 0 && score >= 80`。使用提示获得的高分仍会被记录，但不计入独立证据。
 
-### Hints and solution gate
+### 提示与完整解答门槛
 
-The rail stores `hintsUsed` in `chapters[id].stages[stage]` before completion. A `Show full solution` button only appears after all four hints and sets `solutionShown`. Hint usage is passed into the assessment outcome as `hintLevel`. Story/Learn hints do not affect skill evidence; assessment/lab/review hints do.
+侧栏在完成前把 `hintsUsed` 存在 `chapters[id].stages[stage]` 中。只有在用完四个提示后才会出现“显示完整解答”按钮，点击后设置 `solutionShown`。提示使用情况会作为 `hintLevel` 传入评估结果。剧情/学习阶段的提示不影响技能证据；练习/挑战/实验/复盘阶段的提示会影响。
 
-### Review
+### 复盘
 
-`completeReviewStage` in `app.js`:
+`app.js` 中的 `completeReviewStage`：
 
-1. reads current hint count;
-2. records a review check for each `chapter.skills` entry;
-3. schedules spaced reviews based on the review score;
-4. stores the answers and score in `progress.artifacts[chapterId-review]`;
-5. marks Review complete (even when the check score is low);
-6. re-renders.
+1. 读取当前提示次数；
+2. 为每个 `chapter.skills` 条目记录一次复盘检查；
+3. 根据复盘得分安排间隔复习；
+4. 将答案和得分存入 `progress.artifacts[chapterId-review]`；
+5. 将复盘标记为完成（即使检查得分较低）；
+6. 重新渲染。
 
-Because review completion is explicit, the next chapter unlocks after a failed review, but the skill level and scheduled review reflect the weak evidence. This matches the learning design: progress is not blocked by one bad check; mastery is still earned.
+由于复盘完成是显式动作，即使复盘未通过，下一章也会解锁，但技能等级和已安排的复习会反映这份较弱的证据。这符合学习设计：一次不理想的检查不会阻断进度；但掌握程度仍需通过证据赢得。
 
-## 7. Onboarding flow
+## 7. 新手引导流程
 
 ```
 welcome → profile → assessment → tutorial → firstMission
         → guidedPractice → firstChallenge → firstLab → review → done
 ```
 
-The `assessmentDraft` and `tutorialDraft` are stored under onboarding so refresh can resume a partially completed step. The final tutorial “Begin Mission 00” sets `tutorialDone`, introduces initial skills, sets onboarding to `firstMission`, and navigates to `#/chapter/ch00/story`.
+`assessmentDraft` 和 `tutorialDraft` 存储在 onboarding 下，因此刷新后可以继续完成未结束的步骤。教程最后一步的“开始任务 00”会设置 `tutorialDone`，引入初始技能，将 onboarding 置为 `firstMission`，并导航到 `#/chapter/ch00/story`。
 
-The tutorial itself has three interactions:
+教程本身包含三个互动：
 
-1. click the System Prompt in a request bench;
-2. click the User Message;
-3. choose the server-side API key location.
+1. 在请求工作台点击 System Prompt；
+2. 点击 User Message；
+3. 选择服务端 API 密钥的存放位置。
 
-## 8. Local persistence
+## 8. 本地持久化
 
-- Key: `aie-academy-progress-v1` in browser `localStorage`.
-- Saves on every meaningful change (onboarding, stage completion, hint use, mode, reset).
-- On boot, `normalizeProgress(JSON.parse(raw))` repairs missing fields and clamps levels to 0–5.
-- If storage is corrupt or unavailable, the app starts a fresh progress object and shows a toast; no silent failure.
-- No learning data is sent to a server. The downloadable progress JSON is a local copy.
+- 键：浏览器 `localStorage` 中的 `aie-academy-progress-v1`。
+- 每次有意义的变更都会保存（新手引导、阶段完成、使用提示、模式、重置）。
+- 启动时，`normalizeProgress(JSON.parse(raw))` 会修复缺失字段，并把等级限制在 0–5。
+- 如果存储损坏或不可用，应用会新建一份进度对象并显示一条提示；不会静默失败。
+- 不会向服务器发送任何学习数据。可下载的进度 JSON 是本地副本。
 
-## 9. Local server API
+## 9. 本地服务器 API
 
-| Method | Path | Purpose |
+| 方法 | 路径 | 用途 |
 |---|---|---|
-| GET | `/api/health` | Liveness/version |
-| GET | `/api/status` | Availability of simulation/DeepSeek/native modes; key presence only as boolean |
-| POST | `/api/lab/run` | Run a whitelisted local simulation |
-| POST | `/api/tutor` | Optional DeepSeek Socratic tutor (requires mode, key, origin check) |
+| GET | `/api/health` | 存活检查/版本 |
+| GET | `/api/status` | 模拟/DeepSeek/原生模式的可用性；密钥是否存在仅以布尔值表示 |
+| POST | `/api/lab/run` | 运行白名单内的本地模拟 |
+| POST | `/api/tutor` | 可选的 DeepSeek 苏格拉底式导师（需要模式、密钥、来源检查） |
 
-### Static file mapping
+### 静态文件映射
 
-- `/` and all other non-API paths → `public/`.
-- `/curriculum/*` → `curriculum/*`.
-- `/labs/*` → `labs/*` (for downloading the Python prototype).
-- `sources/` is **not** served over HTTP.
-- Paths are normalized and checked to remain inside their allowed root.
+- `/` 以及所有其他非 API 路径 → `public/`。
+- `/curriculum/*` → `curriculum/*`。
+- `/labs/*` → `labs/*`（用于下载 Python 原型）。
+- `sources/` **不**通过 HTTP 提供。
+- 路径会先归一化，并检查其是否位于允许的根目录内。
 
-### Security measures
+### 安全措施
 
-- Binds `127.0.0.1` only.
-- CSP (self scripts/styles plus inline styles used by data attributes), no external resources.
-- `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, permissions policy.
-- API POSTs require a same-origin Origin header when present.
-- Lab allowlist pattern `^ch\d\d$` plus manifest existence; no shell; stdin JSON only; 10s timeout; API-key environment variables are not forwarded to Python.
-- DeepSeek request body limit, message length limit, 1.5s minimum interval, 30s timeout, no key logs; errors are redacted.
-- No key ever appears in the status response, HTML, JS, progress JSON, or portfolio exports.
+- 仅绑定 `127.0.0.1`。
+- CSP（自脚本/样式，加上数据属性使用的内联样式），禁止外部资源。
+- `X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Referrer-Policy: no-referrer`、权限策略。
+- API POST 在携带同源 Origin 请求头时要求校验。
+- 实验白名单模式 `^ch\d\d$` 且清单中存在；不使用 shell；仅通过 stdin 传入 JSON；10 秒超时；API 密钥环境变量不会传给 Python。
+- DeepSeek 请求体限制、消息长度限制、最小 1.5 秒间隔、30 秒超时、不记录密钥；错误会被脱敏。
+- 密钥永远不会出现在状态响应、HTML、JS、进度 JSON 或作品集导出中。
 
-## 10. Lab simulation architecture
+## 10. 实验模拟架构
 
-Each `labs/chXX/simulate.py`:
+每个 `labs/chXX/simulate.py`：
 
-- reads `{labId, params}` from stdin;
-- uses only Python standard library;
-- prints deterministic JSON with `"simulated": true`;
-- never fetches the network;
-- returns an explicit `ok` and a teaching reason on failure.
+- 从 stdin 读取 `{labId, params}`；
+- 只使用 Python 标准库；
+- 输出带 `"simulated": true` 的确定性 JSON；
+- 从不访问网络；
+- 失败时返回明确的 `ok` 和教学原因。
 
-The server passes `PATH`, `PYTHONIOENCODING`, and `PYTHONDONTWRITEBYTECODE` only. The UI never marks a local output as an Anthropic API result.
+服务器只传递 `PATH`、`PYTHONIOENCODING` 和 `PYTHONDONTWRITEBYTECODE`。界面永远不会把本地输出标记为 Anthropic API 的结果。
 
-## 11. DeepSeek and Native Claude boundaries
+## 11. DeepSeek 与原生 Claude 的边界
 
 ### DeepSeek
 
-- Enabled only if `DEEPSEEK_API_KEY` is present in the server environment.
-- Browser gets only `modes.deepseek: boolean`.
-- Tutor call requires an explicit checkbox in the modal.
-- The server's system prompt instructs the model to teach Socratically, ask one main question, avoid invented Anthropic facts, and label its DeepSeek context.
-- DeepSeek is not called by the local lab runner or by page load.
-- Live reply testing was not performed in this delivery (no paid call permission/key). No fake DeepSeek result was generated.
+- 仅当服务器环境中存在 `DEEPSEEK_API_KEY` 时启用。
+- 浏览器只会拿到 `modes.deepseek: boolean`。
+- 导师调用需要在模态框中显式勾选确认。
+- 服务器的 System Prompt 指示模型以苏格拉底式教学，一次只问一个主要问题，避免编造 Anthropic 事实，并标注其 DeepSeek 上下文。
+- 本地实验运行器或页面加载都不会调用 DeepSeek。
+- 本次交付未进行实时回复测试（没有付费调用权限或密钥）。没有生成假的 DeepSeek 结果。
 
-### Native Claude
+### 原生 Claude
 
-- Native Claude labs are described in chapter lab metadata and UI; the app never proxies Anthropic.
-- Agent SDK and Managed Agents features cannot be replaced by DeepSeek; this is stated in the content and boundary notes.
-- The local simulation is a separate teaching tool, not a claim to replicate those APIs.
+- 原生 Claude 实验在章节实验元数据和界面中说明；应用从不代理 Anthropic。
+- Claude Agent SDK 和 Managed Agents 的能力无法被 DeepSeek 替代；课程内容和边界说明中都写明了这一点。
+- 本地模拟是独立的教学工具，不代表复现了这些 API。
 
-## 12. Portfolio generation
+## 12. 作品集生成
 
-`buildPortfolio(progress, chapters, sources)` derives documents from real state:
+`buildPortfolio(progress, chapters, sources)` 根据真实状态派生文档：
 
-- `README.md` (index, completion, evidence, skill map)
-- `architecture.md` (architecture artifacts, Mermaid design, capstone architecture)
+- `README.md`（索引、完成情况、证据、技能地图）
+- `architecture.md`（架构产物、Mermaid 设计、最终项目架构）
 - `prompt-spec.md`
 - `tool-schema.json`
 - `eval-dataset.csv`
@@ -236,22 +236,22 @@ The server passes `PATH`, `PYTHONIOENCODING`, and `PYTHONDONTWRITEBYTECODE` only
 - `progress.json`
 - `portfolio.json`
 
-Missing artifacts are explicitly noted as not yet generated. The Python prototype download fetches `/labs/ch09/simulate.py` (the actual local simulation code) and is named `afterschool_ai_os_simulation.py`. All exports are generated client-side; no server-side user data is stored.
+缺失的产物会明确标注为尚未生成。Python 原型下载会获取 `/labs/ch09/simulate.py`（真实的本地模拟代码），并命名为 `afterschool_ai_os_simulation.py`。所有导出都在客户端生成；服务器不存储任何用户数据。
 
-## 13. Testing architecture
+## 13. 测试架构
 
-- `tests/unit.test.mjs`: pure progress rules.
-- `tests/data.test.mjs`: curriculum structure, references, card/glossary coverage, source file existence.
-- `tests/labs.test.mjs`: all Python simulations, defaults, unsafe cases, determinism.
-- `tests/e2e.test.mjs`: real Chrome Playwright; covers onboarding, Ch00 full flow, refresh, next chapter, hints/solution/Tutor, all ten chapters, 3 viewports, library views, downloads, modes, reset, no external requests, no-key boundaries.
-- `tests/e2e-helpers.mjs`: reusable browser solvers that derive answers from curriculum data where practical.
-- `scripts/verify.sh --full`: runs static syntax, Node tests, and the browser suite; writes `tests/evidence/summary.json`.
+- `tests/unit.test.mjs`：纯进度规则。
+- `tests/data.test.mjs`：课程结构、引用、卡牌/术语覆盖、源文件存在性。
+- `tests/labs.test.mjs`：所有 Python 模拟、默认值、不安全输入、确定性。
+- `tests/e2e.test.mjs`：真实 Chrome Playwright；覆盖新手引导、Ch00 全流程、刷新、下一章、提示/完整解答/导师、全部十章、3 种视口、资料库视图、下载、模式、重置、无外部请求、无密钥边界。
+- `tests/e2e-helpers.mjs`：可复用的浏览器求解器，尽可能从课程数据推导答案。
+- `scripts/verify.sh --full`：运行静态语法检查、Node 测试和浏览器测试套件；写入 `tests/evidence/summary.json`。
 
-## 14. Adding features safely
+## 14. 安全地添加功能
 
-- Add chapter data first; treat UI as a renderer of data.
-- Add content source and commit; never claim official status for invented text.
-- If adding a skill, update the `SKILLS` catalog and diagnostic/review coverage; don't silently create unreferenced skills.
-- Add a simulator script before exposing a lab button; register in `labs/manifest.json`.
-- If adding an activity type, add a data test and an E2E helper/solver path.
-- Keep the no-key path working; changes to mode/API must be tested with the empty-key server.
+- 先添加章节数据；把界面当作数据的渲染器。
+- 添加内容来源并提交；绝不为自编内容宣称官方地位。
+- 如果新增技能，同时更新 `SKILLS` 目录以及诊断/复盘覆盖；不要静默创建未被引用的技能。
+- 先添加模拟脚本再暴露实验按钮；在 `labs/manifest.json` 中注册。
+- 如果新增活动类型，添加数据测试和一条 E2E 辅助/求解路径。
+- 保持无密钥路径可用；模式/API 变更必须用空密钥服务器测试。

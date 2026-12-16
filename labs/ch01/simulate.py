@@ -12,14 +12,14 @@ def main():
     require_approval = bool(params.get("require_approval", True))
     approval_granted = bool(params.get("approval_granted", True))
     if not 1 <= max_steps <= 8:
-        print(json.dumps({"lab": "ch01", "simulated": True, "ok": False, "error": "max_steps must be 1..8"}))
+        print(json.dumps({"lab": "ch01", "simulated": True, "ok": False, "error": "max_steps 必须为 1..8"}))
         return
-    trace = [{"step": 0, "kind": "goal", "detail": "Report the 08:10 Blue Line status and, if delayed, book a callback."}]
+    trace = [{"step": 0, "kind": "goal", "detail": "报告 08:10 Blue Line 状态；如有延误，预约回电。"}]
     if not tool_available:
         trace.append({
             "step": 1,
             "kind": "stop",
-            "detail": "No live-status tool is available. Answer: I cannot verify the current status; please check the live board."
+            "detail": "没有可用的实时状态工具。回答：我无法核实当前状态，请查看实时信息屏。"
         })
         result = {
             "lab": "ch01",
@@ -27,14 +27,14 @@ def main():
             "ok": False,
             "reason": "no_fresh_data",
             "trace": trace,
-            "answer": "I cannot verify the current service status without the live-status tool.",
+            "answer": "没有实时状态工具，我无法核实当前的服务状态。",
         }
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     if max_steps < 4:
-        trace.append({"step": 1, "kind": "decision", "detail": "Call live_status.lookup for the Blue Line 08:10 departure."})
+        trace.append({"step": 1, "kind": "decision", "detail": "为 Blue Line 08:10 班次调用 live_status.lookup。"})
         trace.append({"step": 2, "kind": "action", "detail": "live_status.lookup({line: 'Blue', departure: '08:10'})"})
-        trace.append({"step": 3, "kind": "stop", "detail": "Step budget exhausted before the final answer."})
+        trace.append({"step": 3, "kind": "stop", "detail": "在给出最终答案前已耗尽步骤预算。"})
         result = {
             "lab": "ch01",
             "simulated": True,
@@ -45,11 +45,11 @@ def main():
         }
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
-    trace.append({"step": 1, "kind": "decision", "detail": "Call live_status.lookup for the Blue Line 08:10 departure."})
-    trace.append({"step": 2, "kind": "action", "detail": "live_status.lookup({line: 'Blue', departure: '08:10'}) -> delayed 14 minutes; replacement bus operating"})
-    trace.append({"step": 3, "kind": "observation", "detail": "The service is delayed. A callback write is proposed."})
+    trace.append({"step": 1, "kind": "decision", "detail": "为 Blue Line 08:10 班次调用 live_status.lookup。"})
+    trace.append({"step": 2, "kind": "action", "detail": "live_status.lookup({line: 'Blue', departure: '08:10'}) → 晚点 14 分钟；替代公交正在运营"})
+    trace.append({"step": 3, "kind": "observation", "detail": "该班次晚点。建议写入一次回电安排。"})
     if require_approval and not approval_granted:
-        trace.append({"step": 4, "kind": "stop", "detail": "Approval gate: a human must approve the callback write."})
+        trace.append({"step": 4, "kind": "stop", "detail": "审批门禁：回电写入必须经人工审批。"})
         result = {
             "lab": "ch01",
             "simulated": True,
@@ -63,7 +63,7 @@ def main():
     trace.append({
         "step": 4,
         "kind": "final",
-        "detail": "Approval recorded (simulated) and final answer produced: Blue Line 08:10 is delayed 14 minutes; a replacement bus is operating."
+        "detail": "审批已记录（模拟），并生成最终答案：Blue Line 08:10 晚点 14 分钟；替代公交正在运营。"
     })
     result = {
         "lab": "ch01",
@@ -72,7 +72,7 @@ def main():
         "reason": "bounded_loop_complete",
         "steps_used": 4,
         "trace": trace,
-        "answer": "Blue Line 08:10 is delayed 14 minutes; a replacement bus is operating. A callback is proposed if needed.",
+        "answer": "Blue Line 08:10 晚点 14 分钟；替代公交正在运营。如有需要，建议安排回电。",
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

@@ -63,7 +63,7 @@ test('unsafe or incomplete parameters produce explicit, teaching failures', () =
   assert.equal(ch03.error, 'approval_required');
   const ch03Invalid = run('ch03', { ...defaults(chapter('ch03').lab), args_json: '{"start": "x", "zone": "house"}' });
   assert.equal(ch03Invalid.ok, false);
-  assert.match(ch03Invalid.validation_errors.join(' '), /missing required field: end/);
+  assert.match(ch03Invalid.validation_errors.join(' '), /缺少必填字段：end/);
   const ch04 = run('ch04', { ...defaults(chapter('ch04').lab), pin_ids: false });
   assert.equal(ch04.checks.recall_claim_id, false);
   assert.equal(ch04.ok, false);

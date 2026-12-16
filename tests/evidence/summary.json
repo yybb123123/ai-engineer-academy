@@ -1,7 +1,7 @@
 {
   "result": "pass",
   "mode": "--full",
-  "generatedAt": "2026-12-16T02:10:01.677796+00:00",
+  "generatedAt": "2026-12-16T03:28:03.120721+00:00",
   "steps": [
     {
       "name": "static",
@@ -24,7 +24,7 @@
   ],
   "e2e": {
     "result": "pass",
-    "generatedAt": "2026-12-16T02:10:00.338Z",
+    "generatedAt": "2026-12-16T03:28:01.800Z",
     "baseUrl": "http://127.0.0.1:4399",
     "browser": "Chrome via Playwright",
     "viewports": [
@@ -37,32 +37,32 @@
       "deepseek": false,
       "nativeClaude": false
     },
-    "durationMs": 63089,
+    "durationMs": 58349,
     "results": [
       {
         "name": "first run: onboarding \u2192 ch00 six stages \u2192 reload \u2192 ch01",
         "status": "pass",
-        "ms": 10263
+        "ms": 11079
       },
       {
         "name": "hints, solution, local tutor, and secure API boundary",
         "status": "pass",
-        "ms": 1814
+        "ms": 1755
       },
       {
         "name": "all ten chapters: every stage completes in a real browser",
         "status": "pass",
-        "ms": 42923
+        "ms": 37901
       },
       {
         "name": "library, glossary, sources, and 3 viewports",
         "status": "pass",
-        "ms": 3751
+        "ms": 3715
       },
       {
         "name": "settings mode switch, no-key boundary, progress export, and reset",
         "status": "pass",
-        "ms": 1085
+        "ms": 1084
       },
       {
         "name": "no external network requests",
@@ -82,5 +82,5 @@
     "consoleErrors": [],
     "tutorResponses": []
   },
-  "note": "Evidence contains only outputs of commands actually run by scripts/verify.sh."
+  "note": "\u8bc1\u636e\u53ea\u5305\u542b scripts/verify.sh \u5b9e\u9645\u8fd0\u884c\u547d\u4ee4\u7684\u8f93\u51fa\u3002"
 }

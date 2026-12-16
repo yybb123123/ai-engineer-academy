@@ -1,71 +1,71 @@
 {
-  "title": "Quick Skill Placement",
-  "intro": "Five short questions place your starting point. You can answer 'Not sure' — that is useful information, not a penalty.",
+  "title": "快速技能定位",
+  "intro": "五道简短的题目用于确定你的起点。你可以回答“不确定”——这是有用的信息，不是扣分。",
   "rules": [
-    "One question at a time.",
-    "No question is a test of your worth; it calibrates the path.",
-    "Levels are earned later by practice, challenges, labs, and reviews."
+    "一次只回答一个问题。",
+    "任何题目都不是对你价值的考查；它只是用来校准学习路径。",
+    "等级将在之后的练习、挑战、实验和复盘中逐步赢得。"
   ],
   "questions": [
     {
       "id": "d1",
       "skillLevels": { "agent_loops": 2, "llm_fundamentals": 1 },
-      "prompt": "Which change turns a plain LLM request into an agent?",
+      "prompt": "哪一种改动能把一次普通的 LLM 请求变成 Agent？",
       "options": [
-        { "id": "a", "text": "Using a longer system prompt.", "correct": false },
-        { "id": "b", "text": "Letting it repeat: decide an action, use a tool, observe the result, and continue under limits.", "correct": true },
-        { "id": "c", "text": "Switching to a more expensive model.", "correct": false },
-        { "id": "d", "text": "Saving the chat in a spreadsheet.", "correct": false }
+        { "id": "a", "text": "使用更长的 System Prompt。", "correct": false },
+        { "id": "b", "text": "让它重复执行：决定动作、使用工具、观察结果，并在限制下继续。", "correct": true },
+        { "id": "c", "text": "换成更昂贵的模型。", "correct": false },
+        { "id": "d", "text": "把对话保存到表格中。", "correct": false }
       ],
-      "explanation": "An agent adds a controlled loop, tools, and observations. A longer prompt or a stronger model alone is still one-shot generation."
+      "explanation": "Agent 增加了受控循环、工具和观察。仅有更长的提示词或更强的模型，仍然只是一次性生成。"
     },
     {
       "id": "d2",
       "skillLevels": { "api_prompting": 2, "security": 1 },
-      "prompt": "Where should a live API key live in a local web project?",
+      "prompt": "在本地 Web 项目中，真实的 API 密钥应该放在哪里？",
       "options": [
-        { "id": "a", "text": "Inside a JavaScript file the browser downloads.", "correct": false },
-        { "id": "b", "text": "In the local server's environment, read from a .env file excluded from Git.", "correct": true },
-        { "id": "c", "text": "Including it in the system prompt.", "correct": false },
-        { "id": "d", "text": "In the progress localStorage so it survives refresh.", "correct": false }
+        { "id": "a", "text": "放在浏览器会下载的 JavaScript 文件里。", "correct": false },
+        { "id": "b", "text": "放在本地服务器的环境中，从被 Git 排除的 .env 文件读取。", "correct": true },
+        { "id": "c", "text": "把它写进 System Prompt。", "correct": false },
+        { "id": "d", "text": "放在进度 localStorage 中，以便刷新后仍然保留。", "correct": false }
       ],
-      "explanation": "Browser code and prompts are visible to users. The trusted local server reads the key from the environment and never sends it to the page."
+      "explanation": "浏览器代码和提示词对用户可见。可信的本地服务器从环境变量读取密钥，绝不会把它发送到页面。"
     },
     {
       "id": "d3",
       "skillLevels": { "tools_mcp": 2 },
-      "prompt": "What does a JSON Schema for a tool mainly give you?",
+      "prompt": "为工具定义的 JSON Schema 主要能给你什么？",
       "options": [
-        { "id": "a", "text": "A machine-checkable description of allowed arguments.", "correct": true },
-        { "id": "b", "text": "A guarantee that the model's answer is true.", "correct": false },
-        { "id": "c", "text": "Cheaper tokens.", "correct": false },
-        { "id": "d", "text": "A replacement for human approval.", "correct": false }
+        { "id": "a", "text": "对允许参数的机器可检查描述。", "correct": true },
+        { "id": "b", "text": "保证模型的答案是真实的。", "correct": false },
+        { "id": "c", "text": "更便宜的 Token。", "correct": false },
+        { "id": "d", "text": "替代人工审批。", "correct": false }
       ],
-      "explanation": "A schema validates structure, types, and required fields. It does not validate truth or permissions."
+      "explanation": "schema 校验结构、类型和必填字段，但不校验真实性或权限。"
     },
     {
       "id": "d4",
       "skillLevels": { "evaluation": 2 },
-      "prompt": "You changed a prompt and one demo looks better. What is the strongest next step?",
+      "prompt": "你修改了一个提示词，一次演示看起来更好了。接下来最有力的一步是什么？",
       "options": [
-        { "id": "a", "text": "Ship it — the demo is real behaviour.", "correct": false },
-        { "id": "b", "text": "Rerun a representative test set and compare quality, cost, and failures before and after.", "correct": true },
-        { "id": "c", "text": "Ask the model whether it is better now.", "correct": false },
-        { "id": "d", "text": "Add a bigger context window.", "correct": false }
+        { "id": "a", "text": "直接上线——演示就是真实行为。", "correct": false },
+        { "id": "b", "text": "重跑一个有代表性的测试集，比较改动前后的质量、成本和失败情况。", "correct": true },
+        { "id": "c", "text": "问问模型它现在是不是更好了。", "correct": false },
+        { "id": "d", "text": "增加更大的上下文窗口。", "correct": false }
       ],
-      "explanation": "A demo is an anecdote. A versioned test set shows whether a change helps broadly and whether it creates regressions."
+      "explanation": "一次演示只是轶事。带版本号的测试集才能显示改动是否普遍有效，以及是否引入回归。"
     },
     {
       "id": "d5",
       "skillLevels": { "multi_agent": 2 },
-      "prompt": "When is a multi-agent design most justified?",
+      "prompt": "多 Agent 设计在什么情况下最合理？",
       "options": [
-        { "id": "a", "text": "Always — more agents always produce better answers.", "correct": false },
-        { "id": "b", "text": "When the work can be decomposed into useful independent parts and the quality or latency gain outweighs coordination cost.", "correct": true },
-        { "id": "c", "text": "Whenever the task is simple, because workers are cheaper.", "correct": false },
-        { "id": "d", "text": "When you want fewer failure modes.", "correct": false }
+        { "id": "a", "text": "总是如此——Agent 越多，答案总是越好。", "correct": false },
+        { "id": "b", "text": "当工作可以拆解为有用的独立部分，且质量或延迟收益超过协调成本时。", "correct": true },
+        { "id": "c", "text": "只要任务简单就应该用，因为工作者更便宜。", "correct": false },
+        { "id": "d", "text": "当你想要更少的故障模式时。", "correct": false }
       ],
-      "explanation": "Multi-agent systems add tokens, latency, coordination, and failure propagation. They are a tool for a specific shape of problem, not a default."
+      "explanation": "多 Agent 系统会增加 Token、延迟、协调和故障传播。它们是针对特定问题形态的工具，而不是默认选择。"
     }
   ]
 }

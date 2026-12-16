@@ -14,17 +14,17 @@ def main():
     dependencies = bool(params.get("dependencies", False))
     max_latency = float(params.get("max_latency", 8))
     if architecture not in ("single", "multi"):
-        print(json.dumps({"lab": "ch06", "simulated": True, "ok": False, "error": "architecture must be single or multi"}))
+        print(json.dumps({"lab": "ch06", "simulated": True, "ok": False, "error": "architecture 必须是 single 或 multi"}))
         return
     if not 1 <= tasks <= 6 or not 1 <= workers <= 6:
-        print(json.dumps({"lab": "ch06", "simulated": True, "ok": False, "error": "tasks and workers must be 1..6"}))
+        print(json.dumps({"lab": "ch06", "simulated": True, "ok": False, "error": "tasks 和 workers 必须为 1..6"}))
         return
     single = {
         "quality": min(96.0, 76.0 + 4.0 * tasks),
         "cost": round(1.2 * tasks + 1.0, 2),
         "latency": round(2.0 * tasks + 2.0, 2),
         "risk": "low",
-        "note": "One trace; fixed workflow-style execution.",
+        "note": "单条 trace；固定的工作流式执行。",
     }
     multi_quality = min(96.0, 82.0 + 2.0 * tasks + min(workers, tasks))
     multi_cost = round(1.2 * tasks + 2.5 * workers + 2.0, 2)
@@ -39,7 +39,7 @@ def main():
         "cost": multi_cost,
         "latency": multi_latency,
         "risk": risk,
-        "note": "Orchestrator adds merge overhead; dependencies cause failure propagation." if dependencies else "Workers run in parallel; orchestrator merges results.",
+        "note": "编排器会增加合并开销；依赖会导致失败沿链路传播。" if dependencies else "Worker 并行运行；编排器合并结果。",
     }
     targets = {"quality_min": 85.0, "cost_max": 15.0, "latency_max": max_latency}
     for config in (single, multi):
@@ -61,7 +61,7 @@ def main():
         "multi": multi,
         "recommended": passing[0] if passing else None,
         "selection_meets_targets": selected["meets_targets"],
-        "notes": ["All formulas and targets are fictional teaching assumptions, not measured agent behavior."],
+        "notes": ["所有公式和目标值均为虚构的教学假设，并非实测的 Agent 行为。"],
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

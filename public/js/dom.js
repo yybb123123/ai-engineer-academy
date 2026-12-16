@@ -70,10 +70,10 @@ export function openModal({ title, body, wide = false, onMount = null, testId = 
       <section class="modal-panel ${wide ? 'modal-wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-testid="${escapeHtml(testId)}">
         <header class="modal-head">
           <div>
-            <div class="kicker">AI Engineer Academy · Field Document</div>
+            <div class="kicker">AI Engineer Academy · 现场文档</div>
             <h2 id="modal-title">${escapeHtml(title)}</h2>
           </div>
-          <button class="btn btn-square" type="button" data-modal-close aria-label="Close dialog" data-testid="modal-close">×</button>
+          <button class="btn btn-square" type="button" data-modal-close aria-label="关闭对话框" data-testid="modal-close">×</button>
         </header>
         <div class="modal-body">${body}</div>
       </section>
@@ -122,15 +122,15 @@ export function pct(part, total) {
 
 export function bar(value, max, colorClass = '') {
   const width = Math.max(0, Math.min(100, (Number(value) / Number(max || 1)) * 100));
-  return `<span class="mini-bar ${colorClass}" role="img" aria-label="${escapeHtml(value)} of ${escapeHtml(max)}"><span style="width:${width}%"></span></span>`;
+  return `<span class="mini-bar ${colorClass}" role="img" aria-label="${escapeHtml(value)} / ${escapeHtml(max)}"><span style="width:${width}%"></span></span>`;
 }
 
 export function humanJoin(items) {
   const list = items.filter(Boolean);
   if (!list.length) return '';
   if (list.length === 1) return list[0];
-  if (list.length === 2) return `${list[0]} and ${list[1]}`;
-  return `${list.slice(0, -1).join(', ')}, and ${list[list.length - 1]}`;
+  if (list.length === 2) return `${list[0]} 和 ${list[1]}`;
+  return `${list.slice(0, -1).join('、')} 和 ${list[list.length - 1]}`;
 }
 
 export function stableId(prefix = 'id') {

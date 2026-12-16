@@ -1,16 +1,16 @@
 # AI Engineer Academy
 
-**From Apprentice to AI Engineer**
+**从学徒到 AI 工程师**
 
-一套本地运行、离线优先的游戏化 AI 工程学习系统：Editorial Comic × Engineering Simulator × Technical Card Game。它不是选择题网站，而是让玩家以 Apprentice 身份，在虚构工程师工作室里阅读漫画、组装系统卡牌、连接架构节点、跑评测、修复安全缺陷，最后交付一个可操作的 **Afterschool AI OS** 原型。
+一套本地运行、离线优先的游戏化 AI 工程学习系统：编辑式漫画 × 工程模拟器 × 技术卡牌游戏。它不是选择题网站，而是让玩家以学徒身份，在虚构工程师工作室里阅读漫画、组装系统卡牌、连接架构节点、跑评测、修复安全缺陷，最后交付一个可操作的 **Afterschool AI OS** 原型。
 
 > 这是一个独立的教育改编项目，**不是 Anthropic 官方培训产品**。所有客户、学校、学生、家长、模型、成本、延迟和评测数字，除明确标注为官方来源外，都是虚构教学数据。来源、许可证和逐章映射见 [SOURCE_MAP.md](./SOURCE_MAP.md) 与 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
 
-![Home screen](tests/evidence/home-1920x1080.png)
+![首页界面](tests/evidence/home-1920x1080.png)
 
 ## 快速开始
 
-环境要求：macOS，Node.js ≥ 20.10，Python 3.8+（lab 只使用标准库）。不需要 Docker、数据库、本地大模型或云端部署。
+环境要求：macOS，Node.js ≥ 20.10，Python 3.8+（实验脚本只使用标准库）。不需要 Docker、数据库、本地大模型或云端部署。
 
 ```bash
 cd ~/Projects/ai-engineer-academy
@@ -24,7 +24,7 @@ node --version
 
 默认绑定 `127.0.0.1`，不会暴露到局域网或公网。停止：终端按 `Ctrl+C`。
 
-首次启动会进入 Welcome → Profile → Skill Check → Interactive Tutorial，然后进入 Chapter 00 的 First Mission。首页始终有醒目的 **Continue Learning**。进度保存在当前浏览器的 `localStorage` 中，刷新不会丢失已完成阶段、技能等级、提示使用记录和作品集。
+首次启动会进入 欢迎 → 个人资料 → 能力检查 → 交互教程，然后进入第 00 章的任务 00。首页始终有醒目的 **继续学习**。进度保存在当前浏览器的 `localStorage` 中，刷新不会丢失已完成阶段、技能等级、提示使用记录和作品集。
 
 如果重新克隆了项目而没有 `sources/` 目录，可以运行：
 
@@ -32,7 +32,7 @@ node --version
 ./scripts/fetch_sources.sh
 ```
 
-这个脚本是可选的；课程内容和 lab 不依赖源仓库目录。源仓库只用于来源追溯和查看官方原始代码。
+这个脚本是可选的；课程内容和实验不依赖源仓库目录。源仓库只用于来源追溯和查看官方原始代码。
 
 ## 项目位置
 
@@ -44,18 +44,18 @@ node --version
 
 ```text
 ai-engineer-academy/
-├── server/server.mjs          # 本地 Node HTTP server；无框架；只绑定 127.0.0.1
+├── server/server.mjs          # 本地 Node HTTP 服务器；无框架；只绑定 127.0.0.1
 ├── public/                    # 无需构建的原生 ES Modules 前端
 │   ├── index.html
 │   ├── styles.css
 │   └── js/
-│       ├── app.js             # 路由、持久化、Tutor、来源弹窗
-│       ├── onboarding.js      # Welcome → Profile → Assessment → Tutorial
-│       ├── mission.js         # Story/Learn/Practice/Challenge/Lab/Review shell
+│       ├── app.js             # 路由、持久化、导师、来源弹窗
+│       ├── onboarding.js      # 欢迎 → 个人资料 → 能力检查 → 交互教程
+│       ├── mission.js         # 剧情/学习/练习/挑战/实验/复盘界面壳
 │       ├── activities-*.js    # 14 种可交互任务引擎
-│       ├── learn.js           # 10 种 Learn 交互演示
-│       ├── mission-labs.js    # 本地 Python lab 界面
-│       ├── mission-review.js  # Review 知识检查
+│       ├── learn.js           # 10 种学习交互演示
+│       ├── mission-labs.js    # 本地 Python 实验界面
+│       ├── mission-review.js  # 复盘知识检查
 │       ├── progress.js        # 纯函数：技能等级、解锁、间隔复习
 │       ├── portfolio.js       # 从真实进度生成可下载作品集
 │       ├── library.js         # 首页、卡牌、术语、来源、设置
@@ -67,9 +67,9 @@ ai-engineer-academy/
 │   ├── diagnostic.json        # 5 题初始能力诊断
 │   ├── tutorial.json          # 3 步交互式教程
 │   └── sources.json           # 上游仓库、commit、许可证、使用说明
-├── labs/chXX/simulate.py      # 10 个真实运行的本地模拟 lab
+├── labs/chXX/simulate.py      # 10 个真实运行的本地模拟实验
 ├── sources/                   # 实际检查过的官方仓库 checkout（Git 忽略）
-├── tests/                     # unit/data/lab + Playwright Chrome E2E
+├── tests/                     # 单元/数据/实验 + Playwright Chrome E2E
 ├── scripts/                   # start/verify/fetch_sources/export_docs
 ├── docs/                      # 设计、测试报告、限制、可视化审查
 ├── SOURCE_MAP.md
@@ -82,62 +82,62 @@ ai-engineer-academy/
 
 每一章都必须经过六个阶段：
 
-**Story → Learn → Practice → Challenge → Lab → Review**
+**剧情 → 学习 → 练习 → 挑战 → 实验 → 复盘**
 
-- Story：漫画分镜、客户端、冲突与任务。人物插画和对话区在布局上分开，对话不覆盖人脸。
-- Learn：概念卡牌、互动图示、错误/正确对照、要点。英文界面，中文教学解释，技术术语首次出现时中英对照。
-- Practice：故事场景中的引导练习，明确步骤、即时反馈、可重复尝试、4 层渐进提示。
-- Challenge：不同公司、不同数据、不同约束的独立迁移任务。多个合理方案在可行处允许多选。
-- Lab：真实本地 Python 脚本（参数、运行、JSON 输出、验证标准、常见错误、源码路径、原生边界）；模拟结果永远标记 `SIMULATION`，不会冒充 API 结果。
-- Review：一次只问一个问题的知识检查、证据化技能更新、盲点、复习任务、间隔复习。
+- 剧情：漫画分镜、客户端、冲突与任务。人物插画和对话区在布局上分开，对话不覆盖人脸。
+- 学习：概念卡牌、互动图示、错误/正确对照、要点。中文界面与中文教学解释，技术术语保留英文。
+- 练习：故事场景中的引导练习，明确步骤、即时反馈、可重复尝试、4 层渐进提示。
+- 挑战：不同公司、不同数据、不同约束的独立迁移任务。多个合理方案在可行处允许多选。
+- 实验：真实本地 Python 脚本（参数、运行、JSON 输出、验证标准、常见错误、源码路径、原生边界）；模拟结果永远标记“模拟数据”，不会冒充 API 结果。
+- 复盘：一次只问一个问题的知识检查、证据化技能更新、盲点、复习任务、间隔复习。
 
 ### 十个章节
 
 | # | 章节 | 交互机制 |
 |---|---|---|
-| 00 | Engineering Bootcamp | Request Inspector：请求解剖、代码拼图、请求参数 lab |
-| 01 | Agent Foundations | Agent Assembly Factory：卡牌系统搭建 |
-| 02 | Model Selection | AI Model Marketplace：资源权衡、模拟评测、路由 |
-| 03 | Tools and MCP | AI Tool Workshop：节点架构、JSON Schema 校验、权限 |
-| 04 | Context and Memory | Memory Management Laboratory：日志调试、策略模拟 |
-| 05 | Agent Evals | AI Quality Control Laboratory：测试集审计、评测工作台 |
-| 06 | Multi-Agent Architecture | AI Mission Control：架构对比、单/多 Agent 取舍 |
-| 07 | Agent Security | AI Security Operations Center：安全取证与修复 |
-| 08 | AI Software Development Lifecycle | AI Product Studio：客户访谈、项目交付评审 |
-| 09 | Final Project | Afterschool AI OS：七模块本地可操作原型 |
+| 00 | 工程训练营 | 请求检查台：请求解剖、代码拼图、请求参数实验 |
+| 01 | Agent 基础 | Agent 组装工厂：卡牌系统搭建 |
+| 02 | 模型选择 | AI 模型市场：资源权衡、模拟评测、路由 |
+| 03 | 工具与 MCP | AI 工具工坊：节点架构、JSON Schema 校验、权限 |
+| 04 | 上下文与记忆 | 记忆管理实验室：日志调试、策略模拟 |
+| 05 | Agent 评测 | AI 质检实验室：测试集审计、评测工作台 |
+| 06 | 多 Agent 架构 | AI 任务控制台：架构对比、单/多 Agent 取舍 |
+| 07 | Agent 安全 | AI 安全运营中心：安全取证与修复 |
+| 08 | AI 软件开发生命周期 | AI 产品工作室：客户访谈、项目交付评审 |
+| 09 | 最终项目 | Afterschool AI OS：七模块本地可操作原型 |
 
 完整内容、概念、来源和技能映射见 [CURRICULUM.md](./CURRICULUM.md)。
 
 ### 技术卡牌
 
-38 张卡牌，8 个分类：Model、Tool、Memory、Architecture、Evaluation、Security、Problem、Customer Requirement。每张包含 Name、Illustration、Technical Definition、Function、Input、Output、Limitations、Cost/Complexity、Usage Example。卡牌既出现在 Card Library，也实际参与 ch01 组装、ch03 工具权限、ch06 架构选择与 ch07 安全判断。
+38 张卡牌，8 个分类：模型、工具、记忆、架构、评测、安全、问题、客户需求。每张包含名称、插画、技术定义、功能、输入、输出、局限、成本/复杂度、使用示例。卡牌既出现在卡牌库，也实际参与 ch01 组装、ch03 工具权限、ch06 架构选择与 ch07 安全判断。
 
 ### 自适应技能系统
 
-11 个技能族，每项 Level 0–5：
+11 个技能族，每项等级 0–5：
 
-- Level 0 Not Introduced
-- Level 1 Recognition
-- Level 2 Understanding
-- Level 3 Application
-- Level 4 Independent Problem Solving
-- Level 5 Mastery
+- 等级 0：尚未引入
+- 等级 1：能够识别
+- 等级 2：理解概念
+- 等级 3：在引导下应用
+- 等级 4：独立解决问题
+- 等级 5：掌握并能处理边界
 
-等级由 Practice、Challenge、Lab、Review 的证据共同决定；一次选择题或一次使用提示的点击不会给出 Mastery。提示使用会被记录，降低“独立完成”证据。失败 Review 会降一级并提前复习。复习间隔基准为 1/3/7 天；使用提示或章节内存在薄弱证据时会进一步缩短间隔。算法在 `public/js/progress.js`，并有无浏览器依赖的单元测试。
+等级由练习、挑战、实验、复盘的证据共同决定；一次选择题或一次使用提示的点击不会给出“掌握”等级。提示使用会被记录，降低“独立完成”证据。复盘失败会降一级并提前复习。复习间隔基准为 1/3/7 天；使用提示或章节内存在薄弱证据时会进一步缩短间隔。算法在 `public/js/progress.js`，并有无浏览器依赖的单元测试。
 
 ### 游戏机制
 
-卡牌系统搭建、节点架构、资源权衡、调试模拟、客户访谈、代码谜题、评测实验、安全调查、架构对比、项目交付——每一章的 Practice 和 Challenge 使用不同场景和数据，其中至少包含 14 种任务渲染器。所有互动都直接对应教学目标，没有金币、抽卡、随机宝箱或重复点击奖励。
+卡牌系统搭建、节点架构、资源权衡、调试模拟、客户访谈、代码谜题、评测实验、安全调查、架构对比、项目交付——每一章的练习和挑战使用不同场景和数据，其中至少包含 14 种任务渲染器。所有互动都直接对应教学目标，没有金币、抽卡、随机宝箱或重复点击奖励。
 
 ## 运行模式
 
 | 模式 | 触发方式 | 行为 | 边界 |
 |---|---|---|---|
-| **Simulation Mode** | 默认；无任何 key 可用 | 全部课程、交互、Lab、Tutor 离线脚本可用 | 不调用任何外部 AI API；Lab 输出是本地 Python 的实际模拟输出 |
-| **DeepSeek Mode** | 在 `.env` 设置 `DEEPSEEK_API_KEY`，重启 server，在 Settings 主动切换 | 可选 Socratic Tutor；需在弹窗内勾选“可能收费”，才会发送一次请求 | 仅用于兼容的 Tutor 交互；不替代 Claude Agent SDK / Managed Agents |
-| **Native Claude Mode** | Settings 可切换，显示原创实验指导 | 说明原始 Anthropic 实验的需求与命令 | 本 App **不代理** Anthropic 请求；原始实验由用户在外部环境用 Anthropic key 运行 |
+| **模拟模式** | 默认；无任何密钥可用 | 全部课程、交互、实验、导师离线脚本可用 | 不调用任何外部 AI API；实验输出是本地 Python 的实际模拟输出 |
+| **DeepSeek 模式** | 在 `.env` 设置 `DEEPSEEK_API_KEY`，重启服务器，在设置中主动切换 | 可选苏格拉底式导师；需在弹窗内勾选“可能收费”，才会发送一次请求 | 仅用于兼容的导师交互；不替代 Claude Agent SDK / Managed Agents |
+| **原生 Claude 模式** | 设置中可切换，显示原创实验指导 | 说明原始 Anthropic 实验的需求与命令 | 本应用 **不代理** Anthropic 请求；原始实验由用户在外部环境用 Anthropic 密钥运行 |
 
-所有核心学习功能在无 API key 下可用。测试服务器强制以空 key 启动，真实浏览器测试验证了无外部网络请求、Tutor 无付费调用、DeepSeek 在无 key 时被 503 拒绝。
+所有核心学习功能在无 API 密钥下可用。测试服务器强制以空密钥启动，真实浏览器测试验证了无外部网络请求、导师无付费调用、DeepSeek 在无密钥时被 503 拒绝。
 
 ### DeepSeek API 配置
 
@@ -153,13 +153,13 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com
 
 约束：
 
-- Key 只由本地 server 从环境变量读取，**永远不会发到浏览器**；状态接口只返回 boolean。
-- 页面没有自动调用；只有用户在 Tutor 弹窗勾选同意并点击 **Ask DeepSeek (one request)** 才会请求。
-- 默认关闭；不配置 key 时 Settings 的 DeepSeek 按钮不可选。
-- 不要把 key 写入源码、README、前端、progress 导出或 Git。`.env` 已被 `.gitignore` 忽略。
-- 本次交付没有调用付费 DeepSeek API，所以“DeepSeek 真的回包”没有实机验证；只验证了无 key 边界、模拟模式和服务器防护。见 [docs/LIMITATIONS.md](./docs/LIMITATIONS.md)。
+- 密钥只由本地服务器从环境变量读取，**永远不会发到浏览器**；状态接口只返回布尔值。
+- 页面没有自动调用；只有用户在导师弹窗勾选同意并点击 **询问 DeepSeek（单次请求）** 才会请求。
+- 默认关闭；不配置密钥时设置里的 DeepSeek 按钮不可选。
+- 不要把密钥写入源码、README、前端、进度导出或 Git。`.env` 已被 `.gitignore` 忽略。
+- 本次交付没有调用付费 DeepSeek API，所以“DeepSeek 真的回包”没有实机验证；只验证了无密钥边界、模拟模式和服务器防护。见 [docs/LIMITATIONS.md](./docs/LIMITATIONS.md)。
 
-### Native Claude 实验边界
+### 原生 Claude 实验边界
 
 以下功能保留为外部原始实验，不伪装成本地可运行：
 
@@ -169,11 +169,11 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com
 - Memory tool 与 context editing beta
 - Managed Agents 的 security review、Dreaming、memory stores
 
-每章 Lab 都有 `native` 对象，列出原始仓库路径、原始依赖、运行命令、不可迁移项和边界说明。`DeepSeek cannot replace ...` 在 UI 中明确显示。
+每章实验都有 `native` 对象，列出原始仓库路径、原始依赖、运行命令、不可迁移项和边界说明。UI 中明确显示 DeepSeek 无法替代 Claude Agent SDK / Managed Agents。
 
 ## 本地安全与隐私
 
-- HTTP server 只监听 `127.0.0.1`；默认无公网暴露。
+- HTTP 服务器只监听 `127.0.0.1`；默认无公网暴露。
 - 仅 Node 内建模块，无 Express/Next/数据库/Docker。
 - CSP、`X-Content-Type-Options`、无 referrer、无 iframe 嵌入。
 - 静态文件路径经过 canonicalize 检查，拒绝路径穿越。
@@ -185,9 +185,9 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com
 ## 测试与验证
 
 ```bash
-npm test                          # Node 单元 / 数据 / lab 测试
-npm run test:e2e                  # 真实 Chrome Playwright（自动起 4399 本地 server）
-bash scripts/verify.sh --full     # 全量：静态、单元、数据、lab、浏览器
+npm test                          # Node 单元 / 数据 / 实验测试
+npm run test:e2e                  # 真实 Chrome Playwright（自动起 4399 本地服务器）
+bash scripts/verify.sh --full     # 全量：静态、单元、数据、实验、浏览器
 ```
 
 验证结果保存到：
@@ -203,9 +203,9 @@ bash scripts/verify.sh --full     # 全量：静态、单元、数据、lab、�
 
 - 逐章知识映射、commit、官方内容/游戏改编/补充内容：见 [SOURCE_MAP.md](./SOURCE_MAP.md)。
 - 第三方许可证、版权归属、不可迁移边界：见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
-- 游戏内 Sources 页面与每章 header 的 **Sources** 按钮显示官方仓库名、原课程名、文件路径、GitHub 链接、知识点、官方/改编/补充说明。
+- 游戏内来源页面与每章页头的 **来源** 按钮显示官方仓库名、原课程名、文件路径、GitHub 链接、知识点、官方/改编/补充说明。
 - `cwc-workshops`（Apache-2.0）是主要工作坊来源；`courses` 为 API 基础和 Tool Use 补充（CC-BY-NC-4.0，非商业）；`claude-cookbooks` 为 MIT 补充；`agent-sdk-workshop` 为 Apache-2.0 补充；`janestreet/agent_skills` 为 MIT 补充；Game-Anything 为 MIT。
-- 本项目不包含真实书籍原文或付费资料；不含真实 API key。
+- 本项目不包含真实书籍原文或付费资料；不含真实 API 密钥。
 
 ## Game-Anything 使用说明
 
@@ -216,7 +216,7 @@ bash scripts/verify.sh --full     # 全量：静态、单元、数据、lab、�
 ## 进一步添加官方课程
 
 1. 在 `curriculum/sources.json` 添加仓库、commit、URL、许可证和使用说明。
-2. 在 `curriculum/chapters/` 增加 `chXX.json`，包含 Story/Learn/Practice/Challenge/Lab/Review、来源 `provenance.refs`、技能和素材。
+2. 在 `curriculum/chapters/` 增加 `chXX.json`，包含剧情/学习/练习/挑战/实验/复盘、来源 `provenance.refs`、技能和素材。
 3. 在 `public/js/progress.js` 的 `CHAPTER_IDS` 注册章节；如有新技能，同时添加到 `SKILLS` 与诊断/复核数据。
 4. 添加 `labs/chXX/simulate.py` 并注册到 `labs/manifest.json`；模拟始终输出 `simulated: true`。
 5. 如需要新交互，在 `public/js/activities-*.js` 增加渲染器并在 `activities.js` 分发；不要复制粘贴占据位页面。
@@ -230,8 +230,8 @@ bash scripts/verify.sh --full     # 全量：静态、单元、数据、lab、�
 完整列表见 [docs/LIMITATIONS.md](./docs/LIMITATIONS.md)。最重要的三条：
 
 1. **不是生产软件**：Afterschool AI OS 是本地、确定性的教学原型；没有真实学校集成、认证、云端部署或正式合规审查。
-2. **Native Claude 不迁移**：没有 Anthropic 代理；Agent SDK / Managed Agents / Files API / context editing beta 等原始实验必须在外部运行。
-3. **DeepSeek 未做实机付费调用**：交付环境没有 key，也没有授权付费调用；只验证了配置路径、UI 防护、server 边界和模拟模式。DeepSeek 交互仅限 Socratic Tutor，不等价于完整实验套件。
+2. **原生 Claude 不迁移**：没有 Anthropic 代理；Agent SDK / Managed Agents / Files API / context editing beta 等原始实验必须在外部运行。
+3. **DeepSeek 未做实机付费调用**：交付环境没有密钥，也没有授权付费调用；只验证了配置路径、UI 防护、服务器边界和模拟模式。DeepSeek 交互仅限苏格拉底式导师，不等价于完整实验套件。
 
 ## 许可证
 

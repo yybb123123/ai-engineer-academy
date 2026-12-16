@@ -6,42 +6,42 @@
 export const STORAGE_KEY = 'aie-academy-progress-v1';
 
 export const SKILLS = [
-  { id: 'llm_fundamentals', name: 'LLM Fundamentals', zh: '大语言模型基础', chapter: 'ch00' },
-  { id: 'api_prompting', name: 'API & Prompting', zh: 'API 与提示词', chapter: 'ch00' },
-  { id: 'agent_loops', name: 'Agent Loops', zh: '智能体循环', chapter: 'ch01' },
-  { id: 'model_selection', name: 'Model Selection', zh: '模型选择', chapter: 'ch02' },
-  { id: 'tools_mcp', name: 'Tools & MCP', zh: '工具与 MCP', chapter: 'ch03' },
-  { id: 'context_memory', name: 'Context & Memory', zh: '上下文与记忆', chapter: 'ch04' },
-  { id: 'evaluation', name: 'Agent Evaluation', zh: 'Agent 评测', chapter: 'ch05' },
-  { id: 'multi_agent', name: 'Multi-Agent Design', zh: '多智能体设计', chapter: 'ch06' },
-  { id: 'security', name: 'Agent Security', zh: 'Agent 安全', chapter: 'ch07' },
-  { id: 'product_lifecycle', name: 'AI Product SDLC', zh: 'AI 产品生命周期', chapter: 'ch08' },
-  { id: 'capstone', name: 'Systems Integration', zh: '系统集成', chapter: 'ch09' }
+  { id: 'llm_fundamentals', name: 'LLM 基础', zh: '大语言模型基础', chapter: 'ch00' },
+  { id: 'api_prompting', name: 'API 与提示词', zh: '接口调用与提示工程', chapter: 'ch00' },
+  { id: 'agent_loops', name: 'Agent 循环', zh: '智能体循环', chapter: 'ch01' },
+  { id: 'model_selection', name: '模型选择', zh: '能力、成本与路由', chapter: 'ch02' },
+  { id: 'tools_mcp', name: '工具与 MCP', zh: '工具调用与协议', chapter: 'ch03' },
+  { id: 'context_memory', name: '上下文与记忆', zh: '上下文工程与记忆', chapter: 'ch04' },
+  { id: 'evaluation', name: 'Agent 评测', zh: '智能体评测与回归', chapter: 'ch05' },
+  { id: 'multi_agent', name: '多 Agent 架构', zh: '多智能体设计', chapter: 'ch06' },
+  { id: 'security', name: 'Agent 安全', zh: '智能体安全与权限', chapter: 'ch07' },
+  { id: 'product_lifecycle', name: 'AI 产品生命周期', zh: 'AI 产品开发与交付', chapter: 'ch08' },
+  { id: 'capstone', name: '系统集成', zh: '系统集成', chapter: 'ch09' }
 ];
 
 export const LEVELS = [
-  { level: 0, code: 'Not Introduced', zh: '尚未引入' },
-  { level: 1, code: 'Recognition', zh: '能够识别' },
-  { level: 2, code: 'Understanding', zh: '理解概念' },
-  { level: 3, code: 'Application', zh: '在引导下应用' },
-  { level: 4, code: 'Independent', zh: '独立解决问题' },
-  { level: 5, code: 'Mastery', zh: '掌握并能处理边界' }
+  { level: 0, code: '尚未引入', zh: '尚未引入' },
+  { level: 1, code: '能够识别', zh: '能够识别' },
+  { level: 2, code: '理解概念', zh: '理解概念' },
+  { level: 3, code: '在引导下应用', zh: '在引导下应用' },
+  { level: 4, code: '独立解决问题', zh: '独立解决问题' },
+  { level: 5, code: '掌握并能处理边界', zh: '掌握并能处理边界' }
 ];
 
 export const STAGE_ORDER = ['story', 'learn', 'practice', 'challenge', 'lab', 'review'];
 export const CHAPTER_IDS = ['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09'];
 
 export const ONBOARDING_STEPS = [
-  { id: 'welcome', label: 'Welcome' },
-  { id: 'profile', label: 'Profile' },
-  { id: 'assessment', label: 'Skill Check' },
-  { id: 'tutorial', label: 'Interactive Tutorial' },
-  { id: 'firstMission', label: 'First Mission' },
-  { id: 'guidedPractice', label: 'Guided Practice' },
-  { id: 'firstChallenge', label: 'First Challenge' },
-  { id: 'firstLab', label: 'Real Lab' },
-  { id: 'review', label: 'Review' },
-  { id: 'done', label: 'Academy Path' }
+  { id: 'welcome', label: '欢迎' },
+  { id: 'profile', label: '个人资料' },
+  { id: 'assessment', label: '能力检查' },
+  { id: 'tutorial', label: '交互教程' },
+  { id: 'firstMission', label: '首个任务' },
+  { id: 'guidedPractice', label: '引导练习' },
+  { id: 'firstChallenge', label: '首次挑战' },
+  { id: 'firstLab', label: '真实实验' },
+  { id: 'review', label: '复盘' },
+  { id: 'done', label: '学院路径' }
 ];
 
 const stageAfterOnboarding = {
@@ -396,11 +396,11 @@ export function firstIncompleteStage(progress, chapterId) {
 export function nextAction(progress, chapterData = []) {
   const step = progress.onboarding.step;
   if (['welcome', 'profile', 'assessment', 'tutorial'].includes(step)) {
-    return { route: '#/onboarding', label: 'Continue Onboarding', onboarding: true, step };
+    return { route: '#/onboarding', label: '继续引导', onboarding: true, step };
   }
   if (stageAfterOnboarding[step]) {
     const stage = firstIncompleteStage(progress, 'ch00') || stageAfterOnboarding[step];
-    return { route: `#/chapter/ch00/${stage}`, label: 'Continue Learning', onboarding: true, chapterId: 'ch00', stage };
+    return { route: `#/chapter/ch00/${stage}`, label: '继续学习', onboarding: true, chapterId: 'ch00', stage };
   }
   for (const chapterId of CHAPTER_IDS) {
     if (!chapterUnlocked(progress, chapterId)) continue;
@@ -409,7 +409,7 @@ export function nextAction(progress, chapterData = []) {
       const chapter = chapterData.find((c) => c.id === chapterId);
       return {
         route: `#/chapter/${chapterId}/${stage}`,
-        label: 'Continue Learning',
+        label: '继续学习',
         onboarding: false,
         chapterId,
         stage,
@@ -417,7 +417,7 @@ export function nextAction(progress, chapterData = []) {
       };
     }
   }
-  return { route: '#/portfolio', label: 'Open Portfolio', onboarding: false, chapterId: null, stage: null };
+  return { route: '#/portfolio', label: '打开作品集', onboarding: false, chapterId: null, stage: null };
 }
 
 export function overallCompletion(progress) {

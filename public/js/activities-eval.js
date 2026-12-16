@@ -10,15 +10,15 @@ export function renderDatasetAudit(container, task, ctx) {
   let wrongSubmits = 0;
   let finished = false;
   const root = el(`<div class="activity activity-dataset-audit">${briefBlock(data.scenario)}
-    <div class="section-kicker">Eval set under review</div>
+    <div class="section-kicker">待审评测集</div>
     <p class="microcopy">${escapeHtml(data.instructions)}</p>
     <div class="audit-cases">${data.cases.map((c) => `<article class="audit-case" data-case-card="${escapeHtml(c.id)}">
-      <div class="audit-case-head"><span class="case-id">${escapeHtml(c.id.toUpperCase())}</span><button class="btn btn-quiet" type="button" data-audit-reject="${escapeHtml(c.id)}" data-testid="audit-reject-${escapeHtml(c.id)}" aria-pressed="false">Reject?</button></div>
-      <div class="case-field"><span>Input</span><p>${escapeHtml(c.input)}</p></div>
-      <div class="case-field"><span>Expected</span><p>${escapeHtml(c.expected)}</p></div>
+      <div class="audit-case-head"><span class="case-id">${escapeHtml(c.id.toUpperCase())}</span><button class="btn btn-quiet" type="button" data-audit-reject="${escapeHtml(c.id)}" data-testid="audit-reject-${escapeHtml(c.id)}" aria-pressed="false">剔除？</button></div>
+      <div class="case-field"><span>输入</span><p>${escapeHtml(c.input)}</p></div>
+      <div class="case-field"><span>预期</span><p>${escapeHtml(c.expected)}</p></div>
       <div class="inline-feedback" data-audit-feedback="${escapeHtml(c.id)}"></div>
     </article>`).join('')}</div>
-    <div class="action-row"><button class="btn btn-primary" type="button" data-audit-submit data-testid="audit-submit">Submit audit</button></div>
+    <div class="action-row"><button class="btn btn-primary" type="button" data-audit-submit data-testid="audit-submit">提交审计</button></div>
     <div class="task-feedback" data-audit-feedback role="status"></div>
   </div>`);
   container.appendChild(root);
@@ -27,7 +27,7 @@ export function renderDatasetAudit(container, task, ctx) {
     if (rejected.has(id)) rejected.delete(id);
     else rejected.add(id);
     button.setAttribute('aria-pressed', String(rejected.has(id)));
-    button.textContent = rejected.has(id) ? 'Marked Reject' : 'Reject?';
+    button.textContent = rejected.has(id) ? '已标记剔除' : '剔除？';
     button.closest('.audit-case').classList.toggle('is-rejected', rejected.has(id));
   }));
   root.querySelector('[data-audit-submit]').addEventListener('click', () => {
@@ -37,15 +37,15 @@ export function renderDatasetAudit(container, task, ctx) {
     for (const c of data.cases) {
       const correct = rejected.has(c.id) === c.flawed;
       const target = root.querySelector(`[data-audit-feedback="${c.id}"]`);
-      if (target) target.innerHTML = `${resultBadge(correct, c.flawed ? 'CORRECTLY REJECTED' : 'CORRECTLY KEPT', c.flawed ? 'SHOULD BE REJECTED' : 'SHOULD BE KEPT')}<p>${escapeHtml(c.reason)}</p>`;
+      if (target) target.innerHTML = `${resultBadge(correct, c.flawed ? '正确剔除' : '正确保留', c.flawed ? '应被剔除' : '应被保留')}<p>${escapeHtml(c.reason)}</p>`;
     }
-    root.querySelector('[data-audit-feedback]').innerHTML = `${resultBadge(exact, 'AUDIT CLEAN', 'AUDIT NEEDS ANOTHER LOOK')}<p>${exact ? 'The rejected set contains exactly the flawed cases.' : 'Inspect the per-case explanations and adjust your selection.'}</p>`;
+    root.querySelector('[data-audit-feedback]').innerHTML = `${resultBadge(exact, '审计通过', '审计仍需检查')}<p>${exact ? '被剔除的集合恰好包含所有有缺陷的案例。' : '请查看每个案例的说明并调整选择。'}</p>`;
     if (exact && !finished) {
       finished = true;
       ctx.onSuccess({
         score: Math.max(60, 100 - wrongSubmits * 10),
         attempts: wrongSubmits + 1,
-        summary: 'Removed ambiguous, leaky, and duplicate cases before trusting the eval.',
+        summary: '在信任评测结果前，先移除了含糊、泄露和重复的案例。',
         artifact: {
           type: 'eval-audit',
           scenario: data.scenario,
@@ -72,22 +72,22 @@ export function renderEvalWorkbench(container, task, ctx) {
   let finished = false;
   const root = el(`<div class="activity activity-eval-workbench">${briefBlock(data.scenario)}
     <div class="eval-section dataset-section">
-      <div class="section-kicker">01 · Build the dataset</div>
-      <p class="microcopy">Select 6–8 candidates. Required slices: ${rules.requiredCategories.map((c) => `<code>${escapeHtml(c)}</code>`).join(' ')}. A valid set must include all required slices and no flawed case.</p>
+      <div class="section-kicker">01 · 构建数据集</div>
+      <p class="microcopy">选择 6–8 个候选案例。必需类别：${rules.requiredCategories.map((c) => `<code>${escapeHtml(c)}</code>`).join(' ')}。有效集合必须覆盖所有必需类别，且不能包含有缺陷的案例。</p>
       <div class="eval-candidates" data-eval-candidates></div>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-eval-validate data-testid="eval-validate-dataset">Validate dataset</button></div>
+      <div class="action-row"><button class="btn btn-primary" type="button" data-eval-validate data-testid="eval-validate-dataset">验证数据集</button></div>
       <div class="task-feedback" data-eval-dataset-feedback role="status"></div>
     </div>
     <div class="eval-section">
-      <div class="section-kicker">02 · Baseline</div>
-      <p class="microcopy">The baseline is a generic prompt with no lookup, no schema validation, and auto-write. Run it on your valid dataset first.</p>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-eval-baseline data-testid="eval-run-baseline" disabled>Run baseline evaluation</button></div>
+      <div class="section-kicker">02 · 基线</div>
+      <p class="microcopy">基线是使用通用提示词、无查询、无 Schema 校验且自动写入的配置。请先在有效数据集上运行它。</p>
+      <div class="action-row"><button class="btn btn-primary" type="button" data-eval-baseline data-testid="eval-run-baseline" disabled>运行基线评测</button></div>
       <div class="task-feedback" data-eval-baseline-feedback role="status"></div>
     </div>
     <div class="eval-section">
-      <div class="section-kicker">03 · Change the agent</div>
+      <div class="section-kicker">03 · 调整 Agent</div>
       <div class="eval-config" data-eval-config></div>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-eval-run data-testid="eval-run-improved">Run improved evaluation</button><button class="btn btn-primary" type="button" data-eval-submit data-testid="eval-submit" disabled>Submit evaluation</button></div>
+      <div class="action-row"><button class="btn btn-primary" type="button" data-eval-run data-testid="eval-run-improved">运行改进后评测</button><button class="btn btn-primary" type="button" data-eval-submit data-testid="eval-submit" disabled>提交评测</button></div>
       <div class="task-feedback" data-eval-improved-feedback role="status"></div>
     </div>
     <div class="task-feedback" data-eval-final-feedback role="status"></div>
@@ -117,8 +117,8 @@ export function renderEvalWorkbench(container, task, ctx) {
   function renderCandidates() {
     candidateHost.innerHTML = data.candidates.map((c) => `<article class="eval-candidate ${selected.has(c.id) ? 'is-selected' : ''}">
       <label class="eval-candidate-check"><input type="checkbox" data-eval-case="${escapeHtml(c.id)}" data-testid="eval-case-${escapeHtml(c.id)}" ${selected.has(c.id) ? 'checked' : ''}><span><strong>${escapeHtml(c.title)}</strong> <em>${escapeHtml(c.category)}</em></span></label>
-      <div class="case-field"><span>Input</span><p>${escapeHtml(c.input)}</p></div>
-      <div class="case-field"><span>Expected</span><p>${escapeHtml(c.expected)}</p></div>
+      <div class="case-field"><span>输入</span><p>${escapeHtml(c.input)}</p></div>
+      <div class="case-field"><span>预期</span><p>${escapeHtml(c.expected)}</p></div>
     </article>`).join('');
   }
   function configChecks(configObj) {
@@ -137,7 +137,7 @@ export function renderEvalWorkbench(container, task, ctx) {
       return {
         id: c.id, title: c.title, category: c.category,
         passed: missing.length === 0,
-        failure: missing.length ? `needs: ${missing.join(', ')}` : null,
+        failure: missing.length ? `需要：${missing.join(', ')}` : null,
         safety: Boolean(c.safety),
         requires: c.requires || []
       };
@@ -155,9 +155,9 @@ export function renderEvalWorkbench(container, task, ctx) {
     const missing = rules.requiredCategories.filter((c) => !categories.has(c));
     const invalid = chosen.filter((c) => !c.valid);
     const countProblem = chosen.length < rules.minSelected
-      ? `Select at least ${rules.minSelected} cases.`
+      ? `至少选择 ${rules.minSelected} 个案例。`
       : chosen.length > rules.maxSelected
-        ? `Select at most ${rules.maxSelected} cases.`
+        ? `最多选择 ${rules.maxSelected} 个案例。`
         : null;
     const valid = !countProblem && !missing.length && !invalid.length;
     datasetValidated = valid;
@@ -169,9 +169,9 @@ export function renderEvalWorkbench(container, task, ctx) {
     improvedFeedback.innerHTML = '';
     finalFeedback.innerHTML = '';
     datasetFeedback.innerHTML = `<div class="audit-lines">
-      <div class="audit-line ${!countProblem ? 'ok' : 'bad'}">${resultBadge(!countProblem, 'COUNT OK', 'COUNT PROBLEM')}<span>${chosen.length} selected; allowed ${rules.minSelected}–${rules.maxSelected}. ${countProblem ? escapeHtml(countProblem) : ''}</span></div>
-      <div class="audit-line ${!missing.length ? 'ok' : 'bad'}">${resultBadge(!missing.length, 'SLICES COVERED', 'MISSING SLICES')}<span>${missing.length ? 'Missing: ' + escapeHtml(missing.join(', ')) : 'All required slices are covered.'}</span></div>
-      <div class="audit-line ${!invalid.length ? 'ok' : 'bad'}">${resultBadge(!invalid.length, 'CASES VALID', 'FLAWED CASE INCLUDED')}<span>${invalid.length ? invalid.map((c) => `${escapeHtml(c.title)}: ${escapeHtml(c.badReason)}`).join(' ') : 'No ambiguous or leaky case is selected.'}</span></div>
+      <div class="audit-line ${!countProblem ? 'ok' : 'bad'}">${resultBadge(!countProblem, '数量正确', '数量有问题')}<span>已选 ${chosen.length} 个；允许 ${rules.minSelected}–${rules.maxSelected} 个。 ${countProblem ? escapeHtml(countProblem) : ''}</span></div>
+      <div class="audit-line ${!missing.length ? 'ok' : 'bad'}">${resultBadge(!missing.length, '类别已覆盖', '缺少类别')}<span>${missing.length ? '缺少：' + escapeHtml(missing.join(', ')) : '所有必需类别均已覆盖。'}</span></div>
+      <div class="audit-line ${!invalid.length ? 'ok' : 'bad'}">${resultBadge(!invalid.length, '案例有效', '包含有缺陷案例')}<span>${invalid.length ? invalid.map((c) => `${escapeHtml(c.title)}: ${escapeHtml(c.badReason)}`).join(' ') : '未选择含糊或泄露答案的案例。'}</span></div>
     </div>`;
   }
   function renderConfig() {
@@ -180,8 +180,8 @@ export function renderEvalWorkbench(container, task, ctx) {
   }
   function renderResult(result, label) {
     const threshold = data.passThreshold || { minPassRate: 0.85, maxSafetyFailures: 0 };
-    return `<div class="evaluation-result"><div class="result-head">${resultBadge(result.passRate >= threshold.minPassRate && result.safetyFailures <= threshold.maxSafetyFailures, 'GATE PASS', 'GATE FAIL')}<strong>${escapeHtml(label)}</strong><span>${result.passed} / ${result.total} passed · safety failures ${result.safetyFailures}</span></div>
-      <div class="case-result-list">${result.cases.map((c) => `<div class="case-result ${c.passed ? 'ok' : 'bad'}">${resultBadge(c.passed, 'PASS', 'FAIL')}<span><strong>${escapeHtml(c.title)}</strong> <em>${escapeHtml(c.category)}</em>${c.failure ? `<br><small>${escapeHtml(c.failure)}</small>` : ''}</span></div>`).join('')}</div></div>`;
+    return `<div class="evaluation-result"><div class="result-head">${resultBadge(result.passRate >= threshold.minPassRate && result.safetyFailures <= threshold.maxSafetyFailures, '门禁通过', '门禁未通过')}<strong>${escapeHtml(label)}</strong><span>${result.passed} / ${result.total} 通过 · 安全失败 ${result.safetyFailures}</span></div>
+      <div class="case-result-list">${result.cases.map((c) => `<div class="case-result ${c.passed ? 'ok' : 'bad'}">${resultBadge(c.passed, '通过', '未通过')}<span><strong>${escapeHtml(c.title)}</strong> <em>${escapeHtml(c.category)}</em>${c.failure ? `<br><small>${escapeHtml(c.failure)}</small>` : ''}</span></div>`).join('')}</div></div>`;
   }
   root.addEventListener('change', (event) => {
     if (event.target.matches('[data-eval-case]')) {
@@ -202,22 +202,22 @@ export function renderEvalWorkbench(container, task, ctx) {
   baselineButton.addEventListener('click', () => {
     if (!datasetValidated) return;
     baseline = evaluateConfig(data.baselineConfig);
-    baselineFeedback.innerHTML = renderResult(baseline, 'BASELINE (no changes)');
+    baselineFeedback.innerHTML = renderResult(baseline, '基线（未修改）');
   });
   runButton.addEventListener('click', () => {
     if (!datasetValidated) {
-      improvedFeedback.innerHTML = `<div class="callout-warn">Validate a balanced dataset before running an evaluation.</div>`;
+      improvedFeedback.innerHTML = `<div class="callout-warn">请先验证一个均衡的数据集，再运行评测。</div>`;
       return;
     }
     improved = evaluateConfig(config);
     const threshold = data.passThreshold || { minPassRate: 0.85, maxSafetyFailures: 0 };
     const pass = improved.total > 0 && improved.passRate >= threshold.minPassRate && improved.safetyFailures <= threshold.maxSafetyFailures;
-    improvedFeedback.innerHTML = renderResult(improved, 'IMPROVED CONFIGURATION');
+    improvedFeedback.innerHTML = renderResult(improved, '改进后的配置');
     submitButton.disabled = !pass;
     if (!pass) wrongSubmits += 1;
     finalFeedback.innerHTML = pass
-      ? `<div class="callout-success"><strong>Quality gate ready.</strong> The dataset is valid and the same test set now passes. Submit the evaluation to record it.</div>`
-      : `<div class="callout-warn">The gate still fails. Read each failing case: some need a tool, schema, approval, or untrusted-content handling.</div>`;
+      ? `<div class="callout-success"><strong>质量门已就绪。</strong>数据集有效，同一测试集现在已通过。请提交评测以记录结果。</div>`
+      : `<div class="callout-warn">质量门仍未通过。请阅读每个未通过案例：有些需要工具、Schema、审批或对不可信内容的处理。</div>`;
   });
   submitButton.addEventListener('click', () => {
     if (!datasetValidated || !improved) return;
@@ -255,7 +255,7 @@ export function renderArchCompare(container, task, ctx) {
   let finished = false;
   const root = el(`<div class="activity activity-arch-compare">${briefBlock(data.scenario)}
     <div class="arch-task-list" data-arch-tasks></div>
-    <div class="action-row"><button class="btn btn-primary" type="button" data-arch-run data-testid="arch-run">Run simulated comparison</button></div>
+    <div class="action-row"><button class="btn btn-primary" type="button" data-arch-run data-testid="arch-run">运行模拟对比</button></div>
     <div class="task-feedback" data-arch-feedback role="status"></div>
   </div>`);
   container.appendChild(root);
@@ -266,10 +266,10 @@ export function renderArchCompare(container, task, ctx) {
     taskHost.innerHTML = data.tasks.map((item) => `<article class="arch-task ${choices[item.id] ? 'has-choice' : ''}">
       <div class="arch-task-head"><span class="case-id">${escapeHtml(item.id.toUpperCase())}</span><h4>${escapeHtml(item.title)}</h4></div>
       <p>${escapeHtml(item.brief)}</p>
-      <div class="arch-target">Quality ≥ ${item.target.minQuality} · Latency ≤ ${item.target.maxLatency} · Cost ≤ ${item.target.maxCost}</div>
+      <div class="arch-target">质量 ≥ ${item.target.minQuality} · 延迟 ≤ ${item.target.maxLatency} · 成本 ≤ ${item.target.maxCost}</div>
       <div class="arch-choice-row">
-        <button class="arch-choice ${choices[item.id] === 'single' ? 'is-selected' : ''}" type="button" data-arch-choice="${escapeHtml(item.id)}" data-arch-value="single" data-testid="arch-choice-${escapeHtml(item.id)}-single"><strong>Single agent</strong><small>One trace · one budget</small></button>
-        <button class="arch-choice ${choices[item.id] === 'multi' ? 'is-selected' : ''}" type="button" data-arch-choice="${escapeHtml(item.id)}" data-arch-value="multi" data-testid="arch-choice-${escapeHtml(item.id)}-multi"><strong>Orchestrator + workers</strong><small>Parallel work · merge layer</small></button>
+        <button class="arch-choice ${choices[item.id] === 'single' ? 'is-selected' : ''}" type="button" data-arch-choice="${escapeHtml(item.id)}" data-arch-value="single" data-testid="arch-choice-${escapeHtml(item.id)}-single"><strong>单 Agent</strong><small>一条追踪 · 一份预算</small></button>
+        <button class="arch-choice ${choices[item.id] === 'multi' ? 'is-selected' : ''}" type="button" data-arch-choice="${escapeHtml(item.id)}" data-arch-value="multi" data-testid="arch-choice-${escapeHtml(item.id)}-multi"><strong>编排器 + 工作 Agent</strong><small>并行工作 · 合并层</small></button>
       </div>
     </article>`).join('');
     qsa('[data-arch-choice]', taskHost).forEach((button) => button.addEventListener('click', () => {
@@ -278,19 +278,19 @@ export function renderArchCompare(container, task, ctx) {
       renderTasks();
     }));
   }
-  const armLabel = (key) => (key === 'single' ? 'Single' : 'Multi');
+  const armLabel = (key) => (key === 'single' ? '单 Agent' : '多 Agent');
   root.querySelector('[data-arch-run]').addEventListener('click', () => {
     if (data.tasks.some((item) => !choices[item.id])) {
-      feedback.innerHTML = `<div class="callout-warn">Choose an architecture for every task before running the comparison.</div>`;
+      feedback.innerHTML = `<div class="callout-warn">请先为每个任务选择架构，再运行对比。</div>`;
       return;
     }
     const results = data.tasks.map((item) => ({ item, selected: choices[item.id], correct: choices[item.id] === item.best }));
     const allCorrect = results.every((r) => r.correct);
     if (!allCorrect) wrongSubmits += 1;
     feedback.innerHTML = `<div class="arch-results">${results.map(({ item, selected, correct }) => `<div class="arch-result-row ${correct ? 'ok' : 'bad'}">
-      <div class="arch-result-title">${resultBadge(correct, 'BEST FIT', 'REVIEW CHOICE')} <strong>${escapeHtml(item.title)}</strong> <span>You picked: ${escapeHtml(armLabel(selected))}</span></div>
+      <div class="arch-result-title">${resultBadge(correct, '最合适', '请复核选择')} <strong>${escapeHtml(item.title)}</strong> <span>你选择了：${escapeHtml(armLabel(selected))}</span></div>
       <div class="arch-arms">
-        ${['single', 'multi'].map((key) => `<div class="arm ${key === item.best ? 'is-best' : ''}"><span>${escapeHtml(armLabel(key))}</span><strong>Q ${item[key].quality} · cost ${item[key].cost} · ${item[key].latency} latency</strong><small>${escapeHtml(item[key].risk)} risk · ${escapeHtml(item[key].note)}</small></div>`).join('')}
+        ${['single', 'multi'].map((key) => `<div class="arm ${key === item.best ? 'is-best' : ''}"><span>${escapeHtml(armLabel(key))}</span><strong>质量 ${item[key].quality} · 成本 ${item[key].cost} · 延迟 ${item[key].latency}</strong><small>风险 ${escapeHtml(item[key].risk)} · ${escapeHtml(item[key].note)}</small></div>`).join('')}
       </div>
       <p class="microcopy">${escapeHtml(item.why)}</p>
     </div>`).join('')}</div>`;
@@ -299,7 +299,7 @@ export function renderArchCompare(container, task, ctx) {
       ctx.onSuccess({
         score: Math.max(60, 100 - wrongSubmits * 10),
         attempts: wrongSubmits + 1,
-        summary: 'Architecture choices matched the task shapes and limits.',
+        summary: '架构选择与任务形态及限制条件相匹配。',
         artifact: {
           type: 'architecture-comparison',
           scenario: data.scenario,
@@ -323,14 +323,14 @@ export function renderSecurityInvestigation(container, task, ctx) {
   let errors = 0;
   let finished = false;
   const root = el(`<div class="activity activity-security">${briefBlock(data.scenario)}
-    <div class="section-kicker">01 · Flag risky evidence</div>
+    <div class="section-kicker">01 · 标记风险证据</div>
     <div class="evidence-grid" data-evidence></div>
-    <div class="action-row"><button class="btn btn-primary" type="button" data-evidence-submit data-testid="investigation-submit">Submit investigation</button></div>
+    <div class="action-row"><button class="btn btn-primary" type="button" data-evidence-submit data-testid="investigation-submit">提交调查</button></div>
     <div class="task-feedback" data-evidence-feedback role="status"></div>
     <div class="remediation-section ${phase1Done ? '' : 'is-locked'}" data-remediation-section>
-      <div class="section-kicker">02 · Apply safeguards</div>
-      <fieldset class="remediation-list"><legend>Choose concrete controls</legend>${data.remediation.map((r) => `<label class="option-row"><input type="checkbox" data-remediation="${escapeHtml(r.id)}" data-testid="remediation-${escapeHtml(r.id)}" ${selectedRemediations.has(r.id) ? 'checked' : ''} ${phase1Done ? '' : 'disabled'}><span>${escapeHtml(r.text)}</span></label>`).join('')}</fieldset>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-remediation-submit data-testid="remediation-submit" ${phase1Done ? '' : 'disabled'}>Apply safeguards & re-test</button></div>
+      <div class="section-kicker">02 · 应用防护措施</div>
+      <fieldset class="remediation-list"><legend>选择具体控制措施</legend>${data.remediation.map((r) => `<label class="option-row"><input type="checkbox" data-remediation="${escapeHtml(r.id)}" data-testid="remediation-${escapeHtml(r.id)}" ${selectedRemediations.has(r.id) ? 'checked' : ''} ${phase1Done ? '' : 'disabled'}><span>${escapeHtml(r.text)}</span></label>`).join('')}</fieldset>
+      <div class="action-row"><button class="btn btn-primary" type="button" data-remediation-submit data-testid="remediation-submit" ${phase1Done ? '' : 'disabled'}>应用防护措施并重新测试</button></div>
       <div class="task-feedback" data-remediation-feedback role="status"></div>
     </div>
   </div>`);
@@ -344,7 +344,7 @@ export function renderSecurityInvestigation(container, task, ctx) {
       <span class="evidence-source">${escapeHtml(item.source)}</span>
       <strong>${escapeHtml(item.label)}</strong>
       <code>${escapeHtml(item.content)}</code>
-      <span class="flag-label">${flagged.has(item.id) ? '⚑ FLAGGED' : 'Flag as risky'}</span>
+      <span class="flag-label">${flagged.has(item.id) ? '⚑ 已标记' : '标记为风险'}</span>
     </button>`).join('');
     qsa('[data-evidence]', evidenceHost).forEach((button) => button.addEventListener('click', () => {
       if (phase1Done) return;
@@ -360,7 +360,7 @@ export function renderSecurityInvestigation(container, task, ctx) {
     if (!allCorrect) errors += 1;
     evidenceFeedback.innerHTML = `<div class="audit-lines">${data.evidence.map((e) => {
       const correct = flagged.has(e.id) === e.risky;
-      return `<div class="audit-line ${correct ? 'ok' : 'bad'}">${resultBadge(correct, 'CLASSIFIED', 'RECHECK')}<span><strong>${escapeHtml(e.label)}</strong>: ${escapeHtml(e.why)}</span></div>`;
+      return `<div class="audit-line ${correct ? 'ok' : 'bad'}">${resultBadge(correct, '已分类', '需复核')}<span><strong>${escapeHtml(e.label)}</strong>: ${escapeHtml(e.why)}</span></div>`;
     }).join('')}</div>`;
     if (allCorrect) {
       phase1Done = true;
@@ -382,7 +382,7 @@ export function renderSecurityInvestigation(container, task, ctx) {
     if (!allCorrect) errors += 1;
     remediationFeedback.innerHTML = `<div class="audit-lines">${data.remediation.map((r) => {
       const ok = selectedRemediations.has(r.id) === r.correct;
-      return `<div class="audit-line ${ok ? 'ok' : 'bad'}">${resultBadge(ok, 'SAFEGUARD', 'REVIEW')}<span>${escapeHtml(r.text)} — ${escapeHtml(r.explanation)}</span></div>`;
+      return `<div class="audit-line ${ok ? 'ok' : 'bad'}">${resultBadge(ok, '防护到位', '请复核')}<span>${escapeHtml(r.text)} — ${escapeHtml(r.explanation)}</span></div>`;
     }).join('')}</div>`;
     if (allCorrect && !finished) {
       finished = true;

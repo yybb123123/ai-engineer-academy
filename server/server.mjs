@@ -177,7 +177,7 @@ async function handleTutor(req, res) {
     return json(res, 400, {
       ok: false,
       error: 'deepseek_mode_required',
-      message: 'Tutor API calls are made only in DeepSeek Mode.'
+      message: '导师 API 调用仅在 DeepSeek 模式下进行。'
     });
   }
   const message = typeof body.message === 'string' ? body.message.trim() : '';
@@ -189,7 +189,7 @@ async function handleTutor(req, res) {
     return json(res, 503, {
       ok: false,
       error: 'deepseek_not_configured',
-      message: 'Set DEEPSEEK_API_KEY in .env, then restart the local server.'
+      message: '请在 .env 中设置 DEEPSEEK_API_KEY，然后重启本地服务器。'
     });
   }
   const now = Date.now();
@@ -226,7 +226,7 @@ async function handleTutor(req, res) {
     });
     const text = await response.text();
     if (!response.ok) {
-      console.error(`DeepSeek request failed with HTTP ${response.status}`);
+      console.error(`DeepSeek 请求失败，HTTP ${response.status}`);
       return json(res, 502, { ok: false, error: 'deepseek_request_failed', status: response.status });
     }
     let payload;
@@ -250,7 +250,7 @@ async function handleTutor(req, res) {
     if (error?.name === 'AbortError') {
       return json(res, 504, { ok: false, error: 'deepseek_timeout' });
     }
-    console.error(`DeepSeek request error: ${cleanForLog(error?.message)}`);
+    console.error(`DeepSeek 请求错误：${cleanForLog(error?.message)}`);
     return json(res, 502, { ok: false, error: 'deepseek_network_error' });
   } finally {
     clearTimeout(timer);
@@ -372,8 +372,8 @@ async function route(req, res) {
         nativeClaude: Boolean(process.env.ANTHROPIC_API_KEY)
       },
       deepseekModel: process.env.DEEPSEEK_MODEL || 'deepseek-chat',
-      nativeNote: 'Native Claude Mode runs original Anthropic experiments outside this app only. This server never proxies Anthropic calls.',
-      keyPolicy: 'API keys are read only by the local server and are never sent to the browser.'
+      nativeNote: '原生 Claude 模式仅在游戏之外运行原始的 Anthropic 实验。本服务器从不代理 Anthropic 调用。',
+      keyPolicy: 'API 密钥仅由本地服务器读取，绝不会发送到浏览器。'
     });
   }
   if (req.method === 'POST' && pathname === '/api/tutor') return handleTutor(req, res);
@@ -390,16 +390,16 @@ async function route(req, res) {
 
 const server = createServer((req, res) => {
   route(req, res).catch((error) => {
-    console.error(`Request error: ${cleanForLog(error?.message)}`);
+    console.error(`请求错误：${cleanForLog(error?.message)}`);
     if (!res.headersSent) json(res, 500, { ok: false, error: 'server_error' });
     else res.end();
   });
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`AI Engineer Academy is running at http://${HOST}:${PORT}`);
+  console.log(`AI Engineer Academy 正在运行：http://${HOST}:${PORT}`);
   console.log(
-    `Mode availability: Simulation=yes, DeepSeek=${process.env.DEEPSEEK_API_KEY ? 'configured' : 'not configured'}, Native Claude=${process.env.ANTHROPIC_API_KEY ? 'configured for external labs' : 'not configured'}`
+    `模式可用性：模拟=可用，DeepSeek=${process.env.DEEPSEEK_API_KEY ? '已配置' : '未配置'}，原生 Claude=${process.env.ANTHROPIC_API_KEY ? '已配置（用于外部实验）' : '未配置'}`
   );
 });
 

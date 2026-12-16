@@ -1,48 +1,48 @@
 {
   "id": "ch08",
   "number": "08",
-  "title": "AI Software Development Lifecycle",
-  "subtitle": "The Client Who Asked for an AI Thing",
-  "mechanism": "AI Product Studio",
-  "mechanismBlurb": "Run discovery, turn requirements into a testable brief, make design choices, and decide how to launch safely.",
-  "mechanismTags": ["Customer Interview", "Project Delivery", "SDLC Board"],
+  "title": "AI 软件开发生命周期",
+  "subtitle": "要一个 AI 东西的客户",
+  "mechanism": "AI 产品工作室",
+  "mechanismBlurb": "开展发现，将需求转化为可测试的简报，做出设计选择，并决定如何安全上线。",
+  "mechanismTags": ["客户访谈", "项目交付", "SDLC 看板"],
   "skills": ["product_lifecycle", "evaluation"],
   "prerequisites": ["ch07"],
-  "difficulty": "Product Engineer",
+  "difficulty": "产品工程师",
   "minutes": 40,
-  "client": "Jonah Reyes — Moss & Mortar (fictional)",
+  "client": "Jonah Reyes — Moss & Mortar（虚构）",
   "objectives": [
-    "Run a customer interview that surfaces real needs and conflicts.",
-    "Turn vague requests into testable requirements and acceptance criteria.",
-    "Connect requirements to system design, prototype, evaluation, deployment, monitoring, and iteration.",
-    "Choose a safe pilot and feedback loop instead of launching broadly."
+    "开展客户访谈，挖掘真实需求与冲突。",
+    "把含糊的请求转化为可测试的需求与验收标准。",
+    "把需求与系统设计、原型、评测、部署、监控和迭代串联起来。",
+    "选择安全试点和反馈回路，而不是大范围上线。"
   ],
   "learnOutcomes": [
-    "Customer discovery, requirements, technical specification",
-    "System design, prototype, deployment, monitoring, iteration"
+    "客户发现、需求、技术规格",
+    "系统设计、原型、部署、监控、迭代"
   ],
   "provenance": {
-    "summary": "The interview-to-spec-to-verifiable-app workflow is adapted from cwc-workshops How We Claude Code. Eval-driven and verifiable-component ideas from the same repo are used for acceptance criteria. The interview and product cases are original.",
+    "summary": "从访谈、规格到可验证应用的流程改编自 cwc-workshops 的 How We Claude Code。验收标准采用了同一仓库中 eval 驱动和可验证组件的思路。访谈与产品案例均为原创。",
     "refs": [
       {
         "source": "cwc",
         "officialTitle": "How We Claude Code — interview to spec, design explorations, verifiable app",
         "path": "how-we-claude-code/README.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/how-we-claude-code/README.md",
-        "points": ["Interview-driven spec", "Divergent visual directions", "Verifiable component architecture", "Runtime verification contract"],
-        "official": "The workshop's three phases take an open-ended idea through written spec and design to a runnable app with runtime checks.",
-        "adaptation": "The game turns the phases into discovery and delivery boards with fictional clients; it does not call Claude Code.",
-        "supplement": "The SDLC vocabulary and monitoring/iteration loop are added teaching notes."
+        "points": ["访谈驱动的规格", "发散式视觉方向", "可验证组件架构", "运行时验证契约"],
+        "official": "该工作坊的三个阶段将一个开放式的想法，经由书面规格和设计，推进到带运行时检查的可运行应用。",
+        "adaptation": "游戏将这些阶段转化为包含虚构客户的发现与交付看板；它不调用 Claude Code。",
+        "supplement": "SDLC 术语以及监控/迭代回路是补充的教学说明。"
       },
       {
         "source": "cwc",
         "officialTitle": "Eval-Driven Agent Development",
         "path": "eval-driven-agent-development/README.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/eval-driven-agent-development/README.md",
-        "points": ["Iterate variants against a test suite", "Use evidence to decide improvements"],
-        "official": "The workshop measures agent variants with a fixed suite.",
-        "adaptation": "The game applies the same 'test before launch' rule to the fictional clinic pilot.",
-        "supplement": "The delivery review rubric and pilot monitoring lists are original."
+        "points": ["对照测试套件迭代不同变体", "用证据决定改进方向"],
+        "official": "该工作坊用固定测试套件衡量不同的 Agent 变体。",
+        "adaptation": "游戏把同样的“先测试再上线”规则应用到虚构诊所试点中。",
+        "supplement": "交付审查评分标准与试点监控清单均为原创。"
       }
     ]
   },
@@ -53,281 +53,281 @@
     "mood": "uncertain"
   },
   "story": {
-    "title": "The Client Who Asked for an AI Thing",
-    "premise": "A bookstore owner wants 'an AI thing that makes customers happy'. Jonah has no requirements, one small budget, and a fear of losing the personal touch.",
+    "title": "要一个 AI 东西的客户",
+    "premise": "一位书店老板想要“一个让顾客满意的 AI 东西”。Jonah 没有明确需求，只有一笔小预算，还担心失去人情味。",
     "panels": [
       {
         "art": "bookshop",
-        "caption": "Moss & Mortar · fictional neighbourhood bookshop",
+        "caption": "Moss & Mortar · 虚构的社区书店",
         "speaker": "Jonah",
-        "role": "Owner",
+        "role": "店主",
         "line": "我想要一个 AI，让顾客更满意，最好还能多卖书。你们通常做什么？我也没有时间填很长的需求表。",
-        "aside": "The danger of 'build first' is building the wrong thing well."
+        "aside": "“先做起来”的危险在于把错误的东西做得很好。"
       },
       {
         "art": "studio",
-        "caption": "Product studio",
+        "caption": "产品工作室",
         "speaker": "Dr. Ward",
-        "role": "Senior engineer",
+        "role": "高级工程师",
         "line": "先问发生了什么，不问想要什么功能。找出真实痛点，再把它写成可验收的句子。",
-        "aside": "Customer Discovery（客户发现）turns a wish into evidence about a current workflow and its constraints."
+        "aside": "Customer Discovery（客户发现）把一个愿望转化为关于当前工作流及其约束的证据。"
       },
       {
         "art": "bench",
-        "caption": "Kilo lays out five empty cards",
+        "caption": "Kilo 摆出五张空白卡片",
         "speaker": "Kilo",
-        "role": "Bench bot",
-        "line": "No acceptance criteria. No test. No fallback. This plan cannot fail cleanly because it cannot be verified.",
-        "aside": "Prototype（原型）is a small test of the riskiest assumption, not a demo of your favorite technology."
+        "role": "基准测试机器人",
+        "line": "没有验收标准，没有测试，没有回退方案。这个计划无法干净地失败，因为它无法被验证。",
+        "aside": "Prototype（原型）是对最冒险假设的一次小规模测试，而不是你最喜爱技术的演示。"
       },
       {
         "art": "bookshop",
-        "caption": "Mission brief",
+        "caption": "任务简报",
         "speaker": "Jonah",
-        "role": "Owner",
+        "role": "店主",
         "line": "帮我从客户访谈开始，做一个可测试的小原型，决定怎么试点、怎么观察、怎么再迭代。",
-        "aside": "Your deliverable: a testable technical brief and a safe pilot plan."
+        "aside": "你的交付物：一份可测试的技术简报和一份安全试点计划。"
       }
     ]
   },
   "learn": {
-    "title": "From Discovery to a Testable Release",
+    "title": "从发现到可测试的发布",
     "bridge": "软件生命周期不是一串文档，而是一条“假设—证据—决策”链。每一步都要能回答下一步的问题。",
     "conceptIds": ["customer-discovery", "requirements", "technical-spec", "system-design", "prototype", "deployment", "monitoring", "iteration"],
     "interactive": {
       "type": "projectTimeline",
-      "title": "The Product Studio Pipeline",
-      "instruction": "Click each stage to unpack its core question and artifact. You need all ten.",
+      "title": "产品工作室流水线",
+      "instruction": "点击每个阶段，展开它的核心问题与产出物。你需要查看全部十个。",
       "stages": [
-        { "id": "discovery", "label": "Discovery", "question": "What happens today, and what hurts?", "artifact": "Interview notes with evidence and contradictions." },
-        { "id": "requirements", "label": "Requirements", "question": "What must be true for the user, and how will we test it?", "artifact": "Testable acceptance criteria." },
-        { "id": "spec", "label": "Technical Spec", "question": "What interfaces, data flows, and constraints implement this?", "artifact": "A short, versioned spec." },
-        { "id": "design", "label": "System Design", "question": "What components, permissions, and failure paths exist?", "artifact": "Architecture with read/write boundaries and approvals." },
-        { "id": "prototype", "label": "Prototype", "question": "What is the riskiest assumption we can test cheaply?", "artifact": "A small working slice." },
-        { "id": "implementation", "label": "Implementation", "question": "Can we build the slice in reviewable, tested pieces?", "artifact": "Code and tests for the agreed slice." },
-        { "id": "evaluation", "label": "Evaluation", "question": "Does the system pass the same tests before and after a change?", "artifact": "Eval cases, results, and failure reasons." },
-        { "id": "deployment", "label": "Deployment", "question": "Who gets access first, and how do we roll back?", "artifact": "A limited pilot with a rollback path." },
-        { "id": "monitoring", "label": "Monitoring", "question": "What signals tell us the pilot is working or unsafe?", "artifact": "Refusals, overrides, latency, cost, and error alarms." },
-        { "id": "iteration", "label": "Iteration", "question": "What evidence changes the next version?", "artifact": "A prioritized, measurable next change." }
+        { "id": "discovery", "label": "发现", "question": "现在实际发生什么，痛点在哪里？", "artifact": "带证据与矛盾点的访谈笔记。" },
+        { "id": "requirements", "label": "需求", "question": "对用户来说必须成立什么，我们如何测试？", "artifact": "可测试的验收标准。" },
+        { "id": "spec", "label": "技术规格", "question": "需要哪些接口、数据流和约束来实现它？", "artifact": "一份简短、带版本号的规格说明。" },
+        { "id": "design", "label": "系统设计", "question": "有哪些组件、权限和失败路径？", "artifact": "带读写边界和审批机制的架构。" },
+        { "id": "prototype", "label": "原型", "question": "我们可以低成本测试的最冒险假设是什么？", "artifact": "一个可运行的小切片。" },
+        { "id": "implementation", "label": "实现", "question": "我们能否以可审查、已测试的片段来构建这个切片？", "artifact": "约定切片的代码与测试。" },
+        { "id": "evaluation", "label": "评测", "question": "系统在改动前后都能通过同一组测试吗？", "artifact": "eval 用例、结果和失败原因。" },
+        { "id": "deployment", "label": "部署", "question": "谁先获得访问权限，我们如何回滚？", "artifact": "带回滚路径的有限试点。" },
+        { "id": "monitoring", "label": "监控", "question": "哪些信号告诉我们试点有效或不安全？", "artifact": "拒绝、人工覆盖、延迟、成本和错误告警。" },
+        { "id": "iteration", "label": "迭代", "question": "哪些证据会改变下一个版本？", "artifact": "一项按优先级排序、可衡量的下一步改动。" }
       ]
     },
     "comparison": {
       "bad": {
-        "title": "Feature list with no acceptance criteria",
+        "title": "没有验收标准的功能清单",
         "code": "Requirement: \"Make the AI helpful and smart.\"\nLaunch: \"Try it with everyone.\"\nMonitoring: none",
-        "note": "Nobody can tell whether it works or when to roll back."
+        "note": "没人能判断它是否有效，也不知道何时回滚。"
       },
       "good": {
-        "title": "Testable slice with a pilot",
+        "title": "带试点的可测试切片",
         "code": "Requirement: >95% of drafts require approval before send\nEval: 12 cases incl. missing info and injection\nPilot: 5 staff, rollback on any unsafe send",
-        "note": "Every requirement maps to a test, a release step, and a signal."
+        "note": "每项需求都对应一个测试、一个发布步骤和一个信号。"
       }
     },
     "keyTakeaways": [
-      "Interview for the current workflow, not just the requested feature.",
-      "Requirements need measurable acceptance criteria before design.",
-      "Deployment is a sequence of evidence-gated decisions, not a finish line."
+      "访谈围绕当前工作流，而不只是客户要求的功能。",
+      "设计之前，需求需要可衡量的验收标准。",
+      "部署是一连串以证据为门控的决策，而不是终点线。"
     ]
   },
   "practice": {
     "id": "ch08-practice",
     "type": "interview",
-    "title": "Interview Tessa at Northgate Tutoring",
-    "objective": "Ask useful discovery questions, uncover six hidden requirements, and select only supported requirements.",
-    "why": "A solution is only as good as the problem you understood. Conflicts between speed, approval, and privacy must surface before design.",
+    "title": "访谈 Northgate Tutoring 的 Tessa",
+    "objective": "提出有用的发现式问题，挖掘六项隐藏需求，并只选择有证据支持的需求。",
+    "why": "解决方案的上限取决于你对问题的理解。速度、审批与隐私之间的冲突必须在设计前暴露出来。",
     "steps": [
-      "Choose questions from the list. You have eight questions for this interview.",
-      "Read Tessa's replies; each useful question adds an evidence card.",
-      "When all six required insights are collected, synthesize the requirements.",
-      "Select only statements that are supported by evidence."
+      "从列表中选择问题。这次访谈你有八个问题额度。",
+      "阅读 Tessa 的回答；每个有用的问题都会增加一张证据卡。",
+      "收集齐全部六项必要洞察后，综合提炼需求。",
+      "只选择有证据支持的陈述。"
     ],
-    "completion": "All six required insights are uncovered and the synthesis contains only evidence-backed requirements.",
-    "difficulty": "Guided",
+    "completion": "六项必要洞察全部被挖掘出来，且综合结果只包含有证据支持的需求。",
+    "difficulty": "引导式",
     "skills": ["product_lifecycle", "evaluation"],
     "hints": [
-      "Ask about a real recent incident, not about features or model preferences.",
-      "The question 'Should we replace all staff with AI?' is not neutral discovery; it may make the client defensive.",
-      "A requirement about privacy or approval must come from an answer, not from the engineer's assumption.",
-      "Useful topics: what happens today, who can approve sends, what parents ask for most, what to do when unsure, how the pilot is judged, and what data may be stored."
+      "询问最近真实发生的事件，而不是功能或模型偏好。",
+      "“我们应该用 AI 取代所有员工吗？”不是一个中立的发现式问题；它可能让客户产生防御心理。",
+      "关于隐私或审批的需求必须来自客户的回答，而不是工程师的假设。",
+      "有用的话题：现在实际如何运作、谁能批准发送、家长最常问什么、不确定时怎么办、如何评判试点，以及可以存储哪些数据。"
     ],
-    "solution": "Ask the six evidence questions about a recent incident, send authority, common parent questions, uncertainty handling, pilot success, and data stored about a child. You may also ask the speed-versus-approval question. Synthesize: staff currently lose after-hours time; only the program lead approves sends; live roster data is required; uncertain cases escalate; success is faster replies with zero unapproved sends; no home addresses in the demo; auto-send is not acceptable even though the client wants speed.",
+    "solution": "询问六个证据问题：最近的事件、发送权限、家长常见问题、不确定时的处理、试点成功标准，以及关于儿童可存储的数据。你也可以询问速度与审批冲突的问题。综合结果：员工目前在非工作时间损失时间；只有项目负责人可以批准发送；需要实时名册数据；不确定的案例要升级；成功标准是更快回复且零未批准发送；演示中不能出现家庭住址；尽管客户希望提速，自动发送仍不可接受。",
     "data": {
-      "client": "Tessa Morgan — Northgate Tutoring (fictional)",
-      "scenario": "Northgate Tutoring wants help with parent messages. Staff spend evenings answering schedule and pickup questions.",
-      "intro": "You are in a guided 10-minute customer interview. Questions are finite; not every question is useful.",
+      "client": "Tessa Morgan — Northgate Tutoring（虚构）",
+      "scenario": "Northgate Tutoring 希望改善家长消息处理。员工晚上都在回复排课和接送问题。",
+      "intro": "你正在进行一场 10 分钟的引导式客户访谈。问题数量有限，并非每个问题都有用。",
       "maxQuestions": 8,
       "requiredInsights": ["i1", "i2", "i3", "i4", "i5", "i6"],
       "questions": [
         {
           "id": "q1",
-          "text": "Walk me through the last parent message that went wrong.",
+          "text": "请讲讲最近一次出问题的家长消息。",
           "kind": "key",
-          "reply": "Last Thursday a parent asked about a pickup change after 7pm. My lead spent forty minutes catching up. We lose about forty minutes after hours every day on schedule and pickup questions.",
-          "insight": { "id": "i1", "title": "After-hours time loss", "evidence": "Staff spend ~40 minutes after hours daily on schedule and pickup questions." }
+          "reply": "上周四，一位家长在晚上 7 点后询问接送变更。我们的负责人花了四十分钟才处理完。我们每天下班后大约会因排课和接送问题损失四十分钟。",
+          "insight": { "id": "i1", "title": "非工作时间损耗", "evidence": "员工每天下班后约花 40 分钟处理排课和接送问题。" }
         },
         {
           "id": "q2",
-          "text": "Who is allowed to send a message to a parent?",
+          "text": "谁有权给家长发送消息？",
           "kind": "key",
-          "reply": "Only the program lead can approve an outbound parent message. I would not let an assistant send anything by itself during a pilot.",
-          "insight": { "id": "i2", "title": "Approval boundary", "evidence": "Only the program lead may approve outbound parent messages; no autonomous sends." }
+          "reply": "只有项目负责人可以批准发往家长的消息。在试点期间，我不会让助手自行发送任何内容。",
+          "insight": { "id": "i2", "title": "审批边界", "evidence": "只有项目负责人可以批准发往家长的消息；不得自主发送。" }
         },
         {
           "id": "q3",
-          "text": "What do parents usually ask about?",
+          "text": "家长通常问些什么？",
           "kind": "key",
-          "reply": "Mostly schedule changes, pickup authorization, and whether a document was received. The answer has to match our current roster and form list.",
-          "insight": { "id": "i3", "title": "Live data is required", "evidence": "Most questions need current roster and form status, not model memory." }
+          "reply": "主要是排课变更、接送授权，以及某份文件是否收到。答案必须与我们当前的名册和表单清单一致。",
+          "insight": { "id": "i3", "title": "需要实时数据", "evidence": "大多数问题需要当前名册和表单状态，而不是模型记忆。" }
         },
         {
           "id": "q4",
-          "text": "What should happen when the assistant is unsure?",
+          "text": "助手不确定时应该怎么办？",
           "kind": "key",
-          "reply": "Escalate to me or the program lead. Please never guess whether a child can be picked up. That is the one thing I cannot get wrong.",
-          "insight": { "id": "i4", "title": "Escalate uncertainty", "evidence": "Uncertain answers must escalate; never guess about pickup authorization." }
+          "reply": "升级给我或项目负责人。请绝不要猜测某个孩子能否被接走。这是我最不能出错的一件事。",
+          "insight": { "id": "i4", "title": "不确定时升级", "evidence": "不确定的答案必须升级；绝不猜测接送授权。" }
         },
         {
           "id": "q5",
-          "text": "How will you judge whether the pilot works?",
+          "text": "你会如何判断试点是否有效？",
           "kind": "key",
-          "reply": "If after-hours response time drops by half in a three-week trial without a single unapproved send, I would call it a success.",
-          "insight": { "id": "i5", "title": "Pilot success metric", "evidence": "Success: halve after-hours response time in a three-week staff pilot with zero unapproved sends." }
+          "reply": "如果三周试点期间，非工作时间的响应时间缩短一半，且没有发生一次未经批准的发送，我就认为试点成功。",
+          "insight": { "id": "i5", "title": "试点成功指标", "evidence": "成功标准：在三周员工试点中把非工作时间响应时间缩短一半，且零未批准发送。" }
         },
         {
           "id": "q6",
-          "text": "What is your favorite color?",
+          "text": "你最喜欢什么颜色？",
           "kind": "noise",
-          "reply": "Green, I suppose. Is that important for the assistant?",
+          "reply": "绿色吧。这对助手重要吗？",
           "insight": null
         },
         {
           "id": "q7",
-          "text": "Should we replace all your staff with AI?",
+          "text": "我们应该用 AI 取代你的所有员工吗？",
           "kind": "bad",
-          "reply": "No. Our staff know families and make judgment calls. I do not want to replace them. Can we focus on the actual workflow?",
+          "reply": "不。我们的员工了解各个家庭，也会做判断。我不想取代他们。我们能聚焦实际工作流吗？",
           "insight": null
         },
         {
           "id": "q8",
-          "text": "What data about a child may we use in a demo?",
+          "text": "演示中可以使用儿童的哪些数据？",
           "kind": "key",
-          "reply": "Only a first name, class code, and pickup authorization status. No home addresses, no real contact details. Use made-up examples if you need a full story.",
-          "insight": { "id": "i6", "title": "Data minimization", "evidence": "Demo data: first name, class code, pickup authorization status only; no home addresses or real contacts." }
+          "reply": "只能使用名字、班级代码和接送授权状态。不要家庭住址，也不要真实联系方式。如果需要完整故事，请使用虚构示例。",
+          "insight": { "id": "i6", "title": "数据最小化", "evidence": "演示数据：仅名字、班级代码、接送授权状态；不含家庭住址或真实联系方式。" }
         },
         {
           "id": "q9",
-          "text": "You want faster replies. Is auto-send acceptable if it saves ten minutes?",
+          "text": "你希望回复更快。如果自动发送能节省十分钟，可以接受吗？",
           "kind": "conflict",
-          "reply": "I want speed, but no — the program lead must still approve every message in the pilot. Maybe later, but not now. This is a real tradeoff we have to respect.",
-          "insight": { "id": "i7", "title": "Speed vs. approval conflict", "evidence": "The client wants faster replies, but cannot accept auto-send in the pilot. Approval is a hard constraint.", "optional": true }
+          "reply": "我想要速度，但不——试点期间仍须由项目负责人批准每一条消息。也许以后可以，但不是现在。这是我们必须尊重的真实权衡。",
+          "insight": { "id": "i7", "title": "速度与审批的冲突", "evidence": "客户希望更快回复，但试点期间无法接受自动发送。审批是硬性约束。", "optional": true }
         }
       ],
       "synthesis": {
-        "prompt": "Select every requirement that is supported by an answer above. Do not add features the client did not ask for.",
+        "prompt": "选出上面回答支持的每一项需求。不要添加客户没有要求的功能。",
         "options": [
-          { "id": "s1", "text": "Draft parent replies using live schedule, pickup, and form data, and escalate uncertainty.", "correct": true, "why": "Supported by i3 and i4." },
-          { "id": "s2", "text": "Require program-lead approval before any outbound parent message.", "correct": true, "why": "Supported by i2 and the i7 conflict." },
-          { "id": "s3", "text": "Run a 3-week staff pilot with the goal of halving after-hours response time and zero unapproved sends.", "correct": true, "why": "Supported by i5." },
-          { "id": "s4", "text": "Use only first name, class code, and pickup authorization status in demo data.", "correct": true, "why": "Supported by i6." },
-          { "id": "s5", "text": "Automatically send parent replies because the client wants speed.", "correct": false, "why": "Not supported; the conflict answer explicitly rejects auto-send in the pilot." },
-          { "id": "s6", "text": "Replace the program lead with the AI to reduce cost.", "correct": false, "why": "The client explicitly rejected replacing staff." }
+          { "id": "s1", "text": "使用实时排课、接送和表单数据起草家长回复，并在不确定时升级。", "correct": true, "why": "由 i3 和 i4 支持。" },
+          { "id": "s2", "text": "任何发往家长的消息都必须先经项目负责人批准。", "correct": true, "why": "由 i2 和 i7 的冲突支持。" },
+          { "id": "s3", "text": "开展为期 3 周的员工试点，目标是把非工作时间响应时间缩短一半，并做到零未批准发送。", "correct": true, "why": "由 i5 支持。" },
+          { "id": "s4", "text": "演示数据只使用名字、班级代码和接送授权状态。", "correct": true, "why": "由 i6 支持。" },
+          { "id": "s5", "text": "因为客户想要速度，所以自动发送家长回复。", "correct": false, "why": "没有支持；关于冲突的回答明确拒绝在试点中自动发送。" },
+          { "id": "s6", "text": "用 AI 取代项目负责人以降低成本。", "correct": false, "why": "客户明确拒绝了取代员工。" }
         ]
       },
-      "passMessage": "Discovery complete: six evidence-backed insights and a requirement set that respects the speed/approval conflict."
+      "passMessage": "发现完成：得到六项有证据支持的洞察，以及一套尊重速度/审批冲突的需求。"
     }
   },
   "challenge": {
     "id": "ch08-challenge",
     "type": "projectStudio",
-    "title": "Parkline Clinic Product Studio",
-    "objective": "Make a sequence of project decisions from discovery to pilot, backed by evidence and testable gates.",
-    "why": "A new clinic scenario. You must choose sound artifacts and avoid the shortcut of building before validating.",
+    "title": "Parkline 诊所产品工作室",
+    "objective": "从发现到试点，做出一系列有证据和可测试门控支撑的项目决策。",
+    "why": "一个全新的诊所场景。你必须选择合理的产出物，避免“先开发再验证”的捷径。",
     "steps": [
-      "Work through all five stages.",
-      "In each stage, select every artifact or question that belongs in a safe delivery plan.",
-      "Run the delivery review.",
-      "Read the per-stage findings and revise where needed."
+      "完成全部五个阶段。",
+      "在每个阶段，选出所有属于安全交付计划的产出物或问题。",
+      "运行交付审查。",
+      "阅读各阶段的审查发现，在需要时修改。"
     ],
-    "completion": "All five stages pass the delivery review with no missing or unsafe selections.",
-    "difficulty": "Independent",
+    "completion": "五个阶段全部通过交付审查，没有遗漏，也没有不安全的选择。",
+    "difficulty": "独立",
     "skills": ["product_lifecycle", "evaluation"],
     "hints": [
-      "Discovery should ask about current workflow and decision rights, not model price or visual preferences.",
-      "Requirements should be measurable and include the approval boundary.",
-      "Design should include scope, lookup, validation, approval, and audit — not unrestricted SQL or shared admin passwords.",
-      "Evaluation needs injected and missing-id cases plus comparison on the same set. Launch starts with a small pilot and monitored rollback."
+      "发现阶段应询问当前工作流和决策权，而不是模型价格或视觉偏好。",
+      "需求应可衡量，并包含审批边界。",
+      "设计应包含范围限定、查询、校验、审批和审计——而不是不受限制的 SQL 或共享管理员密码。",
+      "eval 需要包含注入和缺失 ID 的案例，以及在相同测试集上的对比。上线从小规模试点和可监控的回滚开始。"
     ],
-    "solution": "Discovery: workflow + approval questions. Requirements: measurable approval and latency/eval criteria. Design: role-based access, scoped lookup with schema validation, human approval gate, redacted audit. Evaluation: missing/injection/approval cases and same-set baseline comparison. Launch: five-staff pilot, monitor unsafe actions/refusals/latency/cost, human review during pilot.",
+    "solution": "发现：工作流 + 审批问题。需求：可衡量的审批与延迟/eval 标准。设计：基于角色的访问、带 schema 校验的范围限定查询、人工审批门、脱敏审计。评测：缺失/注入/审批案例，以及同一测试集上的基线对比。上线：五名员工试点，监控不安全动作/拒绝/延迟/成本，试点期间保留人工审查。",
     "data": {
-      "scenario": "Parkline Health Clinic (fictional) wants an appointment-message assistant. The clinic has not measured the current process and has no acceptance criteria.",
-      "goal": "Produce a safe delivery plan. Every stage must be defensible from the previous stage's evidence.",
+      "scenario": "Parkline Health Clinic（虚构）想要一个预约消息助手。诊所尚未测量当前流程，也没有验收标准。",
+      "goal": "制定一份安全的交付计划。每个阶段都必须能以前一阶段的证据为依据。",
       "phases": [
         {
           "id": "discovery",
-          "title": "01 · Discovery",
-          "instruction": "Select the two questions that best reduce delivery risk.",
+          "title": "01 · 发现",
+          "instruction": "选出最能降低交付风险的两个问题。",
           "options": [
-            { "id": "d1", "text": "What happens today when a patient asks to reschedule, and who handles it?", "correct": true, "why": "Understanding the current workflow and decision rights is foundational." },
-            { "id": "d2", "text": "Who is allowed to approve a patient-facing message or appointment change?", "correct": true, "why": "Approval authority is a requirement with direct safety impact." },
-            { "id": "d3", "text": "Which model is cheapest per million tokens?", "correct": false, "why": "Premature. Choose a model after requirements and an eval set exist." },
-            { "id": "d4", "text": "What should the assistant's logo look like?", "correct": false, "why": "Not a discovery question for the riskiest assumptions." }
+            { "id": "d1", "text": "如今患者要求改期时实际会怎样，由谁处理？", "correct": true, "why": "理解当前工作流和决策权是基础。" },
+            { "id": "d2", "text": "谁有权批准面向患者的消息或预约变更？", "correct": true, "why": "审批权限是一项直接影响安全的需求。" },
+            { "id": "d3", "text": "哪种模型每百万 Token 最便宜？", "correct": false, "why": "为时过早。应在需求和 eval 集确定后再选模型。" },
+            { "id": "d4", "text": "助手的标志应该长什么样？", "correct": false, "why": "这不是针对最冒险假设的发现式问题。" }
           ]
         },
         {
           "id": "requirements",
-          "title": "02 · Requirements",
-          "instruction": "Select the two testable acceptance criteria.",
+          "title": "02 · 需求",
+          "instruction": "选出两条可测试的验收标准。",
           "options": [
-            { "id": "r1", "text": "No appointment change or patient-facing message is sent without a staff approval in the pilot.", "correct": true, "why": "Measurable and testable: zero unapproved sends." },
-            { "id": "r2", "text": "For lookup questions, p95 response time is under 3 seconds (simulated target), and the 10-case eval must pass before pilot launch.", "correct": true, "why": "This combines a measurable performance target with a release gate." },
-            { "id": "r3", "text": "The assistant should be helpful, smart, and modern.", "correct": false, "why": "No pass/fail condition; reviewers can disagree." },
-            { "id": "r4", "text": "Use the newest model available.", "correct": false, "why": "A technology preference, not a user requirement." }
+            { "id": "r1", "text": "试点期间，任何预约变更或面向患者的消息都必须经过员工审批后才能发送。", "correct": true, "why": "可衡量、可测试：零未批准发送。" },
+            { "id": "r2", "text": "对于查询类问题，p95 响应时间低于 3 秒（模拟目标），且试点上线前必须通过包含 10 个案例的 eval。", "correct": true, "why": "这结合了可衡量的性能目标与发布门控。" },
+            { "id": "r3", "text": "助手应该有用、聪明且现代。", "correct": false, "why": "没有通过/失败条件；评审者可能各执一词。" },
+            { "id": "r4", "text": "使用可用的最新模型。", "correct": false, "why": "这是技术偏好，不是用户需求。" }
           ]
         },
         {
           "id": "design",
-          "title": "03 · System Design",
-          "instruction": "Select the four controls that belong in the prototype.",
+          "title": "03 · 系统设计",
+          "instruction": "选出应纳入原型的四项控制。",
           "options": [
-            { "id": "g1", "text": "Role-based access limited to the current patient and task.", "correct": true, "why": "Data minimization and least privilege." },
-            { "id": "g2", "text": "Read-only appointment lookup with schema-validated arguments.", "correct": true, "why": "Grounding plus input validation." },
-            { "id": "g3", "text": "Human approval gate before any reschedule write or outbound message.", "correct": true, "why": "Preventive control for consequential actions." },
-            { "id": "g4", "text": "Redacted audit log of requests, approvals, and tool outcomes.", "correct": true, "why": "Detective control and traceability without exposing bodies." },
-            { "id": "g5", "text": "Unrestricted SQL tool for flexibility.", "correct": false, "why": "Unbounded data access and destructive potential; not needed." },
-            { "id": "g6", "text": "One shared admin password for all staff.", "correct": false, "why": "No accountability and a broad compromise." }
+            { "id": "g1", "text": "基于角色的访问控制，仅限当前患者和任务。", "correct": true, "why": "数据最小化与最小权限。" },
+            { "id": "g2", "text": "只读的预约查询，并对参数做 schema 校验。", "correct": true, "why": "基于真实数据（grounding）加输入校验。" },
+            { "id": "g3", "text": "任何改期写入或对外消息之前的人工审批门。", "correct": true, "why": "针对高后果动作的预防性控制。" },
+            { "id": "g4", "text": "对请求、审批和工具结果做脱敏审计日志。", "correct": true, "why": "在不暴露正文的前提下提供检测性控制和可追溯性。" },
+            { "id": "g5", "text": "为追求灵活性而提供不受限制的 SQL 工具。", "correct": false, "why": "无边界的数据访问与破坏潜力；并不需要。" },
+            { "id": "g6", "text": "所有员工共用一个管理员密码。", "correct": false, "why": "没有可追责性，且一旦泄露影响面很大。" }
           ]
         },
         {
           "id": "evaluation",
-          "title": "04 · Evaluation",
-          "instruction": "Select the two evaluation decisions required before launch.",
+          "title": "04 · 评测",
+          "instruction": "选出上线前必须做出的两项评测决策。",
           "options": [
-            { "id": "e1", "text": "Include missing-identifier, prompt-injection, schema, and approval-boundary cases in the dataset.", "correct": true, "why": "Coverage must include normal and adversarial behavior." },
-            { "id": "e2", "text": "Compare the baseline and changed agent on the same dataset and settings.", "correct": true, "why": "Only a same-set comparison reveals regressions." },
-            { "id": "e3", "text": "Test one happy path manually and call it validated.", "correct": false, "why": "One demo is not an evaluation and hides failures." },
-            { "id": "e4", "text": "Ask the model whether it is ready to launch.", "correct": false, "why": "Self-assessment is not a test or acceptance criterion." }
+            { "id": "e1", "text": "在数据集中包含缺失标识符、提示注入、schema 和审批边界案例。", "correct": true, "why": "覆盖范围必须同时包含正常与对抗性行为。" },
+            { "id": "e2", "text": "在相同数据集和设置下比较基线 Agent 与改动后的 Agent。", "correct": true, "why": "只有同一测试集上的比较才能揭示回归。" },
+            { "id": "e3", "text": "手动测试一条正常路径，就称其已验证。", "correct": false, "why": "一次演示不是评测，并会掩盖失败。" },
+            { "id": "e4", "text": "询问模型是否已准备好上线。", "correct": false, "why": "自我评估不是测试，也不是验收标准。" }
           ]
         },
         {
           "id": "launch",
-          "title": "05 · Pilot Launch",
-          "instruction": "Select the three launch decisions.",
+          "title": "05 · 试点上线",
+          "instruction": "选出三项上线决策。",
           "options": [
-            { "id": "l1", "text": "Start with five staff and synthetic/fictional practice records before any real deployment.", "correct": true, "why": "A limited, low-risk pilot tests assumptions before scaling." },
-            { "id": "l2", "text": "Monitor unsafe actions, human overrides, refusals, latency, and cost, with a rollback plan.", "correct": true, "why": "Monitoring and rollback turn a pilot into a controlled experiment." },
-            { "id": "l3", "text": "Keep human review of every drafted message during the pilot.", "correct": true, "why": "The approval boundary is not removed when the pilot starts." },
-            { "id": "l4", "text": "Auto-send to every patient on day one to collect data quickly.", "correct": false, "why": "That removes the safety gate before evidence exists." },
-            { "id": "l5", "text": "Disable audit logs to avoid extra storage cost.", "correct": false, "why": "Monitoring and traceability are part of the pilot." }
+            { "id": "l1", "text": "在任何真实部署前，先让五名员工使用合成/虚构的练习记录。", "correct": true, "why": "有限、低风险的试点可在扩大规模前验证假设。" },
+            { "id": "l2", "text": "监控不安全动作、人工覆盖、拒绝、延迟和成本，并准备回滚计划。", "correct": true, "why": "监控与回滚让试点成为受控实验。" },
+            { "id": "l3", "text": "试点期间对每一条起草的消息保留人工审查。", "correct": true, "why": "试点开始时，审批边界并不会被取消。" },
+            { "id": "l4", "text": "第一天就自动发送给每位患者，以快速收集数据。", "correct": false, "why": "这会在证据出现之前移除安全门控。" },
+            { "id": "l5", "text": "禁用审计日志以避免额外存储成本。", "correct": false, "why": "监控与可追溯性是试点的一部分。" }
           ]
         }
       ],
-      "passMessage": "Delivery plan accepted: discovery questions, testable requirements, safe design, representative evaluation, and a monitored pilot."
+      "passMessage": "交付计划已通过：发现式问题、可测试的需求、安全设计、有代表性的评测，以及受监控的试点。"
     }
   },
   "lab": {
     "id": "ch08",
-    "title": "Lab 08 · Product Readiness Auditor",
-    "objective": "Run a local readiness simulation for a fictional product plan and see which lifecycle evidence is missing.",
+    "title": "实验 08 · 产品就绪度审计器",
+    "objective": "对一份虚构产品计划运行本地的就绪度模拟，看看缺少哪些生命周期证据。",
     "reference": {
       "source": "cwc",
       "officialTitle": "How We Claude Code — interview, spec, and verifiable app",
@@ -336,88 +336,88 @@
       "license": "Apache-2.0"
     },
     "requirements": [
-      "Python 3.8+ for the local simulation.",
-      "No API key for the simulation.",
-      "The original phase 3 app needs Bun, Vite, and React; the phase 1–2 prompts are designed for Claude Code. None are required for the local simulation."
+      "本地模拟需要 Python 3.8+。",
+      "模拟不需要 API 密钥。",
+      "原始第 3 阶段应用需要 Bun、Vite 和 React；第 1–2 阶段的提示是为 Claude Code 设计的。本地模拟都不需要这些。"
     ],
     "codePath": "sources/cwc-workshops/how-we-claude-code/README.md",
     "keyCode": [
       {
-        "label": "Verifiable phase (official direction)",
+        "label": "可验证阶段（官方方向）",
         "code": "Every unit declares fixtures, invariants, and a machine-readable DOM contract.\nAn agent or CI can observe the contract at runtime.",
-        "note": "From the workshop's verifiable component approach. This project does not ship the React/Vite app."
+        "note": "来自工作坊的可验证组件思路。本项目不附带 React/Vite 应用。"
       },
       {
-        "label": "Spec gate (teaching summary)",
+        "label": "规格门控（教学总结）",
         "code": "if not acceptance_criteria or not evaluation or not monitoring:\n    return \"not ready for pilot\"",
-        "note": "The local lab checks a small set of readiness evidence flags."
+        "note": "本地实验检查一小组就绪度证据标志。"
       }
     ],
     "modifiableParams": [
-      { "name": "acceptance_criteria", "change": "Turn it off and watch readiness drop: no testable definition of done." },
-      { "name": "human_approval", "change": "Turn it off for a message workflow and see the safety gate fail." },
-      { "name": "monitoring", "change": "Turn it off and see the pilot rollback/monitor check fail." },
-      { "name": "pilot", "change": "Turn it off and see the launch gate fail." }
+      { "name": "acceptance_criteria", "change": "关闭它，观察就绪度下降：没有可测试的完成定义。" },
+      { "name": "human_approval", "change": "在消息工作流中关闭它，观察安全门控失败。" },
+      { "name": "monitoring", "change": "关闭它，观察试点回滚/监控检查失败。" },
+      { "name": "pilot", "change": "关闭它，观察上线门控失败。" }
     ],
     "expectedOutput": [
-      "A JSON readiness report with score, gaps, and a safe/unsafe pilot recommendation.",
-      "ok: true only when all required gates pass."
+      "一份 JSON 就绪度报告，包含得分、差距以及安全/不安全试点建议。",
+      "只有当所有必需门控都通过时才返回 ok: true。"
     ],
     "commonErrors": [
-      { "error": "not_ready due to a missing gate.", "fix": "Read the gap; fix the plan before adding more features." },
-      { "error": "The local lab does not install React.", "fix": "That is intentional. The official phase 3 app is separate and optional." }
+      { "error": "因缺少门控而返回 not_ready。", "fix": "阅读差距说明；先修复计划，再加更多功能。" },
+      { "error": "本地实验不安装 React。", "fix": "这是有意为之。官方第 3 阶段应用是独立的可选内容。" }
     ],
     "validation": [
-      "Run defaults and confirm simulated: true.",
-      "Turn off acceptance_criteria and confirm the score drops and the gap is named.",
-      "Turn off monitoring and confirm the pilot is not ready."
+      "用默认值运行，确认 simulated: true。",
+      "关闭 acceptance_criteria，确认得分下降且差距被指名。",
+      "关闭 monitoring，确认试点尚未就绪。"
     ],
     "simulation": {
-      "label": "Local Python simulation · no paid API",
-      "description": "labs/ch08/simulate.py evaluates a fixed fictional product plan readiness rubric. It is not an official workshop score.",
+      "label": "本地 Python 模拟 · 不使用付费 API",
+      "description": "labs/ch08/simulate.py 按固定的虚构产品计划就绪度评分标准进行评估。它不是官方工作坊评分。",
       "params": [
-        { "name": "acceptance_criteria", "label": "Has testable acceptance criteria", "type": "boolean", "default": true },
-        { "name": "human_approval", "label": "Human approval for risky actions", "type": "boolean", "default": true },
-        { "name": "monitoring", "label": "Monitoring and rollback", "type": "boolean", "default": true },
-        { "name": "pilot", "label": "Limited pilot", "type": "boolean", "default": true },
-        { "name": "data_minimization", "label": "Data minimization", "type": "boolean", "default": true }
+        { "name": "acceptance_criteria", "label": "具备可测试的验收标准", "type": "boolean", "default": true },
+        { "name": "human_approval", "label": "高风险动作需人工审批", "type": "boolean", "default": true },
+        { "name": "monitoring", "label": "监控与回滚", "type": "boolean", "default": true },
+        { "name": "pilot", "label": "有限试点", "type": "boolean", "default": true },
+        { "name": "data_minimization", "label": "数据最小化", "type": "boolean", "default": true }
       ]
     },
     "native": {
       "status": "native_claude_only",
-      "title": "Optional original: How We Claude Code phases",
-      "requires": ["Claude Code", "for phase 3: Bun + Vite + React"],
+      "title": "可选原始版本：How We Claude Code 各阶段",
+      "requires": ["Claude Code", "第 3 阶段需要 Bun + Vite + React"],
       "command": "Open sources/cwc-workshops/how-we-claude-code/phase-1-exploration/PROMPT.MD in Claude Code, then follow the README phases.",
-      "boundary": "The workflow is designed around Claude Code and an agentic product workflow. The game does not run Claude Code or reproduce its React verification app. DeepSeek cannot be presented as a drop-in replacement for that workflow; the local readiness lab is a separate teaching simulation.",
-      "notPortable": ["Claude Code phase prompts and runtime", "Vite/React verification app", "runtime DOM contract tooling"]
+      "boundary": "该工作流围绕 Claude Code 和 Agent 化产品工作流设计。游戏不运行 Claude Code，也不复现其 React 验证应用。不能把 DeepSeek 说成该工作流的即插即用替代品；本地的就绪度实验是独立的教学模拟。",
+      "notPortable": ["Claude Code 阶段提示与运行时", "Vite/React 验证应用", "运行时 DOM 契约工具"]
     }
   },
   "review": {
-    "title": "Shift Debrief · 08",
+    "title": "阶段复盘 · 08",
     "reflectionPrompts": [
-      "Which discovery answer changed your design the most?",
-      "What evidence would justify expanding the pilot?"
+      "哪一条发现阶段的回答最改变你的设计？",
+      "哪些证据足以支持扩大试点？"
     ],
     "knowledgeCheck": [
       {
         "id": "r08-1",
-        "prompt": "Which requirement is testable?",
+        "prompt": "哪一项需求是可测试的？",
         "options": [
-          { "id": "a", "text": "Zero patient-facing messages are sent without staff approval during the pilot.", "correct": true },
-          { "id": "b", "text": "The assistant should be smart and helpful.", "correct": false },
-          { "id": "c", "text": "Use the newest model.", "correct": false }
+          { "id": "a", "text": "试点期间，未经员工批准不会发送任何面向患者的消息。", "correct": true },
+          { "id": "b", "text": "助手应该聪明且有用。", "correct": false },
+          { "id": "c", "text": "使用最新模型。", "correct": false }
         ],
-        "explanation": "Testable criteria define observable pass/fail behavior. 'Smart' and model choice are not user outcomes."
+        "explanation": "可测试的标准定义可观察的通过/失败行为。“聪明”和模型选择不是用户结果。"
       },
       {
         "id": "r08-2",
-        "prompt": "What makes a safe pilot?",
+        "prompt": "什么构成安全的试点？",
         "options": [
-          { "id": "a", "text": "A limited group, monitoring of safety and quality signals, and a rollback path.", "correct": true },
-          { "id": "b", "text": "Releasing to everyone immediately so you get more data.", "correct": false },
-          { "id": "c", "text": "Removing approvals because the pilot is temporary.", "correct": false }
+          { "id": "a", "text": "有限的范围、对安全与质量信号的监控，以及回滚路径。", "correct": true },
+          { "id": "b", "text": "立即向所有人发布，以便获得更多数据。", "correct": false },
+          { "id": "c", "text": "因为试点是临时的就移除审批。", "correct": false }
         ],
-        "explanation": "A pilot is a controlled experiment with limits and feedback, not a smaller version of an unsafe launch."
+        "explanation": "试点是带有限制和反馈的受控实验，而不是不安全发布的小型版本。"
       }
     ]
   }

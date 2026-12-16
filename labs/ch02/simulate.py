@@ -5,9 +5,9 @@ import sys
 
 
 MODELS = [
-    {"id": "swift", "name": "Swift-7 (simulated)", "cost": 45.0, "latency": 1.2, "quality": 80.0},
-    {"id": "balanced", "name": "Balanced-14 (simulated)", "cost": 90.0, "latency": 2.1, "quality": 88.0},
-    {"id": "reasoner", "name": "Reasoner-32 (simulated)", "cost": 180.0, "latency": 4.2, "quality": 95.0},
+    {"id": "swift", "name": "Swift-7（模拟）", "cost": 45.0, "latency": 1.2, "quality": 80.0},
+    {"id": "balanced", "name": "Balanced-14（模拟）", "cost": 90.0, "latency": 2.1, "quality": 88.0},
+    {"id": "reasoner", "name": "Reasoner-32（模拟）", "cost": 180.0, "latency": 4.2, "quality": 95.0},
 ]
 
 
@@ -60,8 +60,8 @@ def main():
         "passing_count": len(passing),
         "rows": rows,
         "notes": [
-            "All model names, quality scores, costs, and latencies are fictional teaching values.",
-            "This is a deterministic local sweep, not a live benchmark or Anthropic pricing.",
+            "所有模型名称、质量分、成本和延迟均为虚构的教学数值。",
+            "这是确定性的本地扫描，并非实时基准测试或 Anthropic 定价。",
         ],
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -5,51 +5,51 @@
 
 const CHARACTERS = {
   mira: {
-    name: 'Mira Solis', role: 'Program manager', skin: '#C78B63', hair: '#2C211D',
+    name: 'Mira Solis', role: '项目经理', skin: '#C78B63', hair: '#2C211D',
     jacket: '#D9552F', shirt: '#F4E7C5', accent: '#F2BF4B', hairStyle: 'short', accessory: 'headset'
   },
   ward: {
-    name: 'Dr. Elias Ward', role: 'Senior engineer', skin: '#D4A27D', hair: '#D7D2C4',
+    name: 'Dr. Elias Ward', role: '高级工程师', skin: '#D4A27D', hair: '#D7D2C4',
     jacket: '#3F5A4D', shirt: '#F2E9D7', accent: '#E7B84B', hairStyle: 'side', accessory: 'glasses'
   },
   devon: {
-    name: 'Devon Hale', role: 'Operations lead', skin: '#8D5D42', hair: '#1F1816',
+    name: 'Devon Hale', role: '运营负责人', skin: '#8D5D42', hair: '#1F1816',
     jacket: '#284D70', shirt: '#F0E1BF', accent: '#E9A23B', hairStyle: 'short', accessory: 'badge'
   },
   priya: {
-    name: 'Priya Nandakumar', role: 'Legal aid operations', skin: '#B77652', hair: '#241917',
+    name: 'Priya Nandakumar', role: '法律援助运营', skin: '#B77652', hair: '#241917',
     jacket: '#316C68', shirt: '#F0DFC4', accent: '#E9B34B', hairStyle: 'long', accessory: 'none'
   },
   luis: {
-    name: 'Luis Ortega', role: 'Scheduling lead', skin: '#CA936A', hair: '#39261E',
+    name: 'Luis Ortega', role: '排班负责人', skin: '#CA936A', hair: '#39261E',
     jacket: '#A66A35', shirt: '#F5E8CE', accent: '#567D62', hairStyle: 'moustache', accessory: 'none'
   },
   aiko: {
-    name: 'Aiko Tanabe', role: 'Support lead', skin: '#E2B28F', hair: '#201C1B',
+    name: 'Aiko Tanabe', role: '支持负责人', skin: '#E2B28F', hair: '#201C1B',
     jacket: '#637445', shirt: '#F3E8D0', accent: '#D0A24C', hairStyle: 'bob', accessory: 'none'
   },
   wen: {
-    name: 'Wen Zhou', role: 'QA lead', skin: '#DDB08B', hair: '#292020',
+    name: 'Wen Zhou', role: '质量保障负责人', skin: '#DDB08B', hair: '#292020',
     jacket: '#3D756D', shirt: '#F5E8CE', accent: '#E7B84B', hairStyle: 'short', accessory: 'glasses'
   },
   sasha: {
-    name: 'Sasha Miller', role: 'Operations lead', skin: '#E8C4A2', hair: '#D8B76A',
+    name: 'Sasha Miller', role: '运营负责人', skin: '#E8C4A2', hair: '#D8B76A',
     jacket: '#983E32', shirt: '#F2E5CC', accent: '#2F5B73', hairStyle: 'short', accessory: 'badge'
   },
   amara: {
-    name: 'Amara Osei', role: 'Security lead', skin: '#80553E', hair: '#1C1614',
+    name: 'Amara Osei', role: '安全负责人', skin: '#80553E', hair: '#1C1614',
     jacket: '#6C5B4A', shirt: '#EEDDBD', accent: '#D55435', hairStyle: 'curly', accessory: 'none'
   },
   jonah: {
-    name: 'Jonah Reyes', role: 'Bookshop owner', skin: '#C8956B', hair: '#3E2B20',
+    name: 'Jonah Reyes', role: '书店店主', skin: '#C8956B', hair: '#3E2B20',
     jacket: '#A18435', shirt: '#F1E4C7', accent: '#4E6B5B', hairStyle: 'curly', accessory: 'apron'
   },
   elaine: {
-    name: 'Principal Elaine Brooks', role: 'Program principal', skin: '#9C6A4C', hair: '#D8D1C3',
+    name: 'Principal Elaine Brooks', role: '项目校长', skin: '#9C6A4C', hair: '#D8D1C3',
     jacket: '#8C3F2C', shirt: '#F1E1C1', accent: '#E4B54C', hairStyle: 'bun', accessory: 'glasses'
   },
   kilo: {
-    name: 'Kilo', role: 'Bench bot', skin: '#D9D2C1', hair: '#24332F',
+    name: 'Kilo', role: '实验台机器人', skin: '#D9D2C1', hair: '#24332F',
     jacket: '#D9D2C1', shirt: '#24332F', accent: '#5CB6AD', hairStyle: 'robot', accessory: 'antenna'
   }
 };
@@ -107,7 +107,7 @@ export function portrait(id, { accent = '#D9552F', label = '' } = {}) {
     ? `<rect x="55" y="208" width="130" height="112" rx="16" fill="${c.jacket}" stroke="#1C1715" stroke-width="4"/><rect x="82" y="231" width="76" height="34" rx="8" fill="#F4E7C5" stroke="#1C1715" stroke-width="3"/><path d="M101 248 L116 241 L131 248 L116 256 Z" fill="#5CB6AD"/><path d="M181 238 Q214 230 225 256" fill="none" stroke="#1C1715" stroke-width="5" stroke-linecap="round"/><circle cx="228" cy="259" r="9" fill="${c.jacket}" stroke="#1C1715" stroke-width="3"/>`
     : `<path d="M58 300 Q55 222 105 207 L137 228 L166 207 Q220 222 216 300 Z" fill="${c.jacket}" stroke="#1C1715" stroke-width="4"/><path d="M109 207 L137 245 L166 207 L155 300 L115 300 Z" fill="${c.shirt}" stroke="#1C1715" stroke-width="3"/><path d="M105 207 L137 228 L166 207" fill="none" stroke="#1C1715" stroke-width="4"/><path d="M137 245 L137 300" stroke="#1C1715" stroke-width="2.5" stroke-dasharray="5 5"/>${c.accessory === 'badge' ? '<rect x="168" y="233" width="30" height="38" rx="4" fill="#F4E7C5" stroke="#1C1715" stroke-width="2.5"/><path d="M174 244 L191 244 M174 252 L188 252" stroke="#1C1715" stroke-width="2"/>' : ''}${c.accessory === 'apron' ? '<path d="M93 211 L99 300 L180 300 L177 211 L160 223 L116 223 Z" fill="#F0D99A" stroke="#1C1715" stroke-width="3"/>' : ''}`;
 
-  return `<svg class="portrait-svg" viewBox="0 0 240 300" role="img" aria-label="${esc(label || c.name + ' illustration')}" xmlns="http://www.w3.org/2000/svg">
+  return `<svg class="portrait-svg" viewBox="0 0 240 300" role="img" aria-label="${esc(label || c.name + ' 插画')}" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="dots-${esc(id)}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
         <circle cx="2" cy="2" r="1.2" fill="#1c1715" opacity="0.22"/>
@@ -128,22 +128,22 @@ export function portrait(id, { accent = '#D9552F', label = '' } = {}) {
       ${body}
       ${isRobot ? '' : `<path d="M77 145 Q58 142 70 174 L91 184" fill="${c.skin}" stroke="#1C1715" stroke-width="3.5"/><path d="M197 145 Q214 143 203 174 L184 184" fill="${c.skin}" stroke="#1C1715" stroke-width="3.5"/>`}
       <rect x="0" y="0" width="240" height="300" fill="none" stroke="#1C1715" stroke-width="5"/>
-      <g transform="translate(14 16)"><rect width="90" height="28" fill="#F2E4C7" stroke="#1C1715" stroke-width="2.5"/><text x="45" y="19" text-anchor="middle" fill="#1C1715" font-family="Arial, sans-serif" font-weight="700" font-size="11">${esc(isRobot ? 'BENCH BOT' : 'ACADEMY')}</text></g>
+      <g transform="translate(14 16)"><rect width="90" height="28" fill="#F2E4C7" stroke="#1C1715" stroke-width="2.5"/><text x="45" y="19" text-anchor="middle" fill="#1C1715" font-family="Arial, sans-serif" font-weight="700" font-size="11">${esc(isRobot ? '实验台机器人' : '学院')}</text></g>
     </g>
   </svg>`;
 }
 
 export function sceneStamp(scene) {
   const labels = {
-    coop: 'LEARNING CO-OP', studio: 'STUDIO', bench: 'BENCH', transit: 'TRANSIT CONTROL',
-    market: 'MODEL MARKET', fieldnote: 'FIELD OFFICE', claims: 'CLAIMS DESK', lab: 'QUALITY LAB',
-    mission: 'MISSION CONTROL', soc: 'SECURITY OPS', bookshop: 'BOOKSHOP', afterschool: 'AFTERSCHOOL'
+    coop: '学习合作社', studio: '工作室', bench: '实验台', transit: '交通调度',
+    market: '模型市场', fieldnote: '现场办公室', claims: '理赔服务台', lab: '质量实验室',
+    mission: '任务控制台', soc: '安全运营', bookshop: '书店', afterschool: '课后中心'
   };
-  return labels[scene] || 'ACADEMY';
+  return labels[scene] || '学院';
 }
 
 export function logoMark() {
-  return `<svg class="brand-mark" viewBox="0 0 54 54" width="54" height="54" role="img" aria-label="AI Engineer Academy logo" xmlns="http://www.w3.org/2000/svg">
+  return `<svg class="brand-mark" viewBox="0 0 54 54" width="54" height="54" role="img" aria-label="AI Engineer Academy 标志" xmlns="http://www.w3.org/2000/svg">
     <rect x="3" y="3" width="48" height="48" fill="#F2E4C7" stroke="#1C1715" stroke-width="3"/>
     <path d="M12 39 L22 15 L31 34 L39 20" fill="none" stroke="#D9552F" stroke-width="5" stroke-linejoin="round" stroke-linecap="square"/>
     <rect x="34" y="30" width="12" height="12" fill="#E7B84B" stroke="#1C1715" stroke-width="2"/>

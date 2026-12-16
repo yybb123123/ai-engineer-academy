@@ -1,52 +1,52 @@
 {
-  "title": "Studio Orientation",
-  "subtitle": "The Request Bench",
-  "intro": "Before your first mission, learn the three parts you will use in every AI request. This is a guided interaction — there are no trick questions.",
+  "title": "工作室导览",
+  "subtitle": "请求工作台",
+  "intro": "在第一次任务之前，先了解每个 AI 请求都会用到的三个部分。这是一次引导式互动——没有陷阱题。",
   "request": {
-    "model": "academy-demo-model (simulated)",
-    "system": "You are a careful study coach. Do not invent dates.",
-    "user": "Draft a welcome note for new members. We have not set the first meeting date.",
-    "keyLocation": "server environment variable"
+    "model": "academy-demo-model（模拟）",
+    "system": "你是一位细心的学习教练。不要编造日期。",
+    "user": "为新成员起草一封欢迎信。我们还没有确定第一次会议的日期。",
+    "keyLocation": "服务器环境变量"
   },
   "steps": [
     {
       "id": "orient-system",
       "kind": "click-part",
-      "prompt": "Click the part of the request that sets the assistant's role and boundaries.",
+      "prompt": "点击请求中设定助手角色和边界的部分。",
       "target": "system",
-      "success": "That is the System Prompt（系统提示词）. It sets the role and constraints; it is not a guarantee of truth.",
-      "retry": "Look for the box that describes what the assistant is supposed to be and must not do."
+      "success": "这是 System Prompt（系统提示词）。它设定角色和约束，但并不保证内容的真实性。",
+      "retry": "找一找描述助手应当是什么、不得做什么的那个框。"
     },
     {
       "id": "orient-user",
       "kind": "click-part",
-      "prompt": "Click the part that carries this turn's actual task.",
+      "prompt": "点击承载本轮实际任务的部分。",
       "target": "user",
-      "success": "That is the User Message（用户消息）. It is content for this turn, not a trusted operator policy.",
-      "retry": "The request asks for a short welcome note with a missing date. Find that sentence."
+      "success": "这是 User Message（用户消息）。它是本轮的内容，不是可信的操作者策略。",
+      "retry": "该请求要求写一封缺少日期的简短欢迎信。找到那句话。"
     },
     {
       "id": "orient-key",
       "kind": "choice",
-      "prompt": "Where does the API key live in the safe setup?",
+      "prompt": "在安全的设置中，API 密钥放在哪里？",
       "options": [
         {
           "id": "browser",
-          "label": "In browser JavaScript so the page can call the model directly",
+          "label": "放在浏览器 JavaScript 中，以便页面直接调用模型",
           "correct": false,
-          "feedback": "Browser code can be read by users. The local server should read the key instead."
+          "feedback": "浏览器代码可以被用户读取。应由本地服务器读取密钥。"
         },
         {
           "id": "server",
-          "label": "In the local server's environment variable, never sent to the page",
+          "label": "放在本地服务器的环境变量中，绝不发送到页面",
           "correct": true,
-          "feedback": "Correct. The page calls your local server; only the server reads the environment variable."
+          "feedback": "正确。页面调用你的本地服务器；只有服务器读取环境变量。"
         },
         {
           "id": "prompt",
-          "label": "Inside the system prompt",
+          "label": "放在 System Prompt 内",
           "correct": false,
-          "feedback": "Prompts travel to the model and can be logged. They are not a secret store."
+          "feedback": "提示词会发送给模型并且可能被记录。它们不是存储机密的地方。"
         }
       ]
     }

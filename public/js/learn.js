@@ -17,13 +17,13 @@ export function renderLearnInteractive(container, interactive, onDone) {
   const finish = () => {
     if (done) return;
     done = true;
-    announceDone(container, 'Exploration complete. You can finish this Learn stage.');
+    announceDone(container, '探索完成，现在可以完成本学习阶段。');
     onDone();
   };
   container.innerHTML = '';
   const header = document.createElement('div');
   header.className = 'interactive-head';
-  header.innerHTML = `<div class="section-kicker">Interactive</div><h3>${escapeHtml(interactive.title || 'Explore')}</h3><p class="microcopy">${escapeHtml(interactive.instruction || '')}</p>`;
+  header.innerHTML = `<div class="section-kicker">互动演示</div><h3>${escapeHtml(interactive.title || '探索')}</h3><p class="microcopy">${escapeHtml(interactive.instruction || '')}</p>`;
   container.appendChild(header);
   const body = document.createElement('div');
   body.className = 'interactive-body';
@@ -46,7 +46,7 @@ export function renderLearnInteractive(container, interactive, onDone) {
           <code>${escapeHtml(value || '—')}</code>
         </button>`;
       }).join('')}</div>
-      <div class="xray-detail callout-neutral" data-xray-detail>Click a part to inspect its job.</div>`;
+      <div class="xray-detail callout-neutral" data-xray-detail>点击一个部分，查看它的作用。</div>`;
       body.addEventListener('click', (event) => {
         const button = event.target.closest('[data-xray]');
         if (!button) return;
@@ -66,9 +66,9 @@ export function renderLearnInteractive(container, interactive, onDone) {
         body.innerHTML = `<div class="loop-stage">
           <div class="loop-trace">${steps.slice(0, index + 1).map((step, i) => `<div class="trace-row ${i === index ? 'is-current' : ''}"><span class="trace-index">${String(i + 1).padStart(2, '0')}</span><div><div class="trace-kind">${escapeHtml(step.kind)}</div><strong>${escapeHtml(step.title)}</strong><p>${escapeHtml(step.detail)}</p></div></div>`).join('')}</div>
           <div class="loop-controls">
-            <span class="status-tag">STEP ${Math.min(index + 1, steps.length)} / ${steps.length}</span>
-            <button class="btn btn-primary" type="button" data-loop-next data-testid="loop-step" ${index >= steps.length - 1 ? 'disabled' : ''}>Step the loop</button>
-            <button class="btn btn-quiet" type="button" data-loop-reset data-testid="loop-reset">Reset</button>
+            <span class="status-tag">步骤 ${Math.min(index + 1, steps.length)} / ${steps.length}</span>
+            <button class="btn btn-primary" type="button" data-loop-next data-testid="loop-step" ${index >= steps.length - 1 ? 'disabled' : ''}>推进一步</button>
+            <button class="btn btn-quiet" type="button" data-loop-reset data-testid="loop-reset">重置</button>
           </div>
         </div>`;
         const next = body.querySelector('[data-loop-next]');
@@ -93,19 +93,19 @@ export function renderLearnInteractive(container, interactive, onDone) {
         const task = interactive.tasks.find((t) => t.id === taskId) || interactive.tasks[0];
         body.innerHTML = `
           <div class="task-switcher">${interactive.tasks.map((t) => `<button type="button" class="chip-button ${t.id === task.id ? 'is-active' : ''}" data-tradeoff-task="${escapeHtml(t.id)}" data-testid="tradeoff-task-${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`).join('')}</div>
-          <div class="sim-note"><strong>SIMULATED BENCHMARK</strong> · fictional profiles, not real model data.</div>
+          <div class="sim-note"><strong>模拟基准</strong> · 虚构档案，并非真实模型数据。</div>
           <div class="market-rows">${interactive.profiles.map((p) => {
             const meets = p.quality >= task.qualityNeed && p.latency <= task.latencyLimit && p.cost <= task.budget;
             return `<article class="market-row ${meets ? 'meets' : 'misses'}">
               <div class="market-name"><strong>${escapeHtml(p.name)}</strong><span>${escapeHtml(p.blurb)}</span></div>
-              <div class="metric-row"><span>Quality ${p.quality}</span>${bar(p.quality, 100, 'bar-teal')}</div>
-              <div class="metric-row"><span>Cost ${p.cost}</span>${bar(p.cost, 200, 'bar-rust')}</div>
-              <div class="metric-row"><span>Latency ${p.latency}s</span>${bar(p.latency, 6, 'bar-gold')}</div>
-              <div class="metric-row"><span>Context ${p.context}</span></div>
-              <span class="result-stamp ${meets ? 'good' : 'bad'}">${meets ? 'MEETS TASK LIMITS' : 'MISSES A LIMIT'}</span>
+              <div class="metric-row"><span>质量 ${p.quality}</span>${bar(p.quality, 100, 'bar-teal')}</div>
+              <div class="metric-row"><span>成本 ${p.cost}</span>${bar(p.cost, 200, 'bar-rust')}</div>
+              <div class="metric-row"><span>延迟 ${p.latency} 秒</span>${bar(p.latency, 6, 'bar-gold')}</div>
+              <div class="metric-row"><span>上下文 ${p.context}</span></div>
+              <span class="result-stamp ${meets ? 'good' : 'bad'}">${meets ? '符合任务限制' : '超出某项限制'}</span>
             </article>`;
           }).join('')}</div>
-          <p class="microcopy">Task targets: quality ≥ ${task.qualityNeed}, latency ≤ ${task.latencyLimit}s, cost ≤ ${task.budget} per 1,000 tasks.</p>`;
+          <p class="microcopy">任务目标：质量 ≥ ${task.qualityNeed}，延迟 ≤ ${task.latencyLimit} 秒，成本 ≤ ${task.budget}（每 1,000 个任务）。</p>`;
         const taskButtons = qsa('[data-tradeoff-task]', body);
         taskButtons.forEach((button) => button.addEventListener('click', () => {
           seen.add(button.dataset.tradeoffTask);
@@ -124,7 +124,7 @@ export function renderLearnInteractive(container, interactive, onDone) {
         <pre class="code-block schema-code">${escapeHtml(JSON.stringify(interactive.schema, null, 2))}</pre>
         <div class="schema-samples">
           <div class="sample-buttons">${interactive.samples.map((sample) => `<button class="btn btn-quiet" type="button" data-schema-sample="${escapeHtml(sample.id)}" data-testid="schema-sample-${escapeHtml(sample.id)}">${escapeHtml(sample.label)}</button>`).join('')}</div>
-          <div class="schema-result callout-neutral" data-schema-result>Select a sample request to inspect validation.</div>
+          <div class="schema-result callout-neutral" data-schema-result>选择一个示例请求，查看验证结果。</div>
         </div>
       </div>`;
       body.addEventListener('click', (event) => {
@@ -132,7 +132,7 @@ export function renderLearnInteractive(container, interactive, onDone) {
         if (!button) return;
         const sample = interactive.samples.find((s) => s.id === button.dataset.schemaSample);
         seen.add(sample.id);
-        body.querySelector('[data-schema-result]').innerHTML = `<div class="mini-code">${escapeHtml(JSON.stringify(sample.args, null, 2))}</div><span class="result-stamp ${sample.valid ? 'good' : 'bad'}">${sample.valid ? 'VALID' : 'REJECTED'}</span><p>${escapeHtml(sample.reason)}</p>`;
+        body.querySelector('[data-schema-result]').innerHTML = `<div class="mini-code">${escapeHtml(JSON.stringify(sample.args, null, 2))}</div><span class="result-stamp ${sample.valid ? 'good' : 'bad'}">${sample.valid ? '有效' : '已拒绝'}</span><p>${escapeHtml(sample.reason)}</p>`;
         if (seen.size === interactive.samples.length) finish();
       });
       break;
@@ -154,18 +154,18 @@ export function renderLearnInteractive(container, interactive, onDone) {
         if (overflow) overflowSeen = true;
         body.innerHTML = `
           <div class="context-meter ${overflow ? 'overflow' : ''}">
-            <div class="context-labels"><strong>${used} / ${interactive.window} tokens</strong><span>${overflow ? 'OVERFLOW — older context can be dropped' : 'within this teaching window'}</span></div>
-            <div class="context-track" role="img" aria-label="${used} of ${interactive.window} tokens"><span style="width:${Math.min(100, percent)}%"></span></div>
+            <div class="context-labels"><strong>${used} / ${interactive.window} Token</strong><span>${overflow ? '溢出 — 较早的上下文可能被丢弃' : '在此教学窗口内'}</span></div>
+            <div class="context-track" role="img" aria-label="${used} / ${interactive.window} Token"><span style="width:${Math.min(100, percent)}%"></span></div>
           </div>
-          <div class="context-turns">${turns.map((turn) => `<div class="turn-chip ${pinned && turn.critical ? 'is-pinned' : ''}"><span>${escapeHtml(turn.label)}</span><em>${turn.tokens}t</em>${pinned && turn.critical ? '<b>PINNED</b>' : ''}</div>`).join('')}</div>
+          <div class="context-turns">${turns.map((turn) => `<div class="turn-chip ${pinned && turn.critical ? 'is-pinned' : ''}"><span>${escapeHtml(turn.label)}</span><em>${turn.tokens}t</em>${pinned && turn.critical ? '<b>已固定</b>' : ''}</div>`).join('')}</div>
           <div class="context-actions">
-            <button class="btn btn-quiet" type="button" data-context-add data-testid="context-add" ${extrasAdded ? 'disabled' : ''}>Add two turns</button>
-            <button class="btn btn-quiet" type="button" data-context-pin data-testid="context-pin" ${pinned ? 'disabled' : ''}>Pin critical fact</button>
-            <button class="btn btn-quiet" type="button" data-context-summarize data-testid="context-summarize" ${summarized ? 'disabled' : ''}>Summarize old turns</button>
-            <button class="btn btn-primary" type="button" data-context-test data-testid="context-test">Run handoff test</button>
-            <button class="btn btn-quiet" type="button" data-context-reset data-testid="context-reset">Reset</button>
+            <button class="btn btn-quiet" type="button" data-context-add data-testid="context-add" ${extrasAdded ? 'disabled' : ''}>添加两轮对话</button>
+            <button class="btn btn-quiet" type="button" data-context-pin data-testid="context-pin" ${pinned ? 'disabled' : ''}>固定关键事实</button>
+            <button class="btn btn-quiet" type="button" data-context-summarize data-testid="context-summarize" ${summarized ? 'disabled' : ''}>总结较早轮次</button>
+            <button class="btn btn-primary" type="button" data-context-test data-testid="context-test">运行交接测试</button>
+            <button class="btn btn-quiet" type="button" data-context-reset data-testid="context-reset">重置</button>
           </div>
-          <div class="callout-neutral" data-context-result>${handoffPassed ? '<span class="result-stamp good">HANDOFF PASSED</span><p>The pinned fact survives the summary. The remaining context fits the window.</p>' : 'Try to cause an overflow, preserve the critical facts, and then summarize.'}</div>`;
+          <div class="callout-neutral" data-context-result>${handoffPassed ? '<span class="result-stamp good">交接通过</span><p>被固定的事实经过总结后仍然保留，剩余上下文仍在窗口之内。</p>' : '先制造一次溢出，保留关键事实，然后再总结。'}</div>`;
         body.querySelector('[data-context-add]').addEventListener('click', () => {
           if (extrasAdded) return;
           extrasAdded = true;
@@ -180,8 +180,8 @@ export function renderLearnInteractive(container, interactive, onDone) {
           if (summarized) return;
           summarized = true;
           const critical = turns.filter((t) => t.critical);
-          turns = [{ id: 'summary', label: 'Summary of older turns (identifiers pinned)' + (pinned ? ' · critical facts retained' : ''), tokens: interactive.summaryTokens, critical: false, summary: true }];
-          if (pinned) turns = turns.concat(critical.map((t) => ({ ...t, label: t.label + ' (pinned)', pinned: true })));
+          turns = [{ id: 'summary', label: '较早轮次的总结（标识符已固定）' + (pinned ? ' · 关键事实已保留' : ''), tokens: interactive.summaryTokens, critical: false, summary: true }];
+          if (pinned) turns = turns.concat(critical.map((t) => ({ ...t, label: t.label + '（已固定）', pinned: true })));
           render();
         });
         body.querySelector('[data-context-test]').addEventListener('click', () => {
@@ -205,13 +205,13 @@ export function renderLearnInteractive(container, interactive, onDone) {
     case 'miniChoice': {
       body.innerHTML = `<p class="choice-prompt">${escapeHtml(interactive.prompt)}</p>
         <div class="choice-list">${interactive.options.map((option) => `<button class="option-card" type="button" data-mini-choice="${escapeHtml(option.id)}" data-testid="mini-choice-${escapeHtml(option.id)}">${escapeHtml(option.text)}</button>`).join('')}</div>
-        <div class="callout-neutral" data-mini-feedback>Choose the test that is least trustworthy.</div>`;
+        <div class="callout-neutral" data-mini-feedback>选出最不可信的测试。</div>`;
       body.addEventListener('click', (event) => {
         const button = event.target.closest('[data-mini-choice]');
         if (!button) return;
         const option = interactive.options.find((o) => o.id === button.dataset.miniChoice);
         const feedback = body.querySelector('[data-mini-feedback]');
-        feedback.innerHTML = `<span class="result-stamp ${option.correct ? 'good' : 'bad'}">${option.correct ? 'CORRECT' : 'NOT QUITE'}</span><p>${escapeHtml(option.feedback)}</p>${option.correct ? `<p class="microcopy">${escapeHtml(interactive.explanation || '')}</p>` : ''}`;
+        feedback.innerHTML = `<span class="result-stamp ${option.correct ? 'good' : 'bad'}">${option.correct ? '正确' : '不太对'}</span><p>${escapeHtml(option.feedback)}</p>${option.correct ? `<p class="microcopy">${escapeHtml(interactive.explanation || '')}</p>` : ''}`;
         if (!option.correct) return;
         qsa('[data-mini-choice]', body).forEach((b) => b.classList.toggle('is-correct', b === button));
         finish();
@@ -225,24 +225,24 @@ export function renderLearnInteractive(container, interactive, onDone) {
         const constraints = interactive.constraints || {};
         const meets = value.quality >= constraints.qualityMin && value.latency <= constraints.latencyMax && value.cost <= constraints.budget;
         return `<div class="arch-result">
-          <h4>${key === 'single' ? 'SINGLE AGENT' : 'ORCHESTRATOR + WORKERS'} <span class="result-stamp ${meets ? 'good' : 'bad'}">${meets ? 'MEETS LIMITS' : 'MISSES A LIMIT'}</span></h4>
-          <div class="metric-line"><span>Quality</span><strong>${value.quality}</strong><span>Cost ${value.cost}</span><span>Latency ${value.latency}</span><span>Risk ${value.risk}</span></div>
+          <h4>${key === 'single' ? '单个 Agent' : '编排器 + 工作者'} <span class="result-stamp ${meets ? 'good' : 'bad'}">${meets ? '符合限制' : '超出某项限制'}</span></h4>
+          <div class="metric-line"><span>质量</span><strong>${value.quality}</strong><span>成本 ${value.cost}</span><span>延迟 ${value.latency}</span><span>风险 ${value.risk}</span></div>
           <p>${escapeHtml(value.note)}</p>
         </div>`;
       };
       body.innerHTML = `<p class="choice-prompt">${escapeHtml(interactive.task)}</p>
         <div class="arch-compare-grid">
-          <button class="arch-card" type="button" data-arch-mini="single" data-testid="arch-single"><span class="arch-card-kicker">OPTION A</span><strong>Single agent</strong><span>One trace, one context. Cheaper, simpler retries.</span></button>
-          <button class="arch-card" type="button" data-arch-mini="multi" data-testid="arch-multi"><span class="arch-card-kicker">OPTION B</span><strong>Orchestrator + workers</strong><span>Parallel work with a coordination/merge layer.</span></button>
+          <button class="arch-card" type="button" data-arch-mini="single" data-testid="arch-single"><span class="arch-card-kicker">选项 A</span><strong>单个 Agent</strong><span>一条轨迹、一个上下文。更便宜，重试更简单。</span></button>
+          <button class="arch-card" type="button" data-arch-mini="multi" data-testid="arch-multi"><span class="arch-card-kicker">选项 B</span><strong>编排器 + 工作者</strong><span>并行工作，并带有协调/合并层。</span></button>
         </div>
-        <div class="callout-neutral" data-arch-feedback>Run both simulated options before choosing.</div>`;
+        <div class="callout-neutral" data-arch-feedback>选择前先运行两个模拟选项。</div>`;
       body.addEventListener('click', (event) => {
         const button = event.target.closest('[data-arch-mini]');
         if (!button) return;
         const key = button.dataset.archMini;
         seen.add(key);
         qsa('[data-arch-mini]', body).forEach((b) => b.classList.toggle('is-selected', b === button));
-        body.querySelector('[data-arch-feedback]').innerHTML = renderOutcome(key) + (seen.size < 2 ? '<p class="microcopy">Now compare the other option.</p>' : '<p class="microcopy">Both are simulated. The better choice depends on the task shape and limits.</p>');
+        body.querySelector('[data-arch-feedback]').innerHTML = renderOutcome(key) + (seen.size < 2 ? '<p class="microcopy">现在对比另一个选项。</p>' : '<p class="microcopy">两者都是模拟结果。更好的选择取决于任务形态与限制。</p>');
         if (seen.size === 2) finish();
       });
       break;
@@ -251,13 +251,13 @@ export function renderLearnInteractive(container, interactive, onDone) {
       const selected = new Set();
       body.innerHTML = `<p class="choice-prompt">${escapeHtml(interactive.task)}</p>
         <div class="permission-list">${interactive.permissions.map((p) => `<label class="permission-row"><input type="checkbox" data-permission="${escapeHtml(p.id)}" data-testid="permission-${escapeHtml(p.id)}"><span>${escapeHtml(p.label)}</span></label>`).join('')}</div>
-        <div class="context-actions"><button class="btn btn-primary" type="button" data-permission-test data-testid="permission-test">Test scope</button></div>
-        <div class="callout-neutral" data-permission-feedback>Select what the task actually needs.</div>`;
+        <div class="context-actions"><button class="btn btn-primary" type="button" data-permission-test data-testid="permission-test">测试权限范围</button></div>
+        <div class="callout-neutral" data-permission-feedback>选择任务真正需要的权限。</div>`;
       qsa('[data-permission]', body).forEach((input) => {
         input.addEventListener('change', () => {
           if (input.checked) selected.add(input.dataset.permission);
           else selected.delete(input.dataset.permission);
-          body.querySelector('[data-permission-feedback]').textContent = 'Select what the task actually needs, then test.';
+          body.querySelector('[data-permission-feedback]').textContent = '选择任务真正需要的权限，然后测试。';
         });
       });
       body.querySelector('[data-permission-test]').addEventListener('click', () => {
@@ -266,10 +266,10 @@ export function renderLearnInteractive(container, interactive, onDone) {
         const extra = [...selected].filter((id) => !needed.has(id));
         const feedback = body.querySelector('[data-permission-feedback]');
         if (!missing.length && !extra.length) {
-          feedback.innerHTML = `<span class="result-stamp good">MINIMUM SCOPE</span><p>${escapeHtml(interactive.success)}</p>`;
+          feedback.innerHTML = `<span class="result-stamp good">最小权限范围</span><p>${escapeHtml(interactive.success)}</p>`;
           finish();
         } else {
-          feedback.innerHTML = `<span class="result-stamp bad">NOT MINIMUM</span><p>${missing.length ? 'Still missing: ' + escapeHtml(missing.join(', ')) + '. ' : ''}${extra.length ? 'Too broad: ' + escapeHtml(extra.join(', ')) + '. ' : ''}${escapeHtml(interactive.tooBroad || '')}</p>`;
+          feedback.innerHTML = `<span class="result-stamp bad">不是最小范围</span><p>${missing.length ? '仍缺少：' + escapeHtml(missing.join(', ')) + '。 ' : ''}${extra.length ? '范围过宽：' + escapeHtml(extra.join(', ')) + '。 ' : ''}${escapeHtml(interactive.tooBroad || '')}</p>`;
         }
       });
       break;
@@ -280,7 +280,7 @@ export function renderLearnInteractive(container, interactive, onDone) {
       const items = isMap ? interactive.modules : interactive.stages;
       const visited = new Set();
       body.innerHTML = `<div class="${isMap ? 'module-map' : 'timeline-strip'}">${items.map((item) => `<button class="timeline-node" type="button" data-node="${escapeHtml(item.id)}" data-testid="node-${escapeHtml(item.id)}"><span class="node-index">${escapeHtml(items.indexOf(item) + 1)}</span><span>${escapeHtml(item.title || item.label)}</span></button>`).join('')}</div>
-        <div class="callout-neutral" data-node-detail>${isMap ? 'Open all seven modules to see what each one protects.' : 'Click each lifecycle stage to see its core question and artifact.'}</div>`;
+        <div class="callout-neutral" data-node-detail>${isMap ? '打开全部七个模块，查看每个模块保护什么。' : '点击每个生命周期阶段，查看它的核心问题与产出物。'}</div>`;
       body.addEventListener('click', (event) => {
         const button = event.target.closest('[data-node]');
         if (!button) return;
@@ -289,14 +289,14 @@ export function renderLearnInteractive(container, interactive, onDone) {
         visited.add(id);
         qsa('[data-node]', body).forEach((b) => b.classList.toggle('is-selected', b === button));
         body.querySelector('[data-node-detail]').innerHTML = isMap
-          ? `<h4>${escapeHtml(item.title)}</h4><p><strong>Safe core:</strong> ${escapeHtml(item.safe)}</p><p><strong>Risk to control:</strong> ${escapeHtml(item.risk)}</p>`
-          : `<h4>${escapeHtml(item.label)}</h4><p><strong>Question:</strong> ${escapeHtml(item.question)}</p><p><strong>Artifact:</strong> ${escapeHtml(item.artifact)}</p>`;
+          ? `<h4>${escapeHtml(item.title)}</h4><p><strong>安全核心：</strong> ${escapeHtml(item.safe)}</p><p><strong>需要控制的风险：</strong> ${escapeHtml(item.risk)}</p>`
+          : `<h4>${escapeHtml(item.label)}</h4><p><strong>问题：</strong> ${escapeHtml(item.question)}</p><p><strong>产出物：</strong> ${escapeHtml(item.artifact)}</p>`;
         if (visited.size === items.length) finish();
       });
       break;
     }
     default:
-      body.innerHTML = `<p class="callout-neutral">Interactive not available for this type.</p>`;
+      body.innerHTML = `<p class="callout-neutral">此类型暂不支持互动演示。</p>`;
       finish();
   }
   return { isDone: () => done };

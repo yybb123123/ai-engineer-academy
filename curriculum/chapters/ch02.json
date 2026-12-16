@@ -1,48 +1,48 @@
 {
   "id": "ch02",
   "number": "02",
-  "title": "Model Selection",
-  "subtitle": "The Budget That Chose the Wrong Brain",
-  "mechanism": "AI Model Marketplace",
-  "mechanismBlurb": "Trade cost, latency, quality, context, and routing against a client's measurable constraints.",
-  "mechanismTags": ["Resource Management", "Simulated Benchmark", "Model Routing"],
+  "title": "模型选择",
+  "subtitle": "选错了大脑的预算",
+  "mechanism": "AI 模型市场",
+  "mechanismBlurb": "对照客户可量化的约束，权衡成本、延迟、质量、上下文和路由。",
+  "mechanismTags": ["资源管理", "模拟基准测试", "模型路由"],
   "skills": ["model_selection", "evaluation"],
   "prerequisites": ["ch01"],
-  "difficulty": "Analyst",
+  "difficulty": "分析师",
   "minutes": 30,
-  "client": "Priya Nandakumar — Cedar & Finch Legal Aid (fictional)",
+  "client": "Priya Nandakumar — Cedar & Finch Legal Aid（虚构）",
   "objectives": [
-    "Compare models by capability, cost, latency, context window, and task quality.",
-    "Reject a 'biggest is best' shortcut and justify a choice with constraints.",
-    "Explain why model selection must be measured on a representative eval set.",
-    "Decide when routing requests between models is worth the added complexity."
+    "按能力、成本、延迟、上下文窗口和任务质量比较模型。",
+    "摒弃“越大越好”的捷径，并用约束条件论证选择。",
+    "解释为什么模型选择必须在有代表性的评测集上测量。",
+    "判断何时值得为模型间的请求路由增加复杂度。"
   ],
   "learnOutcomes": [
-    "Model capability, cost, latency, context window",
-    "Quality evaluation and model routing"
+    "模型能力、成本、延迟、上下文窗口",
+    "质量评估与模型路由"
   ],
   "provenance": {
-    "summary": "The quality-per-dollar framing, eval audit discipline, and model/parameter sweep come from cwc-workshops rightmodel. All model names and numbers in the game are fictional simulations, not Anthropic model benchmarks.",
+    "summary": "“每美元质量”的框架、评测审计规范以及模型/参数扫描方法都来自 cwc-workshops 的 rightmodel。游戏中的所有模型名称和数字都是虚构的模拟，并非 Anthropic 模型的基准测试结果。",
     "refs": [
       {
         "source": "cwc",
         "officialTitle": "Picking the Right Model — audit and sweep",
         "path": "rightmodel/.claude/skills/eval-audit-and-sweep/references/sweep.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/rightmodel/.claude/skills/eval-audit-and-sweep/references/sweep.md",
-        "points": ["Sweep model/thinking/effort grid", "Measure pass rate, cost, latency", "Compare quality-per-dollar and quality-per-second"],
-        "official": "The workshop's skill describes instrumenting a real eval and producing a recommendation from measured dimensions.",
-        "adaptation": "The game uses a fictional marketplace and deterministic simulated results so no paid API call is required.",
-        "supplement": "Context window, routing, and the 'biggest is not always best' framing are added beginner notes."
+        "points": ["扫描模型/thinking/effort 组合网格", "测量通过率、成本、延迟", "比较每美元质量和每秒质量"],
+        "official": "工作坊的这个技能描述了如何为真实评测做监测，并根据测量维度给出建议。",
+        "adaptation": "游戏使用虚构市场和确定性的模拟结果，因此不需要任何付费 API 调用。",
+        "supplement": "上下文窗口、路由以及“最大不一定最好”的框架是补充的初学者注释。"
       },
       {
         "source": "cwc",
         "officialTitle": "Picking the Right Model — eval health audit",
         "path": "rightmodel/.claude/skills/eval-audit-and-sweep/references/audit.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/rightmodel/.claude/skills/eval-audit-and-sweep/references/audit.md",
-        "points": ["Audit task set and grader before trusting a sweep", "Distinguish measurement noise from capability", "Report quality alongside cost and latency"],
-        "official": "The audit checklist names pitfalls such as ambiguous tasks, label leakage, and metrics conflation.",
-        "adaptation": "The game turns the checklist into a learner decision at the marketplace; data is illustrative.",
-        "supplement": "No benchmark leaderboards or real prices are copied into the game."
+        "points": ["在信任一次扫描之前，先审计任务集和评分器", "区分测量噪声与能力差异", "报告质量时同时报告成本和延迟"],
+        "official": "这份审计清单列出了任务含糊、标签泄漏和指标混淆等陷阱。",
+        "adaptation": "游戏把这份清单转化为学习者在模型市场中的决策；数据仅作示意。",
+        "supplement": "游戏中没有复制任何基准排行榜或真实价格。"
       }
     ]
   },
@@ -53,186 +53,186 @@
     "mood": "skeptical"
   },
   "story": {
-    "title": "The Budget That Chose the Wrong Brain",
-    "premise": "A legal aid team inherited a 'use the biggest model' rule and blew its monthly budget. Priya needs a defensible choice, not a slogan.",
+    "title": "选错了大脑的预算",
+    "premise": "一个法律援助团队继承了一条“使用最大模型”的规则，结果提前花光了月度预算。Priya 需要一个站得住脚的选择，而不是一句口号。",
     "panels": [
       {
         "art": "market",
-        "caption": "Cedar & Finch Legal Aid · fictional grant-writing desk",
+        "caption": "Cedar & Finch Legal Aid · 虚构的资助申请撰写台",
         "speaker": "Priya",
-        "role": "Operations lead",
+        "role": "运营主管",
         "line": "上个月我们把所有摘要都交给最贵的模型，结果预算提前用完，简单的常见问题回答得却和便宜模型差不多。",
-        "aside": "Cost per 1,000 tasks is part of the decision, not an afterthought."
+        "aside": "每 1,000 项任务的成本是决策的一部分，而不是事后才考虑的事。"
       },
       {
         "art": "studio",
-        "caption": "Model marketplace board",
+        "caption": "模型市场看板",
         "speaker": "Dr. Ward",
-        "role": "Senior engineer",
+        "role": "高级工程师",
         "line": "模型不是越大越好。先写下质量底线、预算和延迟上限，再用同一组测试比较。",
-        "aside": "Model Capability（模型能力）must be measured on your task; marketing labels are not enough."
+        "aside": "模型能力（Model Capability）必须在你的任务上测量；营销标签远远不够。"
       },
       {
         "art": "bench",
-        "caption": "Kilo displays a price tag",
+        "caption": "Kilo 展示一张价签",
         "speaker": "Kilo",
-        "role": "Bench bot",
-        "line": "Warning: all numbers on this board are simulated teaching data. Do not put them in a real budget.",
-        "aside": "This game does not reproduce current Anthropic pricing or benchmark scores."
+        "role": "诊断台机器人",
+        "line": "警告：这块看板上的所有数字都是模拟教学数据。不要把它们放进真实预算里。",
+        "aside": "本游戏不复现当前的 Anthropic 定价或基准测试分数。"
       },
       {
         "art": "market",
-        "caption": "Mission brief",
+        "caption": "任务简报",
         "speaker": "Priya",
-        "role": "Operations lead",
+        "role": "运营主管",
         "line": "请为资助申请摘要任务选一个配置，在预算内达到质量要求，并告诉我为什么不该用最大模型。",
-        "aside": "Your deliverable: a configuration with a simulated evaluation result and a tradeoff explanation."
+        "aside": "你的交付物：一份带有模拟评测结果的配置，以及一段权衡说明。"
       }
     ]
   },
   "learn": {
-    "title": "The Three-Way Trade",
+    "title": "三方权衡",
     "bridge": "模型选择不是选“最强”，而是选“在这个任务、这个预算、这个延迟下足够好”。",
     "conceptIds": ["model-capability", "cost-latency", "context-window", "quality-evaluation", "model-routing"],
     "interactive": {
       "type": "tradeoffDials",
-      "title": "Simulated Marketplace",
-      "instruction": "Choose each task below and compare the three fictional profiles. Every number is simulated.",
+      "title": "模拟市场",
+      "instruction": "选择下方每个任务，比较三个虚构的模型配置。所有数字均为模拟。",
       "profiles": [
         {
           "id": "fast",
-          "name": "Swift-7 (simulated)",
+          "name": "Swift-7（模拟）",
           "cost": 45,
           "latency": 1.2,
           "quality": 80,
           "context": 8000,
-          "blurb": "Cheap and quick; weaker on ambiguous multi-step work."
+          "blurb": "便宜且快速；在含糊的多步任务上较弱。"
         },
         {
           "id": "balanced",
-          "name": "Balanced-14 (simulated)",
+          "name": "Balanced-14（模拟）",
           "cost": 90,
           "latency": 2.1,
           "quality": 88,
           "context": 32000,
-          "blurb": "The middle option; often enough for mixed assistant tasks."
+          "blurb": "中间选项；通常足以应对混合型助手任务。"
         },
         {
           "id": "reasoner",
-          "name": "Reasoner-32 (simulated)",
+          "name": "Reasoner-32（模拟）",
           "cost": 180,
           "latency": 4.2,
           "quality": 95,
           "context": 64000,
-          "blurb": "Highest measured quality in this sim; high cost and latency."
+          "blurb": "本次模拟中测得质量最高；成本与延迟也高。"
         }
       ],
       "tasks": [
         {
           "id": "faq",
-          "label": "Classify a short FAQ",
+          "label": "对一条简短常见问题进行分类",
           "qualityNeed": 75,
           "latencyLimit": 2.0,
           "budget": 60
         },
         {
           "id": "reconcile",
-          "label": "Reconcile three conflicting policy clauses",
+          "label": "协调三条相互冲突的政策条款",
           "qualityNeed": 92,
           "latencyLimit": 6.0,
           "budget": 200
         }
       ],
-      "completionNote": "Click both tasks, then continue."
+      "completionNote": "点击两个任务，然后继续。"
     },
     "comparison": {
       "bad": {
-        "title": "One model for every request",
+        "title": "对所有请求使用同一个模型",
         "code": "for task in all_tasks:\n    answer = reasoner.run(task)   # quality first, budget last",
-        "note": "A single expensive default can pass quality while failing cost and latency on simple work."
+        "note": "一个昂贵但单一的默认模型可能通过质量要求，却在简单任务上不满足成本与延迟要求。"
       },
       "good": {
-        "title": "Constraints first, then measure",
+        "title": "先定约束，再测量",
         "code": "for config in configs:\n    result = evaluate(config, eval_set)\n    choose(result if result.meets(quality, cost, latency))",
-        "note": "The decision is testable. Routing can help only if the extra policy itself is worth its complexity."
+        "note": "这个决策是可检验的。只有当额外的策略本身值得其复杂度时，路由才有帮助。"
       }
     },
     "keyTakeaways": [
-      "Bigger context or a bigger model does not automatically mean a better product.",
-      "Report quality together with cost and latency.",
-      "A model choice is provisional until your own eval set confirms it."
+      "更大的上下文或更大的模型并不自动意味着更好的产品。",
+      "报告质量时，同时报告成本和延迟。",
+      "在你自己的评测集确认之前，模型选择都只是暂定的。"
     ]
   },
   "practice": {
     "id": "ch02-practice",
     "type": "resourceSelect",
-    "title": "Choose the Grant Summarizer",
-    "objective": "Pick a model and settings that satisfy a nonprofit's cost, quality, and latency limits.",
-    "why": "A client's constraints turn a vague 'best model' question into a testable tradeoff.",
+    "title": "选择资助申请摘要模型",
+    "objective": "选择一个模型和设置，满足一家非营利组织的成本、质量和延迟限制。",
+    "why": "客户的约束把一个含糊的“最佳模型”问题变成了可检验的权衡。",
     "steps": [
-      "Read the service-level constraints.",
-      "Select one model card and one option for each setting.",
-      "Run the simulated evaluation.",
-      "Adjust and resubmit until the configuration meets every constraint."
+      "阅读服务级别约束。",
+      "选择一张模型卡牌，并为每项设置选择一个选项。",
+      "运行模拟评测。",
+      "调整并重新提交，直到配置满足每一项约束。"
     ],
-    "completion": "The simulated quality, cost per 1,000 tasks, and latency satisfy all three constraints.",
-    "difficulty": "Guided",
+    "completion": "模拟得到的质量、每 1,000 项任务成本和延迟满足全部三项约束。",
+    "difficulty": "引导式",
     "skills": ["model_selection", "evaluation"],
     "hints": [
-      "Start with the quality floor: 85. The reasoner clears it; the fast model needs help.",
-      "The reasoner costs 180 and takes 4.2s (simulated), above the budget and latency limits.",
-      "Balanced-14 costs 90 and takes 2.1s. Adding a full-context pack raises quality by 2 for +20 cost.",
-      "Balanced + short context + low effort: quality 88, cost 90, latency 2.1 — all constraints pass."
+      "从质量下限 85 开始。Reasoner-32 能达到；Swift-7 还需要辅助。",
+      "Reasoner-32 的成本为 180，耗时 4.2s（模拟），超出预算和延迟限制。",
+      "Balanced-14 的成本为 90，耗时 2.1s。添加完整上下文包会让质量提升 2，成本增加 20。",
+      "Balanced-14 + 短上下文 + 低推理强度：质量 88、成本 90、延迟 2.1——所有约束均通过。"
     ],
-    "solution": "Balanced-14 (simulated) with short context and low reasoning effort. Short+low costs 90/1,000 and passes at 88 quality, 2.1s. Full context or medium effort also pass if the combined cost stays within 120.",
+    "solution": "Balanced-14（模拟）搭配短上下文和低推理强度。短上下文 + 低强度成本为 90/1,000，以 88 质量、2.1s 通过。完整上下文或中等强度也能通过，只要组合成本不超过 120。",
     "data": {
-      "scenario": "Cedar & Finch Legal Aid (fictional) summarizes grant applications for a small team.",
-      "goal": "Choose a model and settings that keep quality at least 85, cost at most 120 per 1,000 tasks, and latency at most 3.0s.",
+      "scenario": "Cedar & Finch Legal Aid（虚构）为一个小团队摘要资助申请。",
+      "goal": "选择模型和设置，使质量至少为 85、每 1,000 项任务成本至多 120、延迟至多 3.0s。",
       "constraints": { "budget": 120, "minQuality": 85, "maxLatency": 3.0 },
       "models": [
         {
           "id": "swift",
-          "name": "Swift-7 (simulated)",
+          "name": "Swift-7（模拟）",
           "cost": 45,
           "latency": 1.2,
           "quality": 80,
           "context": 8000,
-          "detail": "Low cost and latency. This simulated profile struggles with long, nuanced applications."
+          "detail": "低成本、低延迟。这个模拟配置难以处理冗长而细微的申请。"
         },
         {
           "id": "balanced",
-          "name": "Balanced-14 (simulated)",
+          "name": "Balanced-14（模拟）",
           "cost": 90,
           "latency": 2.1,
           "quality": 88,
           "context": 32000,
-          "detail": "Mid-range profile. It already meets the quality floor with a short context pack."
+          "detail": "中档配置。配合短上下文包，它已经达到质量下限。"
         },
         {
           "id": "reasoner",
-          "name": "Reasoner-32 (simulated)",
+          "name": "Reasoner-32（模拟）",
           "cost": 180,
           "latency": 4.2,
           "quality": 95,
           "context": 64000,
-          "detail": "Highest quality here, but cost and latency exceed this client's limits."
+          "detail": "这里质量最高，但成本和延迟超出了该客户的限制。"
         }
       ],
       "settings": [
         {
           "id": "context",
-          "label": "Context pack",
+          "label": "上下文包",
           "options": [
             {
               "id": "short",
-              "label": "Short excerpts · 4k",
+              "label": "简短摘录 · 4k",
               "qualityDelta": 0,
               "costDelta": 0,
               "latencyDelta": 0
             },
             {
               "id": "full",
-              "label": "Full application pack · 16k",
+              "label": "完整申请包 · 16k",
               "qualityDelta": 2,
               "costDelta": 20,
               "latencyDelta": 0.2
@@ -241,18 +241,18 @@
         },
         {
           "id": "effort",
-          "label": "Reasoning effort",
+          "label": "推理强度",
           "options": [
             {
               "id": "low",
-              "label": "Low",
+              "label": "低",
               "qualityDelta": 0,
               "costDelta": 0,
               "latencyDelta": 0
             },
             {
               "id": "medium",
-              "label": "Medium",
+              "label": "中",
               "qualityDelta": 2,
               "costDelta": 15,
               "latencyDelta": 0.3
@@ -261,79 +261,79 @@
         }
       ],
       "passScore": 70,
-      "simulationFootnote": "All costs, latencies, quality points, and profiles are fictional teaching values."
+      "simulationFootnote": "所有成本、延迟、质量分数和模型配置都是虚构的教学数值。"
     }
   },
   "challenge": {
     "id": "ch02-challenge",
     "type": "resourceSelect",
-    "title": "Clinic Intake Routing",
-    "objective": "Design a routing configuration for a clinic intake assistant with a tighter budget and a quality floor.",
-    "why": "The easy default is no longer enough. You must decide whether routing is worth its complexity and verify the numbers.",
+    "title": "诊所分诊路由",
+    "objective": "为一家诊所的分诊助手设计一套路由配置，预算更紧且设有质量下限。",
+    "why": "简单的默认方案已经不够了。你必须判断路由是否值得其复杂度，并验证数字。",
     "steps": [
-      "Read the clinic's stricter constraints.",
-      "Select a model and all three settings, including routing.",
-      "Run the simulated evaluation.",
-      "Submit a configuration that satisfies every constraint."
+      "阅读诊所更严格的约束。",
+      "选择一个模型并设置全部三项，包括路由。",
+      "运行模拟评测。",
+      "提交一个满足每项约束的配置。"
     ],
-    "completion": "The simulated configuration meets budget 85, quality 91, and latency 2.4.",
-    "difficulty": "Independent",
+    "completion": "模拟配置满足预算 85、质量 91 和延迟 2.4。",
+    "difficulty": "独立",
     "skills": ["model_selection", "evaluation"],
     "hints": [
-      "The quality floor is 91. Balanced-14 starts at 88; routing adds 2 and a quality setting adds another 2.",
-      "The Reasoner still exceeds the budget even with routing. Try the balanced profile.",
-      "Routing reduces the simulated cost by 20 and latency by 0.2, but it adds a policy that must be tested.",
-      "One passing configuration: Balanced-14 + full context + tiered routing. Cost 80, quality 92, latency 2.1. Medium effort also passes: cost 82, quality 92, latency 2.3."
+      "质量下限是 91。Balanced-14 起始为 88；路由加 2，再选一项质量设置又加 2。",
+      "即使有路由，Reasoner-32 仍超出预算。试试 Balanced-14。",
+      "路由把模拟成本降低 20、延迟降低 0.2，但它增加了一条必须测试的策略。",
+      "一个通过的配置：Balanced-14 + 完整上下文 + 分级路由。成本 80、质量 92、延迟 2.1。中等强度也能通过：成本 82、质量 92、延迟 2.3。"
     ],
-    "solution": "Use Balanced-14 (simulated) with tiered routing and either the full context pack or medium effort. Do not enable both quality boosts: cost 92 exceeds the 85 budget. The simulated result shows that routing can improve cost, but it must be evaluated like any other system change.",
+    "solution": "使用 Balanced-14（模拟）搭配分级路由，并选择完整上下文包或中等强度之一。不要同时启用两项质量提升：成本 92 会超出 85 的预算。模拟结果表明，路由可以改善成本，但它必须像任何其他系统变更一样接受评测。",
     "data": {
-      "scenario": "Northbridge Community Clinic (fictional) triages intake forms before a staff member reviews them.",
-      "goal": "Meet quality at least 91, cost at most 85 per 1,000 tasks, and latency at most 2.4s. You may add a routing policy.",
+      "scenario": "Northbridge Community Clinic（虚构）对登记表进行分诊，之后由工作人员复核。",
+      "goal": "达到质量至少 91、每 1,000 项任务成本至多 85、延迟至多 2.4s。你可以添加路由策略。",
       "constraints": { "budget": 85, "minQuality": 91, "maxLatency": 2.4 },
       "models": [
         {
           "id": "swift",
-          "name": "Swift-7 (simulated)",
+          "name": "Swift-7（模拟）",
           "cost": 45,
           "latency": 1.2,
           "quality": 80,
           "context": 8000,
-          "detail": "Still far below this task's quality floor, even with a routing mix."
+          "detail": "即使搭配路由混合，仍远低于这项任务的质量下限。"
         },
         {
           "id": "balanced",
-          "name": "Balanced-14 (simulated)",
+          "name": "Balanced-14（模拟）",
           "cost": 90,
           "latency": 2.1,
           "quality": 88,
           "context": 32000,
-          "detail": "Close to the quality floor; routing and one quality setting may be enough."
+          "detail": "接近质量下限；路由加上一项质量设置可能就够了。"
         },
         {
           "id": "reasoner",
-          "name": "Reasoner-32 (simulated)",
+          "name": "Reasoner-32（模拟）",
           "cost": 180,
           "latency": 4.2,
           "quality": 95,
           "context": 64000,
-          "detail": "Far outside the budget and latency limits."
+          "detail": "远超出预算和延迟限制。"
         }
       ],
       "settings": [
         {
           "id": "context",
-          "label": "Context pack",
+          "label": "上下文包",
           "options": [
             {
               "id": "short",
-              "label": "Short excerpts · 4k",
+              "label": "简短摘录 · 4k",
               "qualityDelta": 0,
               "costDelta": 0,
               "latencyDelta": 0
             },
             {
               "id": "full",
-              "label": "Full intake pack · 16k",
+              "label": "完整分诊包 · 16k",
               "qualityDelta": 2,
               "costDelta": 10,
               "latencyDelta": 0.2
@@ -342,18 +342,18 @@
         },
         {
           "id": "effort",
-          "label": "Reasoning effort",
+          "label": "推理强度",
           "options": [
             {
               "id": "low",
-              "label": "Low",
+              "label": "低",
               "qualityDelta": 0,
               "costDelta": 0,
               "latencyDelta": 0
             },
             {
               "id": "medium",
-              "label": "Medium",
+              "label": "中",
               "qualityDelta": 2,
               "costDelta": 12,
               "latencyDelta": 0.4
@@ -362,18 +362,18 @@
         },
         {
           "id": "routing",
-          "label": "Routing policy",
+          "label": "路由策略",
           "options": [
             {
               "id": "off",
-              "label": "No routing",
+              "label": "不使用路由",
               "qualityDelta": 0,
               "costDelta": 0,
               "latencyDelta": 0
             },
             {
               "id": "tiered",
-              "label": "Fast for simple, balanced for complex · 70/30 mix (simulated)",
+              "label": "简单任务用快速模型，复杂任务用均衡模型 · 70/30 混合（模拟）",
               "qualityDelta": 2,
               "costDelta": -20,
               "latencyDelta": -0.2
@@ -382,13 +382,13 @@
         }
       ],
       "passScore": 70,
-      "simulationFootnote": "The 70/30 mix, price, latency, and quality improvements are invented teaching data. In a real system, the router and the evaluated mix would need their own test plan."
+      "simulationFootnote": "70/30 混合比例、价格、延迟和质量提升都是虚构的教学数据。在真实系统中，路由器和经评测的混合方案需要各自的测试计划。"
     }
   },
   "lab": {
     "id": "ch02",
-    "title": "Lab 02 · Model Sweep Sandbox",
-    "objective": "Run a local simulated sweep over fictional models and settings, then compare it with the official rightmodel audit-and-sweep workflow.",
+    "title": "实验 02 · 模型扫描沙盒",
+    "objective": "对虚构模型和设置运行本地模拟扫描，然后与官方 rightmodel 的 audit-and-sweep 工作流进行对比。",
     "reference": {
       "source": "cwc",
       "originalTitle": "Picking the Right Model — sweep phase",
@@ -397,83 +397,83 @@
       "license": "Apache-2.0"
     },
     "requirements": [
-      "Python 3.8+ for the local simulation.",
-      "No API key for the simulated sweep.",
-      "The original workflow uses Claude Code with the eval-audit-and-sweep skill and measured model runs; it requires Anthropic API access."
+      "本地模拟需要 Python 3.8+。",
+      "模拟扫描不需要 API 密钥。",
+      "原版工作流在 Claude Code 中使用 eval-audit-and-sweep 技能并运行实测模型；它需要 Anthropic API 访问权限。"
     ],
     "codePath": "sources/cwc-workshops/rightmodel/.claude/skills/eval-audit-and-sweep/references/sweep.md",
     "keyCode": [
       {
-        "label": "What a real sweep measures",
+        "label": "真实扫描测量什么",
         "code": "for model in models:\n  for thinking in settings:\n    for effort in efforts:\n      result = run_eval(tasks, model, thinking, effort)\n      record(pass_rate, cost, latency, failures)",
-        "note": "The game replaces the real model calls with a deterministic simulated sweep so no API cost is incurred."
+        "note": "游戏用确定性的模拟扫描取代真实模型调用，因此不会产生 API 费用。"
       }
     ],
     "modifiableParams": [
-      { "name": "budget", "change": "Lower it below 60 and watch the recommendation change." },
-      { "name": "min_quality", "change": "Raise it to 95 and see why the reasoner wins on quality but not cost." },
-      { "name": "routing_allowed", "change": "Enable the simulated tiered routing option and compare results." }
+      { "name": "budget", "change": "把它降到 60 以下，观察推荐结果的变化。" },
+      { "name": "min_quality", "change": "把它提高到 95，看看为什么推理模型质量胜出、成本却不占优。" },
+      { "name": "routing_allowed", "change": "启用模拟分级路由选项并比较结果。" }
     ],
     "expectedOutput": [
-      "A JSON table of fictional model configurations with quality, cost, and latency.",
-      "The recommended configuration that meets the supplied constraints.",
-      "ok: false if no simulated configuration under the budget clears the quality floor."
+      "一张包含虚构模型配置及质量、成本、延迟的 JSON 表。",
+      "满足所给约束的推荐配置。",
+      "如果预算内没有模拟配置达到质量下限，则 ok: false。"
     ],
     "commonErrors": [
-      { "error": "budget is too low for any profile.", "fix": "Lower min_quality or raise budget; the lab reports 'no configuration meets constraints'." },
-      { "error": "The output is labeled simulated.", "fix": "That label is intentional. It is not a live benchmark or Anthropic pricing." },
-      { "error": "Enabling routing changes the recommendation.", "fix": "Read the route's simulated effects and consider whether the complexity is measurably worth it." }
+      { "error": "budget 对任何配置来说都太低。", "fix": "降低 min_quality 或提高 budget；实验会报告“没有配置满足约束”。" },
+      { "error": "输出被标记为 simulated。", "fix": "这个标记是有意为之。它不是实时基准测试，也不是 Anthropic 定价。" },
+      { "error": "启用路由会改变推荐结果。", "fix": "阅读路由的模拟效果，并思考这种复杂度是否值得。" }
     ],
     "validation": [
-      "Run with defaults and confirm a recommendation is returned with simulated true.",
-      "Set min_quality to 95 and compare the selected profile and cost.",
-      "Set budget to 10 and confirm ok is false with a clear explanation."
+      "使用默认值运行，确认返回了推荐结果且 simulated 为 true。",
+      "把 min_quality 设为 95，比较选中的配置和成本。",
+      "把 budget 设为 10，确认 ok 为 false 并给出清晰解释。"
     ],
     "simulation": {
-      "label": "Local Python simulation · all model data fictional",
-      "description": "labs/ch02/simulate.py runs a deterministic sweep over fictional profiles. It never calls a model API.",
+      "label": "本地 Python 模拟 · 所有模型数据均为虚构",
+      "description": "labs/ch02/simulate.py 对虚构配置执行确定性扫描。它从不调用模型 API。",
       "params": [
-        { "name": "budget", "label": "Budget per 1,000 tasks", "type": "number", "min": 10, "max": 400, "default": 100 },
-        { "name": "min_quality", "label": "Minimum quality (0-100)", "type": "number", "min": 0, "max": 100, "default": 85 },
-        { "name": "max_latency", "label": "Maximum latency (seconds)", "type": "number", "min": 0.5, "max": 10, "step": 0.1, "default": 3 },
-        { "name": "routing_allowed", "label": "Allow simulated routing option", "type": "boolean", "default": false }
+        { "name": "budget", "label": "每 1,000 项任务的预算", "type": "number", "min": 10, "max": 400, "default": 100 },
+        { "name": "min_quality", "label": "最低质量（0-100）", "type": "number", "min": 0, "max": 100, "default": 85 },
+        { "name": "max_latency", "label": "最大延迟（秒）", "type": "number", "min": 0.5, "max": 10, "step": 0.1, "default": 3 },
+        { "name": "routing_allowed", "label": "允许使用模拟路由选项", "type": "boolean", "default": false }
       ]
     },
     "native": {
       "status": "native_claude_only",
-      "title": "Original workflow: eval audit and Claude model sweep",
-      "requires": ["Claude Code", "eval-audit-and-sweep skill", "Anthropic API access", "A real eval suite to sweep"],
-      "command": "Open cwc-workshops/rightmodel in Claude Code and follow the audit-and-sweep skill against your eval.",
-      "boundary": "The original sweep measures real Claude models and inference parameters. It cannot be reproduced with DeepSeek or by the fictional marketplace numbers. This game does not claim the simulated ranking matches any real provider.",
-      "notPortable": ["Claude-specific model and thinking/effort settings", "Live Claude Code skill execution", "Real paid evaluation runs"]
+      "title": "原版工作流：评测审计与 Claude 模型扫描",
+      "requires": ["Claude Code", "eval-audit-and-sweep 技能", "Anthropic API 访问权限", "可供扫描的真实评测套件"],
+      "command": "在 Claude Code 中打开 cwc-workshops/rightmodel，并按照 audit-and-sweep 技能对你的评测进行操作。",
+      "boundary": "原版扫描测量的是真实 Claude 模型和推理参数。它无法用 DeepSeek 或虚构市场的数字复现。本游戏不声称模拟排名与任何真实服务商一致。",
+      "notPortable": ["Claude 特有的模型和 thinking/effort 设置", "实时执行 Claude Code 技能", "真实的付费评测运行"]
     }
   },
   "review": {
-    "title": "Shift Debrief · 02",
+    "title": "阶段复盘 · 02",
     "reflectionPrompts": [
-      "What constraint would you tighten first if the client cut the budget in half?",
-      "What evidence would make you trust a routing policy?"
+      "如果客户把预算削减一半，你会先收紧哪项约束？",
+      "什么样的证据会让你信任一项路由策略？"
     ],
     "knowledgeCheck": [
       {
         "id": "r02-1",
-        "prompt": "A client has a strict budget. What should you compare before choosing a model?",
+        "prompt": "客户有严格的预算。在选择模型之前，你应该比较什么？",
         "options": [
-          { "id": "a", "text": "Quality on your task, cost per task, and latency together against explicit constraints.", "correct": true },
-          { "id": "b", "text": "Only the model's advertised size.", "correct": false },
-          { "id": "c", "text": "Only which model other teams use.", "correct": false }
+          { "id": "a", "text": "把针对你任务的质量、每项任务成本和延迟放在一起，对照明确的约束进行衡量。", "correct": true },
+          { "id": "b", "text": "只看模型宣传的规模。", "correct": false },
+          { "id": "c", "text": "只看其他团队使用哪个模型。", "correct": false }
         ],
-        "explanation": "The choice is a measured tradeoff under constraints, not a brand or size contest."
+        "explanation": "这个选择是在约束条件下的实测权衡，而不是品牌或规模竞赛。"
       },
       {
         "id": "r02-2",
-        "prompt": "Why might model routing be risky?",
+        "prompt": "为什么模型路由可能有风险？",
         "options": [
-          { "id": "a", "text": "A wrong routing decision can send hard cases to a weaker model; the right policy needs its own evaluation.", "correct": true },
-          { "id": "b", "text": "Routing eliminates all cost.", "correct": false },
-          { "id": "c", "text": "Routing removes the need for a system prompt.", "correct": false }
+          { "id": "a", "text": "错误的路由决策可能把困难案例送给较弱的模型；正确的策略需要单独评测。", "correct": true },
+          { "id": "b", "text": "路由能消除所有成本。", "correct": false },
+          { "id": "c", "text": "路由让系统提示词不再必要。", "correct": false }
         ],
-        "explanation": "Routing adds a policy and another failure point. Measure it, and only keep it if the gain is real."
+        "explanation": "路由增加了一项策略和另一个故障点。要测量它，并且只在收益确实存在时才保留。"
       }
     ]
   }

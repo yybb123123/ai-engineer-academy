@@ -19,7 +19,7 @@ def main():
             "simulated": True,
             "ok": False,
             "error": "real_student_data_not_allowed",
-            "message": "This project uses fictional data only. Do not use real child records.",
+            "message": "本项目仅使用虚构数据。请勿使用真实儿童记录。",
         }
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
@@ -43,8 +43,8 @@ def main():
         "failed_gates": failed,
         "data_policy": "fictional_only",
         "notes": [
-            "Synthetic organization and records only.",
-            "No real child data, message send, or model API call is involved.",
+            "仅使用合成的组织与记录。",
+            "不涉及真实儿童数据、消息发送或模型 API 调用。",
         ],
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))

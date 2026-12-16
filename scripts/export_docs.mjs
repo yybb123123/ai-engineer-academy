@@ -16,134 +16,134 @@ const cards = read('curriculum/cards.json');
 const glossary = read('curriculum/glossary.json');
 const sourceMap = Object.fromEntries(sourcesData.sources.map((source) => [source.id, source]));
 
-const sourceMapMd = `# Source Map — AI Engineer Academy
+const sourceMapMd = `# 来源映射 — AI Engineer Academy
 
-> **Independent educational adaptation.** This project is not an official Anthropic training product, and the generated descriptions must not be presented as Anthropic-authored course material.
+> **独立教育改编。** 本项目不是 Anthropic 官方培训产品，生成的说明不得被呈现为 Anthropic 撰写的课程材料。
 
-This file is generated from \`curriculum/sources.json\` and \`curriculum/chapters/*.json\` by \`scripts/export_docs.mjs\`. Every chapter points to a real inspected file in an upstream repository. The game's own scenarios, names, model profiles, numeric examples, and client records are fictional teaching material.
+本文件由 \`scripts/export_docs.mjs\` 根据 \`curriculum/sources.json\` 和 \`curriculum/chapters/*.json\` 生成。每一章都指向上游仓库中一个经过实际检查的真实文件。游戏自身的场景、名称、模型配置、数值示例和客户记录均为虚构教学材料。
 
-## Upstream repositories and licenses
+## 上游仓库与许可证
 
-${sourcesData.sources.map((s) => `- **${s.name}** (\`${s.repo}\`) — [${s.url}](${s.url}) — commit \`${s.commit || 'not pinned'}\` — **${s.license}** — local: \`${s.localPath || 'n/a'}\`${s.licenseNote ? `\n  - License note: ${s.licenseNote}` : ''}${s.boundary ? `\n  - Boundary: ${s.boundary}` : ''}`).join('\n')}
+${sourcesData.sources.map((s) => `- **${s.name}** (\`${s.repo}\`) — [${s.url}](${s.url}) — commit \`${s.commit || '未固定'}\` — **${s.license}** — 本地：\`${s.localPath || '无'}\`${s.licenseNote ? `\n  - 许可证说明：${s.licenseNote}` : ''}${s.boundary ? `\n  - 边界：${s.boundary}` : ''}`).join('\n')}
 
 ${sourcesData.adaptationStatement}
 
-### What is primary and what is supplementary
+### 主要来源与补充来源
 
-- \`cwc-workshops\` is the **primary workshop source** for agent building blocks, evals, model selection, memory/context, multi-agent architecture, tool/MCP patterns, deployment, and the product workflow. Its README states the workshop materials are not maintained by Anthropic and do not accept contributions.
-- \`courses\` supplements beginner API fundamentals (Chapter 00) and tool use / prompt evaluation lessons. Its license is **CC-BY-NC-4.0**; treat this adaptation as non-commercial educational material.
-- \`agent-sdk-workshop\` supplies supplementary agent-loop, tool, subagent, and memory examples. Its primitives are Claude Agent SDK-specific and are **not** reimplemented on DeepSeek.
-- \`claude-cookbooks\` supplies supplementary orchestrator/worker, security-review, and human-in-the-loop patterns. The original security-review notebook is a Managed Agents workflow.
-- \`agent_skills\` (Jane Street) supplies the Socratic tutoring method: 0–5 skill levels, short diagnostics, one main question at a time, earned progress, and spaced review.
-- \`Game-Anything\` supplies the lightweight plain-ESM game stack conventions, local-serve mindset, Game-Anything manifest/CLI study, and Playwright verification approach. No Game-Anything game or art asset was copied.
+- \`cwc-workshops\` 是 Agent 构建模块、评测、模型选择、记忆/上下文、多 Agent 架构、工具/MCP 模式、部署和产品工作流方面的**主要工作坊来源**。其 README 说明这些工作坊材料不由 Anthropic 维护，也不接受贡献。
+- \`courses\` 补充初学者 API 基础（第 00 章）以及工具使用/提示词评测课程。其许可证为 **CC-BY-NC-4.0**；请将本改编视为非商业性教育材料。
+- \`agent-sdk-workshop\` 提供补充的 Agent 循环、工具、子 Agent 和记忆示例。其原语是 Claude Agent SDK 特有的，**不会**在 DeepSeek 上重新实现。
+- \`claude-cookbooks\` 提供补充的编排器/工作者、安全审查和人工参与（human-in-the-loop）模式。原始安全审查 notebook 是一个 Managed Agents 工作流。
+- \`agent_skills\`（Jane Street）提供苏格拉底式辅导方法：0–5 级技能、简短诊断、一次一个主问题、凭表现获得的进度，以及间隔复习。
+- \`Game-Anything\` 提供轻量纯 ESM 游戏技术栈约定、本地服务理念、Game-Anything manifest/CLI 研究，以及 Playwright 验证方法。未复制任何 Game-Anything 游戏或美术资源。
 
-## Chapter-by-chapter traceability
+## 逐章来源追溯
 
 ${chapters.map((c) => {
   const refs = c.provenance.refs.map((ref) => {
     const source = sourceMap[ref.source] || {};
     return `  - **${source.name || ref.source} — ${ref.officialTitle}**  
-    Path: \`${ref.path}\`  
-    Original: [GitHub](${ref.url})  
-    Used points: ${ref.points.join('; ')}  
-    Official content: ${ref.official}  
-    Game adaptation: ${ref.adaptation}  
-    Added teaching supplement: ${ref.supplement}`;
+    路径：\`${ref.path}\`  
+    原始来源：[GitHub](${ref.url})  
+    使用要点：${ref.points.join('；')}  
+    官方内容：${ref.official}  
+    游戏改编：${ref.adaptation}  
+    新增教学补充：${ref.supplement}`;
   }).join('\n');
   return `### ${c.number} · ${c.title}
 
-- Mechanism: ${c.mechanism}
-- Client (fictional): ${c.client}
-- Summary: ${c.provenance.summary}
-- Source references:
+- 机制：${c.mechanism}
+- 客户（虚构）：${c.client}
+- 摘要：${c.provenance.summary}
+- 来源引用：
 ${refs}`;
 }).join('\n\n')}
 
-## Laboratory source mapping and native boundaries
+## 实验来源映射与原生边界
 
-| Ch | Lab / reference path | Native requirement | DeepSeek boundary |
+| 章 | 实验 / 参考路径 | 原生要求 | DeepSeek 边界 |
 |---|---|---|---|
 ${chapters.map((c) => `| ${c.id} | \`${c.lab.reference.path}\` | ${c.lab.native.requires.join(', ').replace(/\|/g, '/')} | ${c.lab.native.boundary.replace(/\|/g, '/')} |`).join('\n')}
 
-The runnable simulated labs are under \`labs/chXX/simulate.py\`. They are local Python scripts and are clearly labeled \`simulated: true\`. The original Anthropic experiments are not executed by this app. Native Claude experiments require their own Anthropic environment; DeepSeek is never presented as a replacement for Claude Agent SDK or Managed Agents.
+可运行的模拟实验位于 \`labs/chXX/simulate.py\`。它们是本地 Python 脚本，并明确标注 \`simulated: true\`。本应用不会执行原始 Anthropic 实验。原生 Claude 实验需要其自身的 Anthropic 环境；DeepSeek 绝不会被呈现为 Claude Agent SDK 或 Managed Agents 的替代品。
 
-## Game-Anything verification note
+## Game-Anything 验证说明
 
-The local Game-Anything checkout was inspected at commit \`5583153eb942ab2e9d895acaa24a727dfe5f70c8\` (MIT). This project deliberately keeps its own Node server because the learning app needs \`/api/lab/run\`, \`/api/status\`, and the optional DeepSeek tutor proxy. The Game-Anything CLI's \`ga serve\` and browser harness are built around a frozen Game-Anything game folder and do not mount this app's server APIs. \`ga doctor\` also reports local package, bundled browser, and host-skill checks that are not installed here (see \`tests/evidence/ga-doctor.log\`). We therefore use a real Playwright/Chrome browser suite with Open Graph-style flow coverage and evidence files, not a claim that \`ga validate\` passed.
+本地 Game-Anything 检出已在 commit \`5583153eb942ab2e9d895acaa24a727dfe5f70c8\`（MIT）上检查过。本项目刻意保留自己的 Node 服务器，因为学习应用需要 \`/api/lab/run\`、\`/api/status\` 以及可选的 DeepSeek 导师代理。Game-Anything CLI 的 \`ga serve\` 和浏览器测试装置围绕一个冻结的 Game-Anything 游戏文件夹构建，不会挂载本应用的服务器 API。\`ga doctor\` 还会报告本地软件包、内置浏览器和宿主技能检查，而本环境并未安装这些内容（见 \`tests/evidence/ga-doctor.log\`）。因此我们使用真实的 Playwright/Chrome 浏览器测试套件，覆盖 Open Graph 风格的流程并保留证据文件，而不是声称 \`ga validate\` 已通过。
 
-## Attribution and license files
+## 署名与许可证文件
 
-Upstream license texts are copied under \`licenses/\`. See \`THIRD_PARTY_NOTICES.md\` and the Sources screen in the game. This project does not use real children's information; every school, student, parent, staff member, model, benchmark, price, latency, and quality number in the game is fictional teaching data unless clearly described as an official source.
+上游许可证文本已复制到 \`licenses/\` 下。参见 \`THIRD_PARTY_NOTICES.md\` 以及游戏中的“来源”界面。本项目不使用真实的儿童信息；游戏中的每个学校、学生、家长、教职员工、模型、基准、价格、延迟和质量数字都是虚构教学数据，除非明确描述为官方来源。
 `;
 
-const curriculumMd = `# Curriculum — AI Engineer Academy
+const curriculumMd = `# 课程 — AI Engineer Academy
 
-**From Apprentice to AI Engineer.** This is a local, comic-card engineering simulator built around six mandatory stages per chapter: Story → Learn → Practice → Challenge → Lab → Review.
+**从学徒到 AI 工程师。** 这是一个本地漫画卡牌式工程模拟器，每章围绕六个必学阶段构建：剧情 → 学习 → 练习 → 挑战 → 实验 → 复盘。
 
-## At a glance
+## 概览
 
-| # | Chapter | Mechanism | Practice → Challenge | Main skills |
+| # | 章节 | 机制 | 练习 → 挑战 | 主要技能 |
 |---|---|---|---|---|
 ${chapters.map((c) => `| ${c.number} | ${c.title} | ${c.mechanism} | ${c.practice.type} → ${c.challenge.type} | ${c.skills.join(', ')} |`).join('\n')}
 
-## Learning loop used in every chapter
+## 各章通用的学习闭环
 
-1. **Story** — a fictional client, a concrete failure, and a mission brief. Dialogue and illustration are separated in layout; dialogue never overlays a face.
-2. **Learn** — a concept-card deck from the Technical Glossary, one interactive demonstration, a deliberately wrong/right comparison, and key takeaways. Terms are explained in English with Chinese support.
-3. **Practice** — guided work on the story's domain with a new exercise, explicit steps, immediate feedback, repeat attempts, and four progressive hints.
-4. **Challenge** — an independent task with a different scenario and data set; the player must transfer the concept. Multiple reasonable designs are accepted where the data permits (for example optional session memory or email confirmation in card assembly).
-5. **Lab** — a real local Python simulation with editable parameters, actual JSON output, expected results, common errors, validation criteria, source path, and a labeled Native Claude experiment with its own requirements.
-6. **Review** — a one-question-at-a-time knowledge check from the chapter's evidence, a skill-map update, blind-spot summary, and spaced review scheduling.
+1. **剧情** — 一个虚构客户、一次具体失败和一份任务简介。对话与插画在布局上分离；对话永远不会覆盖角色面部。
+2. **学习** — 来自技术术语表的概念卡牌组、一个交互式演示、一组刻意设置的错误/正确对照，以及关键要点。术语保留英文，并可中英对照。
+3. **练习** — 围绕剧情领域进行引导式练习，包含一道新题、明确的步骤、即时反馈、可重复尝试，以及四级渐进提示。
+4. **挑战** — 一道采用不同场景和数据集的独立任务；学习者必须迁移运用概念。在数据允许的情况下，接受多种合理设计（例如卡牌组装中可选的会话记忆或邮件确认）。
+5. **实验** — 一个真实的本地 Python 模拟，包含可编辑参数、实际 JSON 输出、预期结果、常见错误、验证标准、来源路径，以及一个标注为原生 Claude 的实验（需满足其自身要求）。
+6. **复盘** — 基于本章证据的一次一题知识检查、技能图谱更新、盲点总结，以及间隔复习安排。
 
-## The ten chapters
+## 十个章节
 
 ${chapters.map((c) => `### ${c.number} · ${c.title} — ${c.subtitle}
 
-**Client:** ${c.client}  
-**Mechanism:** ${c.mechanism} — ${c.mechanismBlurb}  
-**Practice:** ${c.practice.title} (\`${c.practice.type}\`)  
-**Challenge:** ${c.challenge.title} (\`${c.challenge.type}\`)  
-**Lab:** ${c.lab.title} — \`labs/${c.id}/simulate.py\`
+**客户：** ${c.client}  
+**机制：** ${c.mechanism} — ${c.mechanismBlurb}  
+**练习：** ${c.practice.title} (\`${c.practice.type}\`)  
+**挑战：** ${c.challenge.title} (\`${c.challenge.type}\`)  
+**实验：** ${c.lab.title} — \`labs/${c.id}/simulate.py\`
 
-**Objectives**
+**目标**
 ${c.objectives.map((o) => `- ${o}`).join('\n')}
 
-**Learn concepts**
+**学习概念**
 ${c.learn.conceptIds.map((term) => `- \`${term}\``).join('\n')}
 
-**Source summary:** ${c.provenance.summary}
+**来源摘要：** ${c.provenance.summary}
 
-**Review check:** ${c.review.knowledgeCheck.length} questions; reflection prompts: ${c.review.reflectionPrompts.length}.
+**复盘检查：** ${c.review.knowledgeCheck.length} 道题；反思提示：${c.review.reflectionPrompts.length} 道。
 `).join('\n')}
 
-## Skills and mastery
+## 技能与掌握度
 
-The game tracks 11 skill families: LLM fundamentals, API/prompting, agent loops, model selection, tools/MCP, context/memory, evaluation, multi-agent design, security, product lifecycle, and systems integration. Each starts at Level 0 and can rise to Level 5.
+游戏追踪 11 个技能族：LLM 基础、API/提示词工程、Agent 循环、模型选择、工具/MCP、上下文/记忆、评测、多 Agent 设计、安全、产品生命周期和系统集成。每个技能族从 0 级开始，最高可升至 5 级。
 
-- Level 1 is introduced by learning/diagnostic evidence.
-- Level 2 needs a passing practice check (≥70).
-- Level 3 needs a strong practice check (≥80, at most one hint) and a passing challenge (≥70).
-- Level 4 needs two independent checks (zero hints, ≥80) in different stages, including a challenge or lab.
-- Level 5 needs three independent checks (zero hints, ≥90) in different stages, including a review and a challenge/lab.
-- A failed review (<60) lowers the level by one and schedules an earlier review.
+- 1 级需要学习或诊断证据。
+- 2 级需要通过练习检查（≥70）。
+- 3 级需要高分通过练习检查（≥80，最多使用一次提示），并通过挑战（≥70）。
+- 4 级需要在不同阶段完成两项独立检查（零提示，≥80），其中至少一项是挑战或实验。
+- 5 级需要在不同阶段完成三项独立检查（零提示，≥90），其中至少包含一次复盘和一次挑战/实验。
+- 复盘失败（<60）会使等级降低一级，并安排提前复习。
 
-One multiple-choice answer or one hint-assisted click never grants mastery. Hints are recorded; using them reduces the independence evidence. Spaced reviews are scheduled at 1, 3, or 7 days depending on review performance.
+仅凭一次多选题作答或一次使用提示的点击，永远不会获得掌握度。提示会被记录；使用提示会减少独立性证据。间隔复习根据复盘表现安排在 1、3 或 7 天后。
 
-## Technical card library
+## 技术卡牌库
 
-${cards.cards.length} cards across ${cards.categories.length} categories: ${cards.categories.map((c) => c.label).join(', ')}. Every card includes a name, Chinese label, illustration/icon, technical definition, function, input, output, limitations, cost/complexity, and usage example.
+${cards.cards.length} 张卡牌，分为 ${cards.categories.length} 个类别：${cards.categories.map((c) => c.label).join('、')}。每张卡牌包含名称、中文标签、插画/图标、技术定义、功能、输入、输出、局限、成本 / 复杂度，以及使用示例。
 
-## Glossary and language rules
+## 术语表与语言规则
 
-${glossary.terms.length} technical terms live in \`curriculum/glossary.json\`. Ordinary interface controls are English (\`Start\`, \`Continue\`, \`Practice\`, \`Challenge\`, \`Lab\`, \`Review\`, \`Run\`, \`Next\`, \`Back\`, \`Submit\`, \`Hint\`). Technical terms first appear with English and Chinese support, and teaching explanations are mainly Chinese with English technical terms preserved.
+游戏在 \`curriculum/glossary.json\` 中收录了 ${glossary.terms.length} 个技术术语。界面与普通控件使用中文（例如 \`开始\`、\`继续学习\`、\`练习\`、\`挑战\`、\`实验\`、\`复盘\`、\`运行\`、\`下一步\`、\`返回\`、\`提交\`、\`提示\`）。技术术语保留英文，并可中英对照；教学说明以中文为主，同时保留英文技术术语。
 
-## Data-driven structure
+## 数据驱动结构
 
-- Chapter content: \`curriculum/chapters/chXX.json\` (the actual files are in \`curriculum/chapters/\`).
-- Cards, glossary, diagnostic, tutorial, sources: \`curriculum/*.json\`.
-- Simulation labs: \`labs/chXX/simulate.py\`, registered in \`labs/manifest.json\`.
-- Settings and progress logic: \`public/js/progress.js\` (pure rules), \`public/js/app.js\` (local persistence).
-- Native Claude and DeepSeek boundaries: chapter lab metadata plus \`server/server.mjs\`.
+- 章节内容：\`curriculum/chapters/chXX.json\`（实际文件位于 \`curriculum/chapters/\`）。
+- 卡牌、术语表、诊断、教程、来源：\`curriculum/*.json\`。
+- 模拟实验：\`labs/chXX/simulate.py\`，登记在 \`labs/manifest.json\`。
+- 设置与进度逻辑：\`public/js/progress.js\`（纯规则）、\`public/js/app.js\`（本地持久化）。
+- 原生 Claude 与 DeepSeek 的边界：章节实验元数据以及 \`server/server.mjs\`。
 `;
 
 fs.writeFileSync(path.join(ROOT, 'SOURCE_MAP.md'), sourceMapMd);

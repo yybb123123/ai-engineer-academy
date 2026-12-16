@@ -9,6 +9,7 @@ import { renderHomeView, renderCardsView, renderGlossaryView, renderSourcesView,
 import { renderOnboardingView } from './onboarding.js';
 import { renderMissionView } from './mission.js';
 import { buildStageMeta } from './mission-meta.js';
+import { cardCategoryLabel } from './activity-helpers.js';
 
 let APP = null;
 
@@ -22,7 +23,7 @@ const DATA_FILES = {
 
 async function fetchJson(url) {
   const response = await fetch(url, { cache: 'no-store' });
-  if (!response.ok) throw new Error(`Could not load ${url} (HTTP ${response.status}).`);
+  if (!response.ok) throw new Error(`无法加载 ${url}（HTTP ${response.status}）。`);
   return response.json();
 }
 
@@ -32,12 +33,12 @@ function loadStoredProgress() {
     if (!raw) return { progress: createProgress(), warning: null };
     return { progress: normalizeProgress(JSON.parse(raw)), warning: null };
   } catch (error) {
-    return { progress: createProgress(), warning: 'Saved progress could not be read. Started a new local profile.' };
+    return { progress: createProgress(), warning: '无法读取已保存的进度，已新建本地档案。' };
   }
 }
 
 function modeLabel(mode) {
-  return mode === 'deepseek' ? 'DeepSeek Mode' : mode === 'native_claude' ? 'Native Claude Mode' : 'Simulation Mode';
+  return mode === 'deepseek' ? 'DeepSeek 模式' : mode === 'native_claude' ? '原生 Claude 模式' : '模拟模式';
 }
 
 function modeClass(mode) {
@@ -49,7 +50,7 @@ function saveProgress(ctx) {
     ctx.progress.updatedAt = Date.now();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(ctx.progress));
   } catch (error) {
-    toast('Could not save progress in localStorage. Export a backup from Settings.', 'bad');
+    toast('无法在 localStorage 中保存进度。请前往设置导出备份。', 'bad');
   }
 }
 
@@ -74,22 +75,22 @@ function parseRoute() {
 function topbar(ctx, route) {
   const active = route.page;
   const nav = [
-    ['#/', 'Home', 'home'],
-    ['#/cards', 'Cards', 'cards'],
-    ['#/glossary', 'Glossary', 'glossary'],
-    ['#/sources', 'Sources', 'sources'],
-    ['#/portfolio', 'Portfolio', 'portfolio'],
-    ['#/settings', 'Settings', 'settings']
+    ['#/', '首页', 'home'],
+    ['#/cards', '卡牌', 'cards'],
+    ['#/glossary', '术语表', 'glossary'],
+    ['#/sources', '来源', 'sources'],
+    ['#/portfolio', '作品集', 'portfolio'],
+    ['#/settings', '设置', 'settings']
   ];
   return `<header class="topbar">
-    <a class="brand" href="#/" aria-label="AI Engineer Academy home">
+    <a class="brand" href="#/" aria-label="AI Engineer Academy 首页">
       ${logoMark()}
-      <span class="brand-text"><strong>AI Engineer <em>Academy</em></strong><small>From Apprentice to AI Engineer</small></span>
+      <span class="brand-text"><strong>AI Engineer <em>Academy</em></strong><small>从学徒到 AI 工程师</small></span>
     </a>
-    <nav class="main-nav" aria-label="Global navigation">
+    <nav class="main-nav" aria-label="全局导航">
       ${nav.map(([href, label, id]) => `<a class="nav-link ${active === id ? 'is-active' : ''}" href="${href}" ${active === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
     </nav>
-    <a class="mode-badge ${modeClass(ctx.progress.settings.mode)}" href="#/settings" data-testid="mode-badge" title="Open settings to switch mode">${escapeHtml(modeLabel(ctx.progress.settings.mode))}</a>
+    <a class="mode-badge ${modeClass(ctx.progress.settings.mode)}" href="#/settings" data-testid="mode-badge" title="打开设置以切换模式">${escapeHtml(modeLabel(ctx.progress.settings.mode))}</a>
   </header>`;
 }
 
@@ -128,12 +129,12 @@ function render() {
     const content = mount.querySelector('#stage-content');
     if (content) content.scrollTop = 0;
   } else {
-    mount.innerHTML = `<div class="locked-page"><div class="kicker">404</div><h1>This page is not in the studio.</h1><p>The link may be wrong or the chapter route may be malformed.</p><div class="action-row"><a class="btn btn-primary" href="#/">Back Home</a><a class="btn btn-quiet" href="#/onboarding">Onboarding</a></div></div>`;
+    mount.innerHTML = `<div class="locked-page"><div class="kicker">404</div><h1>此页面不在工作室中。</h1><p>链接可能有误，或章节路由格式不正确。</p><div class="action-row"><a class="btn btn-primary" href="#/">返回首页</a><a class="btn btn-quiet" href="#/onboarding">新手引导</a></div></div>`;
   }
   if (route.page !== 'chapter') window.scrollTo({ top: 0, behavior: 'auto' });
   document.title = route.page === 'chapter' && ctx.chaptersById[route.chapterId]
     ? `${ctx.chaptersById[route.chapterId].title} · AI Engineer Academy`
-    : 'AI Engineer Academy — From Apprentice to AI Engineer';
+    : 'AI Engineer Academy — 从学徒到 AI 工程师';
 }
 
 function sourceModal(chapterId) {
@@ -144,34 +145,34 @@ function sourceModal(chapterId) {
   const refs = chapter.provenance?.refs || [];
   const body = `<div class="modal-rich source-modal">
     <p class="lead-copy">${escapeHtml(chapter.provenance?.summary || '')}</p>
-    <div class="callout-neutral compact">Independent educational adaptation. It is not presented as an official Anthropic training product.</div>
+    <div class="callout-neutral compact">独立教育改编作品，并非 Anthropic 官方培训产品。</div>
     ${refs.map((ref) => {
       const source = sourceMap[ref.source] || {};
       return `<article class="source-ref-card">
-        <div class="source-ref-head"><div><div class="kicker">${escapeHtml(source.repo || ref.source)} · OFFICIAL SOURCE</div><h3>${escapeHtml(ref.officialTitle)}</h3></div><span class="license-tag">${escapeHtml(source.license || ref.license || 'see source')}</span></div>
-        <div class="source-path"><code>${escapeHtml(ref.path)}</code><a class="btn btn-quiet btn-small" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">Open original on GitHub ↗</a></div>
+        <div class="source-ref-head"><div><div class="kicker">${escapeHtml(source.repo || ref.source)} · 官方来源</div><h3>${escapeHtml(ref.officialTitle)}</h3></div><span class="license-tag">${escapeHtml(source.license || ref.license || '见来源')}</span></div>
+        <div class="source-path"><code>${escapeHtml(ref.path)}</code><a class="btn btn-quiet btn-small" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">在 GitHub 打开原文 ↗</a></div>
         <dl class="source-detail-list">
-          <div><dt>Used knowledge points</dt><dd>${escapeHtml((ref.points || []).join(' · '))}</dd></div>
-          <div><dt>What is official</dt><dd>${escapeHtml(ref.official || '')}</dd></div>
-          <div><dt>What the game adapted</dt><dd>${escapeHtml(ref.adaptation || '')}</dd></div>
-          <div><dt>What we added</dt><dd>${escapeHtml(ref.supplement || '')}</dd></div>
+          <div><dt>使用的知识点</dt><dd>${escapeHtml((ref.points || []).join(' · '))}</dd></div>
+          <div><dt>官方内容</dt><dd>${escapeHtml(ref.official || '')}</dd></div>
+          <div><dt>游戏改编内容</dt><dd>${escapeHtml(ref.adaptation || '')}</dd></div>
+          <div><dt>我们补充的内容</dt><dd>${escapeHtml(ref.supplement || '')}</dd></div>
         </dl>
       </article>`;
     }).join('')}
-    <p class="microcopy">License and attribution notes are also listed on the Sources page. Official workshop material is not maintained by Anthropic and is not a certification.</p>
+    <p class="microcopy">许可证与署名说明也列在来源页面。官方工作坊材料不由 Anthropic 维护，也不构成认证。</p>
   </div>`;
-  openModal({ title: `Sources · ${chapter.title}`, wide: true, testId: 'sources-modal', body });
+  openModal({ title: `来源 · ${chapter.title}`, wide: true, testId: 'sources-modal', body });
 }
 
 function cardDetailModal(cardId) {
   const card = APP.cardsById[cardId];
   if (!card) return;
   openModal({
-    title: `${card.name} · ${card.zh}`,
+    title: `${card.zh} · ${card.name}`,
     testId: 'card-modal',
     body: `<div class="modal-rich card-modal">
-      <div class="card-modal-head"><div class="card-art">${iconFor(card.icon)}</div><div><span class="kicker">${escapeHtml(card.category)}</span><p>${escapeHtml(card.definition)}</p></div></div>
-      <dl class="card-fields"><div><dt>Function</dt><dd>${escapeHtml(card.function)}</dd></div><div><dt>Input</dt><dd>${escapeHtml(card.input)}</dd></div><div><dt>Output</dt><dd>${escapeHtml(card.output)}</dd></div><div><dt>Limitations</dt><dd>${escapeHtml(card.limitations)}</dd></div><div><dt>Cost / Complexity</dt><dd>${escapeHtml(card.cost)}</dd></div><div><dt>Usage Example</dt><dd>${escapeHtml(card.example)}</dd></div></dl>
+      <div class="card-modal-head"><div class="card-art">${iconFor(card.icon)}</div><div><span class="kicker">${escapeHtml(cardCategoryLabel(card.category))}</span><p>${escapeHtml(card.definition)}</p></div></div>
+      <dl class="card-fields"><div><dt>功能</dt><dd>${escapeHtml(card.function)}</dd></div><div><dt>输入</dt><dd>${escapeHtml(card.input)}</dd></div><div><dt>输出</dt><dd>${escapeHtml(card.output)}</dd></div><div><dt>局限</dt><dd>${escapeHtml(card.limitations)}</dd></div><div><dt>成本 / 复杂度</dt><dd>${escapeHtml(card.cost)}</dd></div><div><dt>使用示例</dt><dd>${escapeHtml(card.example)}</dd></div></dl>
     </div>`
   });
 }
@@ -191,25 +192,25 @@ function openTutor(chapterId, stage) {
   const deepseekAvailable = Boolean(ctx.status.modes?.deepseek);
   const opener = localTutorQuestion(chapter, stage, concept);
   const body = `<div class="tutor-dialog">
-    <div class="tutor-mode-line"><span class="mode-badge ${modeClass(mode)}">${escapeHtml(modeLabel(mode))}</span><span>One main question at a time. AI Tutor never replaces running the lab.</span></div>
+    <div class="tutor-mode-line"><span class="mode-badge ${modeClass(mode)}">${escapeHtml(modeLabel(mode))}</span><span>一次只问一个主要问题。AI 导师不能替代亲自运行实验。</span></div>
     <div class="tutor-log" data-tutor-log aria-live="polite"></div>
-    <label class="field"><span>Your message to the tutor</span><textarea rows="3" data-tutor-input data-testid="tutor-input" placeholder="Describe what you tried or what you find confusing…"></textarea></label>
+    <label class="field"><span>给导师的消息</span><textarea rows="3" data-tutor-input data-testid="tutor-input" placeholder="描述你尝试过什么，或哪里让你困惑……"></textarea></label>
     <div class="tutor-local-row">
-      <button class="btn btn-primary" type="button" data-tutor-local data-testid="tutor-ask-simulation">Ask Simulation Tutor</button>
-      <span class="microcopy">Offline script · no API call.</span>
+      <button class="btn btn-primary" type="button" data-tutor-local data-testid="tutor-ask-simulation">询问模拟导师</button>
+      <span class="microcopy">离线脚本 · 不调用 API。</span>
     </div>
     <div class="tutor-deepseek-box ${mode === 'deepseek' ? '' : 'is-hidden'}">
-      <div class="section-kicker">DeepSeek Mode · optional paid API</div>
+      <div class="section-kicker">DeepSeek 模式 · 可选付费 API</div>
       ${deepseekAvailable
-        ? `<label class="option-row tutor-consent"><input type="checkbox" data-tutor-consent data-testid="tutor-consent"><span>I understand this sends my message to DeepSeek's API through the local server and may use paid tokens.</span></label>
-           <button class="btn btn-dark" type="button" data-tutor-deepseek data-testid="tutor-ask-deepseek" disabled>Ask DeepSeek (one request)</button>`
-        : `<div class="callout-warn compact">DEEPSEEK_API_KEY is not configured in the local server. Add it to .env and restart the server before using DeepSeek Mode.</div>`}
+        ? `<label class="option-row tutor-consent"><input type="checkbox" data-tutor-consent data-testid="tutor-consent"><span>我了解这会通过本地服务器把我的消息发送到 DeepSeek 的 API，并可能消耗付费 Token。</span></label>
+           <button class="btn btn-dark" type="button" data-tutor-deepseek data-testid="tutor-ask-deepseek" disabled>询问 DeepSeek（单次请求）</button>`
+        : `<div class="callout-warn compact">本地服务器未配置 DEEPSEEK_API_KEY。请将其添加到 .env 并重启服务器，再使用 DeepSeek 模式。</div>`}
     </div>
-    ${mode === 'native_claude' ? '<div class="callout-neutral compact">Native Claude Mode: this app does not proxy Anthropic. Use the original labs outside the game. Local Socratic guidance remains available.</div>' : ''}
-    <p class="microcopy">DeepSeek cannot replace Claude Agent SDK or Claude Managed Agents. Those original labs keep their own requirements and are not executed here.</p>
+    ${mode === 'native_claude' ? '<div class="callout-neutral compact">原生 Claude 模式：本应用不代理 Anthropic。请在游戏之外使用原始实验。本地苏格拉底式引导仍然可用。</div>' : ''}
+    <p class="microcopy">DeepSeek 无法替代 Claude Agent SDK 或 Claude Managed Agents。这些原始实验保留各自的要求，不在此应用中执行。</p>
   </div>`;
   openModal({
-    title: `AI Tutor · ${chapter.title}`,
+    title: `AI 导师 · ${chapter.title}`,
     wide: true,
     testId: 'tutor-modal',
     body,
@@ -224,7 +225,7 @@ function openTutor(chapterId, stage) {
       const add = (role, text, badge = '') => {
         const el = document.createElement('div');
         el.className = `tutor-message ${role}`;
-        el.innerHTML = `<span class="tutor-role">${escapeHtml(badge || (role === 'user' ? 'YOU' : role === 'system' ? 'SYSTEM' : 'SIMULATION TUTOR'))}</span><p>${escapeHtml(text)}</p>`;
+        el.innerHTML = `<span class="tutor-role">${escapeHtml(badge || (role === 'user' ? '你' : role === 'system' ? '系统' : '模拟导师'))}</span><p>${escapeHtml(text)}</p>`;
         log.appendChild(el);
         log.scrollTop = log.scrollHeight;
       };
@@ -232,11 +233,11 @@ function openTutor(chapterId, stage) {
       localButton.addEventListener('click', () => {
         const message = input.value.trim();
         if (!message) {
-          add('system', 'Write a short message first — for example what you tried or where you are stuck.');
+          add('system', '请先写一条简短消息——例如你尝试过什么，或卡在哪里。');
           return;
         }
         turn += 1;
-        add('user', message, 'YOU');
+        add('user', message, '你');
         add('tutor', localTutorQuestion(chapter, stage, concept, message, turn));
         input.value = '';
       });
@@ -245,14 +246,14 @@ function openTutor(chapterId, stage) {
         deepseekButton.addEventListener('click', async () => {
           const message = input.value.trim();
           if (!message) {
-            add('system', 'Write a short message first. The tutor will not send an empty request.');
+            add('system', '请先写一条简短消息。导师不会发送空请求。');
             return;
           }
           if (!consent.checked) return;
           busy = true;
           deepseekButton.disabled = true;
-          add('user', message, 'YOU');
-          add('system', 'Sending one request to DeepSeek through the local server. Waiting for a response…', 'DEEPSEEK');
+          add('user', message, '你');
+          add('system', '正在通过本地服务器向 DeepSeek 发送一次请求。等待响应……', 'DEEPSEEK');
           try {
             const response = await fetch('/api/tutor', {
               method: 'POST',
@@ -260,12 +261,12 @@ function openTutor(chapterId, stage) {
               body: JSON.stringify({ mode: 'deepseek', intent: 'tutor', message, context })
             });
             let data;
-            try { data = await response.json(); } catch { throw new Error('The server returned non-JSON.'); }
+            try { data = await response.json(); } catch { throw new Error('服务器返回的内容不是 JSON。'); }
             if (!response.ok || !data.ok) throw new Error(data.message || data.error || `HTTP ${response.status}`);
-            add('tutor', data.text, `DEEPSEEK · LIVE API${data.model ? ' · ' + data.model : ''}`);
+            add('tutor', data.text, `DEEPSEEK · 实时 API${data.model ? ' · ' + data.model : ''}`);
             input.value = '';
           } catch (error) {
-            add('system', `DeepSeek request failed: ${error.message}. No answer was invented. Simulation Tutor is still available.`, 'DEEPSEEK');
+            add('system', `DeepSeek 请求失败：${error.message}。没有编造答案。模拟导师仍然可用。`, 'DEEPSEEK');
           } finally {
             busy = false;
             if (consent && deepseekButton) deepseekButton.disabled = !consent.checked;
@@ -281,10 +282,10 @@ function localTutorQuestion(chapter, stage, concept, message = '', turn = 0) {
   if (!message) {
     const intros = {
       story: `先别急着设计方案。当前客户描述的失败现象里，你认为哪一条事实最适合拿来当作问题的起点？`,
-      learn: `先看 ${focus}：在进入 Practice 之前，你认为它最关键的限制是什么？`,
-      practice: `从 Practice 的第一步开始：在动手前，你认为哪一个输入或约束最容易被忽略？`,
-      challenge: `Challenge 是一个新场景。先问自己：它和 Practice 的哪一个假设不同？`,
-      lab: `先不要改参数。这次 Lab 里，哪一条验证标准最能证明模拟真的按预期工作？`,
+      learn: `先看 ${focus}：在进入练习之前，你认为它最关键的限制是什么？`,
+      practice: `从练习的第一步开始：在动手前，你认为哪一个输入或约束最容易被忽略？`,
+      challenge: `挑战是一个新场景。先问自己：它和练习的哪一个假设不同？`,
+      lab: `先不要改参数。这次实验里，哪一条验证标准最能证明模拟真的按预期工作？`,
       review: `回看这章：你现在能用例子解释 ${focus}，还是只能重复术语？`
     };
     return intros[stage] || `先看 ${focus}：你认为哪一个可观察的结果能证明你理解了它？`;
@@ -347,7 +348,7 @@ function completeLabStage(chapter, { params, response }) {
     result: response.result,
     executedAt: response.executedAt,
     simulated: true,
-    summary: `Local simulation completed: ${chapter.lab.title}.`
+    summary: `本地模拟已完成：${chapter.lab.title}。`
   };
   applyOutcome(ctx.progress, {
     chapterId: chapter.id,
@@ -358,7 +359,7 @@ function completeLabStage(chapter, { params, response }) {
     attempts: 1,
     passed: true,
     artifact,
-    summary: `Ran the local simulation: ${chapter.lab.title}.`
+    summary: `已运行本地模拟：${chapter.lab.title}。`
   }, Date.now());
   ctx.ui.replay = null;
   ctx.save();
@@ -394,14 +395,14 @@ function completeReviewStage(chapter, { score, correct, total, answers }) {
     correct,
     total,
     answers,
-    summary: `Knowledge check ${correct}/${total} (${score}%).`,
+    summary: `知识检查 ${correct}/${total}（${score}%）。`,
     createdAt: now
   };
   markStageComplete(ctx.progress, chapter.id, 'review', {
     score,
     hintLevel,
     attempts: 1,
-    summary: `Knowledge check ${correct}/${total} (${score}%).`
+    summary: `知识检查 ${correct}/${total}（${score}%）。`
   }, now);
   ctx.ui.replay = null;
   ctx.save();
@@ -427,9 +428,9 @@ function downloadPythonPrototype() {
     })
     .then((text) => {
       downloadText('afterschool_ai_os_simulation.py', text, 'text/x-python;charset=utf-8');
-      toast('Downloaded the local Python simulation prototype.');
+      toast('已下载本地 Python 模拟原型。');
     })
-    .catch((error) => toast(`Could not download the Python prototype: ${error.message}`, 'bad'));
+    .catch((error) => toast(`无法下载 Python 原型：${error.message}`, 'bad'));
 }
 
 async function refreshStatus() {
@@ -440,9 +441,9 @@ async function refreshStatus() {
     const data = await response.json();
     ctx.status = data;
     render();
-    toast(`Server status refreshed: DeepSeek ${data.modes?.deepseek ? 'configured' : 'not configured'}.`);
+    toast(`服务器状态已刷新：DeepSeek ${data.modes?.deepseek ? '已配置' : '未配置'}。`);
   } catch (error) {
-    toast(`Could not read server status: ${error.message}`, 'bad');
+    toast(`无法读取服务器状态：${error.message}`, 'bad');
   }
 }
 
@@ -450,17 +451,17 @@ function setMode(mode) {
   const ctx = APP;
   if (!['simulation', 'deepseek', 'native_claude'].includes(mode)) return;
   if (mode === 'deepseek' && !ctx.status.modes?.deepseek) {
-    toast('DeepSeek Mode needs DEEPSEEK_API_KEY in .env, then restart the local server.', 'bad');
+    toast('DeepSeek 模式需要在 .env 中配置 DEEPSEEK_API_KEY，然后重启本地服务器。', 'bad');
     return;
   }
   ctx.progress.settings.mode = mode;
   ctx.save();
   render();
   toast(mode === 'simulation'
-    ? 'Simulation Mode active. No external API will be called.'
+    ? '模拟模式已启用。不会调用任何外部 API。'
     : mode === 'deepseek'
-      ? 'DeepSeek Mode active. No paid call is made until you explicitly confirm one in the tutor.'
-      : 'Native Claude Mode active for guidance. This app still will not proxy Anthropic calls.');
+      ? 'DeepSeek 模式已启用。在你于导师中明确确认之前，不会发起付费调用。'
+      : '原生 Claude 模式已启用（用于引导）。本应用仍不会代理 Anthropic 调用。');
 }
 
 function createAppContext(data, progress) {
@@ -507,12 +508,12 @@ function createAppContext(data, progress) {
 
 async function boot() {
   const app = document.getElementById('app');
-  app.innerHTML = `<div class="boot-screen"><div class="kicker">AI ENGINEER ACADEMY</div><h1>Opening the studio…</h1><p>Loading local curriculum and checking which modes are available.</p></div>`;
+  app.innerHTML = `<div class="boot-screen"><div class="kicker">AI ENGINEER ACADEMY</div><h1>正在打开工作室……</h1><p>正在加载本地课程并检查可用模式。</p></div>`;
   let storedWarning = null;
   try {
     const statusPromise = fetchJson('/api/status').catch(() => ({
       modes: { simulation: true, deepseek: false, nativeClaude: false },
-      note: 'Local status endpoint unavailable. Simulation-only defaults are shown.'
+      note: '本地状态端点不可用。当前显示仅模拟模式的默认配置。'
     }));
     const [status, diagnostic, tutorial, cards, glossary, sources, ...chapters] = await Promise.all([
       statusPromise,
@@ -541,7 +542,7 @@ async function boot() {
     render();
     if (storedWarning) toast(storedWarning, 'bad');
   } catch (error) {
-    app.innerHTML = `<div class="locked-page"><div class="kicker">BOOT ERROR</div><h1>The studio could not load.</h1><p>${escapeHtml(error.message)}</p><p>Start the local server with <code>./scripts/start.sh</code>, open the printed 127.0.0.1 address, and make sure the curriculum files are present.</p><div class="action-row"><button class="btn btn-primary" type="button" data-retry-boot>Retry</button></div></div>`;
+    app.innerHTML = `<div class="locked-page"><div class="kicker">启动错误</div><h1>工作室无法加载。</h1><p>${escapeHtml(error.message)}</p><p>请使用 <code>./scripts/start.sh</code> 启动本地服务器，打开终端打印的 127.0.0.1 地址，并确认课程文件齐全。</p><div class="action-row"><button class="btn btn-primary" type="button" data-retry-boot>重试</button></div></div>`;
     const retry = app.querySelector('[data-retry-boot]');
     if (retry) retry.addEventListener('click', () => location.reload());
   }

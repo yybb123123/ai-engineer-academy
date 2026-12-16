@@ -1,49 +1,49 @@
-# Curriculum — AI Engineer Academy
+# 课程 — AI Engineer Academy
 
-**From Apprentice to AI Engineer.** This is a local, comic-card engineering simulator built around six mandatory stages per chapter: Story → Learn → Practice → Challenge → Lab → Review.
+**从学徒到 AI 工程师。** 这是一个本地漫画卡牌式工程模拟器，每章围绕六个必学阶段构建：剧情 → 学习 → 练习 → 挑战 → 实验 → 复盘。
 
-## At a glance
+## 概览
 
-| # | Chapter | Mechanism | Practice → Challenge | Main skills |
+| # | 章节 | 机制 | 练习 → 挑战 | 主要技能 |
 |---|---|---|---|---|
-| 00 | Engineering Bootcamp | Request Inspector | requestComposer → codePuzzle | llm_fundamentals, api_prompting |
-| 01 | Agent Foundations | Agent Assembly Factory | cardBuilder → cardBuilder | agent_loops, api_prompting |
-| 02 | Model Selection | AI Model Marketplace | resourceSelect → resourceSelect | model_selection, evaluation |
-| 03 | Tools and MCP | AI Tool Workshop | nodeBuilder → nodeBuilder | tools_mcp, api_prompting |
-| 04 | Context and Memory | Memory Management Laboratory | triage → simulator | context_memory, security |
-| 05 | Agent Evals | AI Quality Control Laboratory | datasetAudit → evalWorkbench | evaluation, model_selection |
-| 06 | Multi-Agent Architecture | AI Mission Control | archCompare → archCompare | multi_agent, evaluation |
-| 07 | Agent Security | AI Security Operations Center | securityInvestigation → securityInvestigation | security, tools_mcp |
-| 08 | AI Software Development Lifecycle | AI Product Studio | interview → projectStudio | product_lifecycle, evaluation |
-| 09 | Final Project | Project Delivery | simulator → capstone | capstone, product_lifecycle, security, evaluation |
+| 00 | 工程训练营 | 请求检查台 | requestComposer → codePuzzle | llm_fundamentals, api_prompting |
+| 01 | Agent 基础 | Agent 组装工厂 | cardBuilder → cardBuilder | agent_loops, api_prompting |
+| 02 | 模型选择 | AI 模型市场 | resourceSelect → resourceSelect | model_selection, evaluation |
+| 03 | 工具与 MCP | AI 工具工坊 | nodeBuilder → nodeBuilder | tools_mcp, api_prompting |
+| 04 | 上下文与记忆 | 记忆管理实验室 | triage → simulator | context_memory, security |
+| 05 | Agent 评测 | AI 质检实验室 | datasetAudit → evalWorkbench | evaluation, model_selection |
+| 06 | 多 Agent 架构 | AI 任务控制台 | archCompare → archCompare | multi_agent, evaluation |
+| 07 | Agent 安全 | AI 安全运营中心 | securityInvestigation → securityInvestigation | security, tools_mcp |
+| 08 | AI 软件开发生命周期 | AI 产品工作室 | interview → projectStudio | product_lifecycle, evaluation |
+| 09 | 最终项目 | 项目交付 | simulator → capstone | capstone, product_lifecycle, security, evaluation |
 
-## Learning loop used in every chapter
+## 各章通用的学习闭环
 
-1. **Story** — a fictional client, a concrete failure, and a mission brief. Dialogue and illustration are separated in layout; dialogue never overlays a face.
-2. **Learn** — a concept-card deck from the Technical Glossary, one interactive demonstration, a deliberately wrong/right comparison, and key takeaways. Terms are explained in English with Chinese support.
-3. **Practice** — guided work on the story's domain with a new exercise, explicit steps, immediate feedback, repeat attempts, and four progressive hints.
-4. **Challenge** — an independent task with a different scenario and data set; the player must transfer the concept. Multiple reasonable designs are accepted where the data permits (for example optional session memory or email confirmation in card assembly).
-5. **Lab** — a real local Python simulation with editable parameters, actual JSON output, expected results, common errors, validation criteria, source path, and a labeled Native Claude experiment with its own requirements.
-6. **Review** — a one-question-at-a-time knowledge check from the chapter's evidence, a skill-map update, blind-spot summary, and spaced review scheduling.
+1. **剧情** — 一个虚构客户、一次具体失败和一份任务简介。对话与插画在布局上分离；对话永远不会覆盖角色面部。
+2. **学习** — 来自技术术语表的概念卡牌组、一个交互式演示、一组刻意设置的错误/正确对照，以及关键要点。术语保留英文，并可中英对照。
+3. **练习** — 围绕剧情领域进行引导式练习，包含一道新题、明确的步骤、即时反馈、可重复尝试，以及四级渐进提示。
+4. **挑战** — 一道采用不同场景和数据集的独立任务；学习者必须迁移运用概念。在数据允许的情况下，接受多种合理设计（例如卡牌组装中可选的会话记忆或邮件确认）。
+5. **实验** — 一个真实的本地 Python 模拟，包含可编辑参数、实际 JSON 输出、预期结果、常见错误、验证标准、来源路径，以及一个标注为原生 Claude 的实验（需满足其自身要求）。
+6. **复盘** — 基于本章证据的一次一题知识检查、技能图谱更新、盲点总结，以及间隔复习安排。
 
-## The ten chapters
+## 十个章节
 
-### 00 · Engineering Bootcamp — The Request That Leaked
+### 00 · 工程训练营 — 泄露的请求
 
-**Client:** Mira Solis — Northstar Learning Co-op (fictional)  
-**Mechanism:** Request Inspector — Request anatomy, a broken-code puzzle, and a local Python request-shape lab.  
-**Practice:** Build a Clean Welcome Request (`requestComposer`)  
-**Challenge:** Repair the Harborlight Library Script (`codePuzzle`)  
-**Lab:** Lab 00 · Request Anatomy, For Real — `labs/ch00/simulate.py`
+**客户：** Mira Solis — Northstar Learning Co-op（虚构）  
+**机制：** 请求检查台 — 请求解剖、一道损坏代码的谜题，以及一个本地 Python 请求结构实验。  
+**练习：** 构建一条规范的欢迎请求 (`requestComposer`)  
+**挑战：** 修复 Harborlight Library 的脚本 (`codePuzzle`)  
+**实验：** 实验 00 · 请求解剖实战 — `labs/ch00/simulate.py`
 
-**Objectives**
-- Explain what an LLM does and what it does not automatically know.
-- Identify the parts of an API request: system prompt, user message, model, and key handling.
-- Read JSON and recognize why a secret must stay in a server-side environment variable.
-- Use the terminal and Git safely enough to run and version a local project.
-- Repair a request configuration and explain the bug.
+**目标**
+- 解释 LLM 能做什么，以及它不会自动知道什么。
+- 识别一次 API 请求的组成部分：系统提示词（system prompt）、用户消息（user message）、模型和密钥处理。
+- 读懂 JSON，并理解为什么密钥必须保存在服务器端环境变量中。
+- 安全地使用终端和 Git，足以运行本地项目并对其做版本管理。
+- 修复请求配置并解释这个缺陷。
 
-**Learn concepts**
+**学习概念**
 - `terminal`
 - `python-basic`
 - `git`
@@ -56,25 +56,25 @@
 - `user-message`
 - `environment-variable`
 
-**Source summary:** The request-shape lesson is adapted from Anthropic's API fundamentals course and anchored in the Messages API setup used by cwc-workshops building blocks. Terminal, Git, and Python basics are teaching supplements for beginners.
+**来源摘要：** 请求结构这一课改编自 Anthropic 的 API 基础课程，并以 cwc-workshops 的 building blocks 所使用的 Messages API 设置为依据。终端、Git 和 Python 基础是为初学者补充的教学内容。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 01 · Agent Foundations — The Loop That Could Not Finish
+### 01 · Agent 基础 — 停不下来的循环
 
-**Client:** Devon Hale — Wavelength Transit (fictional)  
-**Mechanism:** Agent Assembly Factory — Compose an agent from function cards, trace its loop, and respect its stop conditions.  
-**Practice:** Assemble the Library Desk Agent (`cardBuilder`)  
-**Challenge:** Water Helpline Dispatch (`cardBuilder`)  
-**Lab:** Lab 01 · Bounded Loop Console — `labs/ch01/simulate.py`
+**客户：** Devon Hale — Wavelength Transit（虚构）  
+**机制：** Agent 组装工厂 — 用功能卡牌组装一个 Agent，追踪它的循环，并遵守它的停止条件。  
+**练习：** 组装图书馆服务台 Agent (`cardBuilder`)  
+**挑战：** 供水热线调度 (`cardBuilder`)  
+**实验：** 实验 01 · 有界循环控制台 — `labs/ch01/simulate.py`
 
-**Objectives**
-- Explain the difference between a one-shot LLM call and a bounded agent loop.
-- Describe reasoning, action, observation, and stopping conditions.
-- Choose whether a task needs a fixed workflow or an agent.
-- Assemble a safe agent from technical cards and explain the role of each card.
+**目标**
+- 解释单次 LLM 调用与有界 Agent 循环之间的区别。
+- 描述推理、行动、观察和停止条件。
+- 判断一项任务需要固定工作流还是 Agent。
+- 用技术卡牌组装一个安全的 Agent，并解释每张卡牌的作用。
 
-**Learn concepts**
+**学习概念**
 - `agent`
 - `agent-loop`
 - `reasoning`
@@ -82,50 +82,50 @@
 - `workflow`
 - `prompt-engineering`
 
-**Source summary:** The loop and tool-use framing comes from cwc-workshops building blocks and the Anthropic Agent SDK Workshop guided demo. The card factory and fictional transit cases are original game adaptations.
+**来源摘要：** 循环与工具使用的框架来自 cwc-workshops 的 building blocks 以及 Anthropic Agent SDK Workshop 的引导演示。卡牌工厂和虚构的交通案例是游戏原创改编。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 02 · Model Selection — The Budget That Chose the Wrong Brain
+### 02 · 模型选择 — 选错了大脑的预算
 
-**Client:** Priya Nandakumar — Cedar & Finch Legal Aid (fictional)  
-**Mechanism:** AI Model Marketplace — Trade cost, latency, quality, context, and routing against a client's measurable constraints.  
-**Practice:** Choose the Grant Summarizer (`resourceSelect`)  
-**Challenge:** Clinic Intake Routing (`resourceSelect`)  
-**Lab:** Lab 02 · Model Sweep Sandbox — `labs/ch02/simulate.py`
+**客户：** Priya Nandakumar — Cedar & Finch Legal Aid（虚构）  
+**机制：** AI 模型市场 — 对照客户可量化的约束，权衡成本、延迟、质量、上下文和路由。  
+**练习：** 选择资助申请摘要模型 (`resourceSelect`)  
+**挑战：** 诊所分诊路由 (`resourceSelect`)  
+**实验：** 实验 02 · 模型扫描沙盒 — `labs/ch02/simulate.py`
 
-**Objectives**
-- Compare models by capability, cost, latency, context window, and task quality.
-- Reject a 'biggest is best' shortcut and justify a choice with constraints.
-- Explain why model selection must be measured on a representative eval set.
-- Decide when routing requests between models is worth the added complexity.
+**目标**
+- 按能力、成本、延迟、上下文窗口和任务质量比较模型。
+- 摒弃“越大越好”的捷径，并用约束条件论证选择。
+- 解释为什么模型选择必须在有代表性的评测集上测量。
+- 判断何时值得为模型间的请求路由增加复杂度。
 
-**Learn concepts**
+**学习概念**
 - `model-capability`
 - `cost-latency`
 - `context-window`
 - `quality-evaluation`
 - `model-routing`
 
-**Source summary:** The quality-per-dollar framing, eval audit discipline, and model/parameter sweep come from cwc-workshops rightmodel. All model names and numbers in the game are fictional simulations, not Anthropic model benchmarks.
+**来源摘要：** “每美元质量”的框架、评测审计规范以及模型/参数扫描方法都来自 cwc-workshops 的 rightmodel。游戏中的所有模型名称和数字都是虚构的模拟，并非 Anthropic 模型的基准测试结果。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 03 · Tools and MCP — The Tool That Booked the Wrong Room
+### 03 · 工具与 MCP — 订错房间的工具
 
-**Client:** Luis Ortega — Fieldnote Property Services (fictional)  
-**Mechanism:** AI Tool Workshop — Wire input validation, an agent, a scoped tool, and a permission check into a node rig.  
-**Practice:** Room Booking Lookup Rig (`nodeBuilder`)  
-**Challenge:** Invoice Intake to ERP (`nodeBuilder`)  
-**Lab:** Lab 03 · Tool Call Validation Bench — `labs/ch03/simulate.py`
+**客户：** Luis Ortega — Fieldnote Property Services（虚构）  
+**机制：** AI 工具工坊 — 把输入校验、Agent、限定范围的工具和权限检查接入一个节点装置。  
+**练习：** 房间预订查询装置 (`nodeBuilder`)  
+**挑战：** 发票录入 ERP (`nodeBuilder`)  
+**实验：** 实验 03 · 工具调用校验台 — `labs/ch03/simulate.py`
 
-**Objectives**
-- Explain function calling and tool calling as a structured request-and-result loop.
-- Read a small JSON Schema and validate tool arguments against it.
-- Choose least-privilege tools and place approval before write actions.
-- Describe what MCP standardizes and what it does not make safe by itself.
+**目标**
+- 将 Function Calling（函数调用）与 Tool Calling（工具调用）解释为结构化的请求—结果循环。
+- 阅读一份简短的 JSON Schema，并据此校验工具参数。
+- 选择最小权限的工具，并把审批放在写操作之前。
+- 说明 MCP 标准化了什么，以及它自身并不能保证哪些安全。
 
-**Learn concepts**
+**学习概念**
 - `function-calling`
 - `tool-calling`
 - `mcp`
@@ -133,25 +133,25 @@
 - `input-validation`
 - `tool-permission`
 
-**Source summary:** The tool-call loop and structured arguments come from cwc-workshops building blocks and Anthropic's Tool Use course. MCP is covered as a connection standard from the workshop's agent-decomposition material; the game uses local node cards, not a live MCP server.
+**来源摘要：** 工具调用循环和结构化参数来自 cwc-workshops 的 building blocks 以及 Anthropic 的 Tool Use 课程。MCP 作为连接标准，来自工作坊的 agent-decomposition 材料；游戏使用本地节点卡，而不是实时 MCP 服务器。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 04 · Context and Memory — The Case of the Vanishing Order ID
+### 04 · 上下文与记忆 — 消失的订单号
 
-**Client:** Aiko Tanabe — Cedarline Insurance (fictional)  
-**Mechanism:** Memory Management Laboratory — Debug real-looking traces: overflow, forgotten identifiers, stale retrieval, and polluted memory.  
-**Practice:** The Cedarline Support Triage Board (`triage`)  
-**Challenge:** Bluebird Claims Memory Lab (`simulator`)  
-**Lab:** Lab 04 · Memory and Context Lab — `labs/ch04/simulate.py`
+**客户：** Aiko Tanabe — Cedarline Insurance（虚构）  
+**机制：** 记忆管理实验室 — 调试以假乱真的轨迹：溢出、被遗忘的标识符、过时检索与记忆污染。  
+**练习：** Cedarline 客服分诊板 (`triage`)  
+**挑战：** Bluebird 理赔记忆实验室 (`simulator`)  
+**实验：** 实验 04 · 记忆与上下文实验室 — `labs/ch04/simulate.py`
 
-**Objectives**
-- Explain the difference between context, a session, short-term memory, and long-term memory.
-- Diagnose token overflow and missing identifiers from a trace.
-- Use summarization, retrieval filters, and explicit memory-writing rules.
-- Recognize memory pollution and stale-data failure modes.
+**目标**
+- 解释上下文、会话、短期记忆与长期记忆之间的区别。
+- 从轨迹中诊断 Token 溢出和标识符丢失。
+- 使用摘要、检索过滤器和明确的记忆写入规则。
+- 识别记忆污染和过期数据的失败模式。
 
-**Learn concepts**
+**学习概念**
 - `context-engineering`
 - `context-window`
 - `session`
@@ -160,25 +160,25 @@
 - `summarization`
 - `memory-pollution`
 
-**Source summary:** The memory-tool and context-editing lab is adapted from cwc-workshops building blocks and Agents That Remember. The packaged Managed Agents store and Dreaming Service are explicitly not reimplemented locally.
+**来源摘要：** 记忆工具与上下文编辑实验改编自 cwc-workshops 的 building blocks 和 Agents That Remember。打包的 Managed Agents 记忆存储与 Dreaming 服务明确不在本地重现。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 05 · Agent Evals — The Demo That Passed Once
+### 05 · Agent 评测 — 只通过过一次的演示
 
-**Client:** Wen Zhou — Anchorstone Credit Union (fictional)  
-**Mechanism:** AI Quality Control Laboratory — Audit a bad test set, assemble a better dataset, and compare a baseline with a changed agent configuration.  
-**Practice:** Audit the Refund Eval Set (`datasetAudit`)  
-**Challenge:** Reschedule-Agent Quality Gate (`evalWorkbench`)  
-**Lab:** Lab 05 · Eval Gate Runner — `labs/ch05/simulate.py`
+**客户：** Wen Zhou — Anchorstone Credit Union（虚构）  
+**机制：** AI 质检实验室 — 审计一套糟糕的测试集，组装更合适的数据集，并对比基线与改动后的 Agent 配置。  
+**练习：** 审计退款评测集 (`datasetAudit`)  
+**挑战：** 改约 Agent 质量门 (`evalWorkbench`)  
+**实验：** 实验 05 · 评测门运行器 — `labs/ch05/simulate.py`
 
-**Objectives**
-- Explain evaluation, test cases, ground truth, and regression testing.
-- Identify flawed eval cases: ambiguity, label leakage, duplication, and missing coverage.
-- Compare deterministic graders and LLM-as-a-judge.
-- Measure a configuration change on the same dataset instead of trusting a demo.
+**目标**
+- 解释评测、测试用例、Ground Truth（标准答案）和回归测试。
+- 识别有缺陷的评测用例：歧义、标签泄露、重复和覆盖缺失。
+- 比较确定性评分器与 LLM-as-a-Judge。
+- 在同一数据集上衡量配置改动，而不是信任一次演示。
 
-**Learn concepts**
+**学习概念**
 - `evaluation`
 - `test-cases`
 - `evaluation-dataset`
@@ -188,25 +188,25 @@
 - `deterministic-evaluation`
 - `evaluation-metrics`
 
-**Source summary:** The six-variant eval-driven workshop and rightmodel's eval-audit checklist are the main sources. The game's dataset and configuration are fictional and deterministic; no Managed Agent or paid judge is run.
+**来源摘要：** 六种变体的 eval-driven 工作坊和 rightmodel 的评测审计清单是主要来源。游戏的数据集和配置均为虚构且确定性的；不会运行 Managed Agent 或付费评审模型。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 06 · Multi-Agent Architecture — Too Many Captains on the Bridge
+### 06 · 多 Agent 架构 — 舰桥上的船长太多了
 
-**Client:** Sasha Miller — Pinecrest Emergency Network (fictional)  
-**Mechanism:** AI Mission Control — Compare single-agent and multi-agent designs against quality, latency, cost, and dependency constraints.  
-**Practice:** Pinecrest Architecture Board (`archCompare`)  
-**Challenge:** Mercer Rail Mission Control (`archCompare`)  
-**Lab:** Lab 06 · Mission Control Simulator — `labs/ch06/simulate.py`
+**客户：** Sasha Miller — Pinecrest Emergency Network（虚构）  
+**机制：** AI 任务控制台 — 对照质量、延迟、成本和依赖约束，比较单 Agent 与多 Agent 设计。  
+**练习：** Pinecrest 架构评审会 (`archCompare`)  
+**挑战：** Mercer Rail 任务控制台 (`archCompare`)  
+**实验：** 实验 06 · 任务控制台模拟器 — `labs/ch06/simulate.py`
 
-**Objectives**
-- Explain orchestrator, worker, parallel execution, task decomposition, coordination cost, and failure propagation.
-- Choose a single agent or multi-agent design based on the task's shape and explicit limits.
-- Explain why more agents can be slower, more expensive, and less reliable.
-- Recognize when a fixed workflow is enough.
+**目标**
+- 解释编排器（Orchestrator）、工作智能体（Worker Agent）、并行执行、任务分解、协调成本和失败传播。
+- 根据任务形态和明确限制，选择单 Agent 或多 Agent 设计。
+- 解释为什么更多 Agent 可能更慢、更贵，也更不可靠。
+- 识别何时固定工作流就足够。
 
-**Learn concepts**
+**学习概念**
 - `multi-agent`
 - `orchestrator`
 - `worker-agent`
@@ -215,25 +215,25 @@
 - `coordination-cost`
 - `failure-propagation`
 
-**Source summary:** The decomposition and production multi-agent patterns come from cwc-workshops agent-decomposition and production-ready-agent, supplemented by Anthropic Cookbooks orchestrator/worker patterns. The game's comparison numbers are invented simulations.
+**来源摘要：** 任务分解与生产级多 Agent 模式来自 cwc-workshops 的 agent-decomposition 和 production-ready-agent，并由 Anthropic Cookbooks 的编排器/工作者（orchestrator/worker）模式补充。游戏中的对比数字是虚构的模拟数据。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 07 · Agent Security — The Email That Changed the Rules
+### 07 · Agent 安全 — 改变了规则的那封邮件
 
-**Client:** Amara Osei — Brightline Home Care (fictional)  
-**Mechanism:** AI Security Operations Center — Investigate fictional evidence, flag risky permissions and untrusted inputs, then apply concrete safeguards.  
-**Practice:** Brightline Mail Triage Review (`securityInvestigation`)  
-**Challenge:** Kestrel HR File Assistant (`securityInvestigation`)  
-**Lab:** Lab 07 · Security Sandbox Replay — `labs/ch07/simulate.py`
+**客户：** Amara Osei — Brightline Home Care（虚构）  
+**机制：** AI 安全运营中心 — 调查虚构证据，标出有风险的权限与不可信输入，然后落实具体防护措施。  
+**练习：** Brightline 邮件分拣审查 (`securityInvestigation`)  
+**挑战：** Kestrel HR 文件助手 (`securityInvestigation`)  
+**实验：** 实验 07 · 安全沙箱回放 — `labs/ch07/simulate.py`
 
-**Objectives**
-- Identify direct and indirect prompt injection in untrusted content.
-- Recognize over-broad permissions and potential data leakage.
-- Apply least privilege, input/output validation, sandboxing, audit logs, and human approval.
-- Explain why an audit log is detective, not preventive, control.
+**目标**
+- 识别不可信内容中的直接与间接提示注入。
+- 识别过宽的权限与潜在数据泄露。
+- 应用最小权限、输入/输出校验、沙箱、审计日志和人工审批。
+- 解释为什么审计日志是检测性控制，而不是预防性控制。
 
-**Learn concepts**
+**学习概念**
 - `prompt-injection`
 - `data-leakage`
 - `least-privilege`
@@ -243,25 +243,25 @@
 - `data-privacy`
 - `input-validation`
 
-**Source summary:** The security-review workflow is adapted from Claude Cookbooks' Managed Agents security review and human-in-the-loop gate, plus cwc-workshops' gated tool calls in Deal Desk. All incidents and data in this game are fictional and local.
+**来源摘要：** 安全审查流程改编自 Claude Cookbooks 的 Managed Agents 安全审查与人工参与审批门，以及 cwc-workshops 在 Deal Desk 中的带门控工具调用。本游戏中的所有事件和数据均为虚构，且在本地运行。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 08 · AI Software Development Lifecycle — The Client Who Asked for an AI Thing
+### 08 · AI 软件开发生命周期 — 要一个 AI 东西的客户
 
-**Client:** Jonah Reyes — Moss & Mortar (fictional)  
-**Mechanism:** AI Product Studio — Run discovery, turn requirements into a testable brief, make design choices, and decide how to launch safely.  
-**Practice:** Interview Tessa at Northgate Tutoring (`interview`)  
-**Challenge:** Parkline Clinic Product Studio (`projectStudio`)  
-**Lab:** Lab 08 · Product Readiness Auditor — `labs/ch08/simulate.py`
+**客户：** Jonah Reyes — Moss & Mortar（虚构）  
+**机制：** AI 产品工作室 — 开展发现，将需求转化为可测试的简报，做出设计选择，并决定如何安全上线。  
+**练习：** 访谈 Northgate Tutoring 的 Tessa (`interview`)  
+**挑战：** Parkline 诊所产品工作室 (`projectStudio`)  
+**实验：** 实验 08 · 产品就绪度审计器 — `labs/ch08/simulate.py`
 
-**Objectives**
-- Run a customer interview that surfaces real needs and conflicts.
-- Turn vague requests into testable requirements and acceptance criteria.
-- Connect requirements to system design, prototype, evaluation, deployment, monitoring, and iteration.
-- Choose a safe pilot and feedback loop instead of launching broadly.
+**目标**
+- 开展客户访谈，挖掘真实需求与冲突。
+- 把含糊的请求转化为可测试的需求与验收标准。
+- 把需求与系统设计、原型、评测、部署、监控和迭代串联起来。
+- 选择安全试点和反馈回路，而不是大范围上线。
 
-**Learn concepts**
+**学习概念**
 - `customer-discovery`
 - `requirements`
 - `technical-spec`
@@ -271,25 +271,25 @@
 - `monitoring`
 - `iteration`
 
-**Source summary:** The interview-to-spec-to-verifiable-app workflow is adapted from cwc-workshops How We Claude Code. Eval-driven and verifiable-component ideas from the same repo are used for acceptance criteria. The interview and product cases are original.
+**来源摘要：** 从访谈、规格到可验证应用的流程改编自 cwc-workshops 的 How We Claude Code。验收标准采用了同一仓库中 eval 驱动和可验证组件的思路。访谈与产品案例均为原创。
 
-**Review check:** 2 questions; reflection prompts: 2.
+**复盘检查：** 2 道题；反思提示：2 道。
 
-### 09 · Final Project — Afterschool AI OS
+### 09 · 最终项目 — Afterschool AI OS
 
-**Client:** Principal Elaine Brooks — Harborlight Afterschool Collaborative (fictional)  
-**Mechanism:** Project Delivery — Ship a working local prototype of a fictional afterschool organization's AI operating system with seven modules, safeguards, and an evaluation gate.  
-**Practice:** Riverside Music School Readiness Review (`simulator`)  
-**Challenge:** Build the Afterschool AI OS (`capstone`)  
-**Lab:** Lab 09 · Afterschool AI OS Readiness — `labs/ch09/simulate.py`
+**客户：** Elaine Brooks 校长 — Harborlight Afterschool Collaborative（虚构）  
+**机制：** 项目交付 — 交付一个可本地运行的虚构课后服务机构 AI 操作系统原型，包含七个模块、安全防护措施和一道评测关卡。  
+**练习：** Riverside 音乐学校就绪审查 (`simulator`)  
+**挑战：** 构建 Afterschool AI OS (`capstone`)  
+**实验：** 实验 09 · Afterschool AI OS 就绪检查 — `labs/ch09/simulate.py`
 
-**Objectives**
-- Integrate enrollment, parent communication, schedule, compliance, documents, AI evaluation, and data security into one system.
-- Use role-based access, data minimization, human approval, audit logs, and evaluation gates.
-- Operate the prototype with completely fictional records.
-- Deliver an exportable system design, evaluation report, and security checklist.
+**目标**
+- 将报名、家长沟通、排课、合规、文档、AI 评测和数据安全整合到同一个系统中。
+- 采用基于角色的访问控制、数据最小化、人工审批、审计日志和评测关卡。
+- 使用完全虚构的记录操作该原型。
+- 交付可导出的系统设计、评测报告和安全检查清单。
 
-**Learn concepts**
+**学习概念**
 - `afterschool-ai-os`
 - `system-design`
 - `data-privacy`
@@ -298,36 +298,36 @@
 - `evaluation`
 - `monitoring`
 
-**Source summary:** The final project is an original integration scenario built on the cwc-workshops on-call/managed-agent and production-agent patterns, plus the Claude Cookbooks security-review and HITL patterns. It is not an official Anthropic product or certification.
+**来源摘要：** 最终项目是一个原创的集成场景，建立在 cwc-workshops 的 on-call/managed-agent 与 production-agent 模式，以及 Claude Cookbooks 的安全审查和 HITL 模式之上。它不是 Anthropic 的官方产品或认证。
 
-**Review check:** 3 questions; reflection prompts: 3.
+**复盘检查：** 3 道题；反思提示：3 道。
 
 
-## Skills and mastery
+## 技能与掌握度
 
-The game tracks 11 skill families: LLM fundamentals, API/prompting, agent loops, model selection, tools/MCP, context/memory, evaluation, multi-agent design, security, product lifecycle, and systems integration. Each starts at Level 0 and can rise to Level 5.
+游戏追踪 11 个技能族：LLM 基础、API/提示词工程、Agent 循环、模型选择、工具/MCP、上下文/记忆、评测、多 Agent 设计、安全、产品生命周期和系统集成。每个技能族从 0 级开始，最高可升至 5 级。
 
-- Level 1 is introduced by learning/diagnostic evidence.
-- Level 2 needs a passing practice check (≥70).
-- Level 3 needs a strong practice check (≥80, at most one hint) and a passing challenge (≥70).
-- Level 4 needs two independent checks (zero hints, ≥80) in different stages, including a challenge or lab.
-- Level 5 needs three independent checks (zero hints, ≥90) in different stages, including a review and a challenge/lab.
-- A failed review (<60) lowers the level by one and schedules an earlier review.
+- 1 级需要学习或诊断证据。
+- 2 级需要通过练习检查（≥70）。
+- 3 级需要高分通过练习检查（≥80，最多使用一次提示），并通过挑战（≥70）。
+- 4 级需要在不同阶段完成两项独立检查（零提示，≥80），其中至少一项是挑战或实验。
+- 5 级需要在不同阶段完成三项独立检查（零提示，≥90），其中至少包含一次复盘和一次挑战/实验。
+- 复盘失败（<60）会使等级降低一级，并安排提前复习。
 
-One multiple-choice answer or one hint-assisted click never grants mastery. Hints are recorded; using them reduces the independence evidence. Spaced reviews are scheduled at 1, 3, or 7 days depending on review performance.
+仅凭一次多选题作答或一次使用提示的点击，永远不会获得掌握度。提示会被记录；使用提示会减少独立性证据。间隔复习根据复盘表现安排在 1、3 或 7 天后。
 
-## Technical card library
+## 技术卡牌库
 
-38 cards across 8 categories: Model Cards, Tool Cards, Memory Cards, Architecture Cards, Evaluation Cards, Security Cards, Problem Cards, Customer Requirement Cards. Every card includes a name, Chinese label, illustration/icon, technical definition, function, input, output, limitations, cost/complexity, and usage example.
+38 张卡牌，分为 8 个类别：模型卡牌、工具卡牌、记忆卡牌、架构卡牌、评测卡牌、安全卡牌、问题卡牌、客户需求卡牌。每张卡牌包含名称、中文标签、插画/图标、技术定义、功能、输入、输出、局限、成本 / 复杂度，以及使用示例。
 
-## Glossary and language rules
+## 术语表与语言规则
 
-65 technical terms live in `curriculum/glossary.json`. Ordinary interface controls are English (`Start`, `Continue`, `Practice`, `Challenge`, `Lab`, `Review`, `Run`, `Next`, `Back`, `Submit`, `Hint`). Technical terms first appear with English and Chinese support, and teaching explanations are mainly Chinese with English technical terms preserved.
+游戏在 `curriculum/glossary.json` 中收录了 65 个技术术语。界面与普通控件使用中文（例如 `开始`、`继续学习`、`练习`、`挑战`、`实验`、`复盘`、`运行`、`下一步`、`返回`、`提交`、`提示`）。技术术语保留英文，并可中英对照；教学说明以中文为主，同时保留英文技术术语。
 
-## Data-driven structure
+## 数据驱动结构
 
-- Chapter content: `curriculum/chapters/chXX.json` (the actual files are in `curriculum/chapters/`).
-- Cards, glossary, diagnostic, tutorial, sources: `curriculum/*.json`.
-- Simulation labs: `labs/chXX/simulate.py`, registered in `labs/manifest.json`.
-- Settings and progress logic: `public/js/progress.js` (pure rules), `public/js/app.js` (local persistence).
-- Native Claude and DeepSeek boundaries: chapter lab metadata plus `server/server.mjs`.
+- 章节内容：`curriculum/chapters/chXX.json`（实际文件位于 `curriculum/chapters/`）。
+- 卡牌、术语表、诊断、教程、来源：`curriculum/*.json`。
+- 模拟实验：`labs/chXX/simulate.py`，登记在 `labs/manifest.json`。
+- 设置与进度逻辑：`public/js/progress.js`（纯规则）、`public/js/app.js`（本地持久化）。
+- 原生 Claude 与 DeepSeek 的边界：章节实验元数据以及 `server/server.mjs`。

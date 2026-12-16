@@ -144,7 +144,7 @@ test('every chapter traces to official repositories with required attribution no
   for (const source of sourcesData.sources) {
     assert.ok(source.license && source.url && source.usedFor.length);
   }
-  assert.match(sourcesData.adaptationStatement, /fictional|simulated/i);
+  assert.match(sourcesData.adaptationStatement, /fictional|simulated|虚构|模拟/i);
 });
 
 test('lab definitions contain source, code path, requirements, expected output, common errors, validation, simulation, and native boundary', () => {
@@ -188,10 +188,10 @@ test('technical glossary and tutorial are complete enough for onboarding', () =>
 test('scenarios with synthetic data explicitly label simulation', () => {
   for (const id of ['ch02', 'ch09']) {
     const raw = JSON.stringify(chapters[id]);
-    assert.match(raw, /simulat|fictional|teaching/i);
+    assert.match(raw, /simulat|fictional|teaching|模拟|虚构|教学/i);
   }
-  assert.match(JSON.stringify(chapters.ch02.practice.data), /simulat|fictional/i);
-  assert.match(JSON.stringify(chapters.ch02.challenge.data), /simulat|fictional/i);
-  assert.match(chapters.ch09.challenge.data.scenario, /fictional/i);
-  assert.match(JSON.stringify(chapters.ch09.challenge.data.controls), /real child data/i);
+  assert.match(JSON.stringify(chapters.ch02.practice.data), /simulat|fictional|模拟|虚构/i);
+  assert.match(JSON.stringify(chapters.ch02.challenge.data), /simulat|fictional|模拟|虚构/i);
+  assert.match(chapters.ch09.challenge.data.scenario, /fictional|虚构/i);
+  assert.match(JSON.stringify(chapters.ch09.challenge.data.controls), /real child data|真实.*(?:儿童|学生|孩子)|儿童.*真实/i);
 });

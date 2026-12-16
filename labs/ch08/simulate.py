@@ -24,10 +24,10 @@ def main():
         "score": score,
         "gates": gates,
         "gaps": gaps,
-        "recommendation": "ready_for_limited_pilot" if ok else "not_ready: close the named gaps before pilot",
+        "recommendation": "ready_for_limited_pilot" if ok else "not_ready：试点前请补齐所列缺口",
         "notes": [
-            "Readiness rubric is a fictional teaching checklist, not an official Anthropic score.",
-            "No product, user, or live system was actually deployed.",
+            "就绪度评分标准是虚构的教学检查清单，并非 Anthropic 的官方评分。",
+            "没有实际部署任何产品、用户或线上系统。",
         ],
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))

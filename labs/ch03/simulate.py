@@ -7,20 +7,20 @@ import sys
 def validate_args(args):
     errors = []
     if not isinstance(args, dict):
-        return ["arguments must be a JSON object"]
+        return ["arguments 必须是 JSON 对象"]
     required = ["start", "end", "zone"]
     for key in required:
         if key not in args:
-            errors.append("missing required field: " + key)
+            errors.append("缺少必填字段：" + key)
     allowed = {"start", "end", "zone"}
     for key in args:
         if key not in allowed:
-            errors.append("additional property not allowed: " + key)
+            errors.append("不允许的额外属性：" + key)
     for key in ("start", "end"):
         if key in args and not isinstance(args[key], str):
-            errors.append(key + " must be a string")
+            errors.append(key + " 必须是字符串")
     if "zone" in args and args["zone"] not in ("north", "south"):
-        errors.append("zone must be north or south")
+        errors.append("zone 必须是 north 或 south")
     return errors
 
 
@@ -41,7 +41,7 @@ def main():
             "simulated": True,
             "ok": False,
             "error": "invalid_json",
-            "message": "Tool arguments must be valid JSON. Check quotes, commas, and brackets.",
+            "message": "工具参数必须是合法 JSON。请检查引号、逗号和方括号。",
         }, indent=2))
         return
     errors = validate_args(args)
@@ -65,7 +65,7 @@ def main():
             "error": "approval_required",
             "tool": tool,
             "args": args,
-            "policy": "blocked_by_policy: a write tool requires recorded human approval.",
+            "policy": "blocked_by_policy：写入工具需要已记录的人工审批。",
         }
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
@@ -75,12 +75,12 @@ def main():
                 {"slot_id": "SIM-1", "start": "2026-06-02T16:00:00", "zone": args["zone"]},
                 {"slot_id": "SIM-2", "start": "2026-06-02T17:00:00", "zone": args["zone"]},
             ],
-            "source": "simulated local calendar",
+            "source": "本地模拟日历",
         }
     else:
         tool_result = {
             "appointment_id": "SIM-APPT-001",
-            "status": "created (simulated)",
+            "status": "已创建（模拟）",
             "args": args,
         }
     result = {

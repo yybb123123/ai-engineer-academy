@@ -1,21 +1,21 @@
 import { sanitizeText } from './sanitize.js';
 
 export const STAGE_LABELS = {
-  story: 'Story',
-  learn: 'Learn',
-  practice: 'Practice',
-  challenge: 'Challenge',
-  lab: 'Lab',
-  review: 'Review'
+  story: '剧情',
+  learn: '学习',
+  practice: '练习',
+  challenge: '挑战',
+  lab: '实验',
+  review: '复盘'
 };
 
 export const STAGE_TAGLINES = {
-  story: 'Client, problem, mission',
-  learn: 'Concepts, interaction, comparison',
-  practice: 'Guided work with feedback',
-  challenge: 'Independent transfer task',
-  lab: 'Local code run + native boundary',
-  review: 'Consolidate, update, space'
+  story: '客户、问题与任务',
+  learn: '概念、互动与对比',
+  practice: '带反馈的引导练习',
+  challenge: '独立迁移任务',
+  lab: '本地代码运行 + 原生边界',
+  review: '巩固、更新与间隔复习'
 };
 
 export function taskForStage(chapter, stage) {
@@ -31,7 +31,7 @@ function ensureFour(items, fallback) {
     if (out.length >= 4) break;
     if (!out.includes(extra)) out.push(extra);
   }
-  while (out.length < 4) out.push('Re-read the brief and name the constraint you are testing.');
+  while (out.length < 4) out.push('重读任务简报，并说出你正在验证的约束。');
   return out.slice(0, 4);
 }
 
@@ -41,35 +41,35 @@ export function hintsForStage(chapter, stage) {
   if (stage === 'lab') {
     const lab = chapter.lab;
     const fallback = [
-      'Start in Simulation Mode and press Run with the default parameters. The JSON is from the local Python script, not a model.',
-      lab.validation?.[0] || 'Check that the output includes simulated: true before you trust any result.',
-      lab.commonErrors?.[0]?.fix || 'If a check fails, read the failing field name before changing another parameter.',
-      lab.expectedOutput?.[0] || 'Compare the output with the expected-output section.'
+      '在模拟模式下使用默认参数点击运行。这里的 JSON 来自本地 Python 脚本，而不是模型。',
+      lab.validation?.[0] || '在信任任何结果之前，检查输出是否包含 simulated: true。',
+      lab.commonErrors?.[0]?.fix || '如果某项检查失败，先读取失败字段的名称，再修改其他参数。',
+      lab.expectedOutput?.[0] || '将输出与预期输出部分进行对比。'
     ];
     return ensureFour(fallback, []);
   }
   if (stage === 'learn') {
     return ensureFour([
-      'Start with the simplest definition. Say it in your own words before reading the example.',
-      'Use the bad/good comparison to find the exact boundary that changed.',
-      'In the interactive, predict what will happen before you click.',
-      'A technical term is only understood when you can explain what it does and what it does not guarantee.'
+      '从最简单的定义开始。先用自己的话复述，再看示例。',
+      '利用错误/正确对比，找出发生变化的确切边界。',
+      '在互动演示中先预测结果，再点击。',
+      '只有能解释一个技术术语能做什么、不能保证什么，才算真正理解它。'
     ], chapter.learn.keyTakeaways || []);
   }
   if (stage === 'story') {
     return ensureFour([
-      'Look for the concrete failure the client describes, not the feature they wish for.',
-      'Notice what the client needs at the end of the story.',
-      'The aside lines explain the technical terms in the dialogue.',
-      'The mission brief states the deliverable for the whole chapter.'
+      '关注客户描述的具体故障，而不是他们希望的功能。',
+      '留意故事结尾客户真正需要什么。',
+      '旁白说明了解释对话中的技术术语。',
+      '任务简报说明了整章的交付物。'
     ], []);
   }
   if (stage === 'review') {
     return ensureFour([
-      'Answer from the evidence in your own run, not only from the term.',
-      'Explain the why, then give one concrete example.',
-      'If you used hints, say which part you could not justify on your own.',
-      'A correct answer you cannot explain is a cue for more practice, not mastery.'
+      '根据你自己运行得到的证据作答，而不只是复述术语。',
+      '先解释原因，再举一个具体例子。',
+      '如果用了提示，请说明哪一部分是你无法独立论证的。',
+      '答对了却解释不清，说明还需要更多练习，而不是已经掌握。'
     ], []);
   }
   return [];
@@ -78,7 +78,7 @@ export function hintsForStage(chapter, stage) {
 export function labSolutionText(lab) {
   const validation = (lab.validation || []).join(' ');
   const expected = (lab.expectedOutput || []).join(' ');
-  return [validation, expected].filter(Boolean).join(' ') || 'Use the validation list and the expected output to verify the run.';
+  return [validation, expected].filter(Boolean).join(' ') || '使用验证清单和预期输出来核验本次运行。';
 }
 
 export function buildStageMeta(chapter, stage) {
@@ -87,16 +87,16 @@ export function buildStageMeta(chapter, stage) {
   const base = {
     stage,
     stageLabel: labels[stage],
-    difficulty: task?.difficulty || chapter.difficulty || 'Undefined',
+    difficulty: task?.difficulty || chapter.difficulty || '未定义',
     minutes: Math.max(3, Math.round((chapter.minutes || 25) * ({ story: 0.10, learn: 0.25, practice: 0.20, challenge: 0.20, lab: 0.15, review: 0.10 }[stage] || 0.15)))
   };
   if (stage === 'story') {
     return {
       ...base,
-      objective: "Understand the client's problem and the mission before touching the system.",
+      objective: '在接触系统之前，先理解客户的问题与任务目标。',
       why: chapter.story.premise,
-      whatToDo: ['Read each comic panel.', 'Note the client constraint and the failing behavior.', 'Accept the mission to open Learn.'],
-      completion: 'Reach the mission brief panel and accept the mission.',
+      whatToDo: ['阅读每一幅漫画。', '记录客户的约束与出现的故障行为。', '接受任务以解锁学习阶段。'],
+      completion: '到达任务简报面板并接受任务。',
       hints: hintsForStage(chapter, stage),
       solution: null
     };
@@ -106,8 +106,8 @@ export function buildStageMeta(chapter, stage) {
       ...base,
       objective: chapter.learnOutcomes.join(' · '),
       why: chapter.learn.bridge,
-      whatToDo: ['Open each concept card in the deck.', 'Complete the interactive demonstration.', 'Compare the wrong and right examples.', 'Finish Learn to unlock Practice.'],
-      completion: 'View all concept cards and complete the interactive demonstration.',
+      whatToDo: ['打开概念组中的每张概念卡。', '完成互动演示。', '对比错误示例与正确示例。', '完成学习阶段以解锁练习阶段。'],
+      completion: '查看所有概念卡并完成互动演示。',
       hints: hintsForStage(chapter, stage),
       solution: null
     };
@@ -117,9 +117,9 @@ export function buildStageMeta(chapter, stage) {
     return {
       ...base,
       objective: lab.objective,
-      why: 'A simulation can verify your design reasoning locally; the original Anthropic experiment is listed separately with its real requirements.',
-      whatToDo: ['Read the official reference and requirements.', 'Adjust parameters and press Run in Simulation Mode.', 'Read the local JSON output and validation checks.', 'Complete when the simulation returns ok: true.'],
-      completion: 'Run the lab with the local server and reach ok: true in the simulated result.',
+      why: '模拟可以在本地验证你的设计推理；原始 Anthropic 实验会单独列出，并附上它的真实要求。',
+      whatToDo: ['阅读官方参考与要求。', '在模拟模式中调整参数并点击运行。', '阅读本地 JSON 输出与验证检查。', '当模拟结果返回 ok: true 时完成本阶段。'],
+      completion: '使用本地服务器运行实验，并在模拟结果中达到 ok: true。',
       hints: hintsForStage(chapter, stage),
       solution: labSolutionText(lab)
     };
@@ -127,10 +127,10 @@ export function buildStageMeta(chapter, stage) {
   if (stage === 'review') {
     return {
       ...base,
-      objective: 'Consolidate this shift: name what you can do, spot a blind spot, and schedule spaced review.',
-      why: 'Levels are earned by evidence over time. A single correct answer does not make an engineer.',
-      whatToDo: ['Answer the knowledge check one question at a time.', 'Update your skill map.', 'Read the review schedule and weakest areas.', 'Continue to the next chapter when ready.'],
-      completion: 'Submit the review check and update your skill map.',
+      objective: '巩固本阶段：说出你能做什么，发现一个盲点，并安排间隔复习。',
+      why: '等级是靠时间积累的证据赢得的。答对一次并不能让你成为工程师。',
+      whatToDo: ['逐题回答知识检查。', '更新你的技能地图。', '阅读复盘安排与最薄弱的领域。', '准备好后继续下一章。'],
+      completion: '提交复盘检查并更新你的技能地图。',
       hints: hintsForStage(chapter, stage),
       solution: null
     };
@@ -140,7 +140,7 @@ export function buildStageMeta(chapter, stage) {
       ...base,
       objective: task.objective,
       why: task.why,
-      whatToDo: task.steps || ['Read the brief.', 'Complete the work.', 'Check your result.'],
+      whatToDo: task.steps || ['阅读任务简报。', '完成任务。', '检查结果。'],
       completion: task.completion,
       hints: ensureFour(task.hints || [], []),
       solution: task.solution || null
@@ -158,5 +158,5 @@ export function buildStageMeta(chapter, stage) {
 }
 
 export function stageCompleteBanner(chapter, stage) {
-  return `${STAGE_LABELS[stage]} complete — ${sanitizeText(chapter.title)}`;
+  return `${STAGE_LABELS[stage]}已完成 — ${sanitizeText(chapter.title)}`;
 }

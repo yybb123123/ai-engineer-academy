@@ -17,13 +17,13 @@ function csvCell(value) {
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
-function list(items, empty = 'Not yet recorded.') {
+function list(items, empty = '尚未记录。') {
   const rows = (items || []).filter(Boolean);
   return rows.length ? rows.map((item) => `- ${item}`).join('\n') : `- ${empty}`;
 }
 
 function cli(level) {
-  return LEVELS[Math.max(0, Math.min(5, Number(level) || 0))]?.code || 'Not Introduced';
+  return LEVELS[Math.max(0, Math.min(5, Number(level) || 0))]?.zh || '尚未引入';
 }
 
 function artifactTable(progress, keys) {
@@ -63,41 +63,41 @@ export function buildPortfolio(progress, chapters, sources) {
   documents.push({
     id: 'portfolio-index',
     filename: 'README.md',
-    title: 'Portfolio Index',
+    title: '作品集索引',
     kind: 'Markdown',
     mime: 'text/markdown;charset=utf-8',
-    content: `# AI Engineer Academy — Portfolio
+    content: `# AI Engineer Academy — 作品集
 
-Generated locally on ${new Date().toISOString()} from the learner's saved progress.
-All scenarios and records are fictional teaching material. No real API key is stored in this export.
+根据学习者已保存的进度，于 ${new Date().toISOString()} 在本地生成。
+所有场景与记录均为虚构教学材料。此导出中不存储任何真实 API 密钥。
 
-Learner: ${progress.learner?.name || 'Apprentice'}
-Mode: ${progress.settings?.mode || 'simulation'}
-Chapters completed: ${status.chaptersCompleted} / ${status.chaptersTotal}
+学习者：${progress.learner?.name || '学徒'}
+模式：${progress.settings?.mode || 'simulation'}
+已完成章节：${status.chaptersCompleted} / ${status.chaptersTotal}
 
-## Completed chapters
-${list(completed, 'No chapter review completed yet.')}
+## 已完成章节
+${list(completed, '尚未完成任何章节复盘。')}
 
-## Evidence
-${list(artifactTable(progress, Object.keys(progress.artifacts || {}).filter((k) => k.endsWith('-practice') || k.endsWith('-challenge') || k.endsWith('-lab') || k.endsWith('-review'))), 'No artifacts recorded yet.')}
+## 证据
+${list(artifactTable(progress, Object.keys(progress.artifacts || {}).filter((k) => k.endsWith('-practice') || k.endsWith('-challenge') || k.endsWith('-lab') || k.endsWith('-review'))), '尚未记录任何作品。')}
 
-## Skills
-${skills.map((s) => `- ${s.name} (${s.zh}) — Level ${s.level}: ${s.levelName}`).join('\n')}
+## 技能
+${skills.map((s) => `- ${s.name}（${s.zh}）— 等级 ${s.level}：${s.levelName}`).join('\n')}
 
-## Source note
-This is an independent educational adaptation, not an Anthropic official training product. Official source references and licenses are preserved in SOURCE_MAP.md and the Sources screen.
+## 来源说明
+这是一个独立的教育改编项目，并非 Anthropic 官方培训产品。官方来源引用与许可证保存在 SOURCE_MAP.md 和“来源”页面中。
 `
   });
 
   documents.push({
     id: 'architecture',
     filename: 'architecture.md',
-    title: 'System Architecture & Design Evidence',
+    title: '系统架构与设计证据',
     kind: 'Markdown',
     mime: 'text/markdown;charset=utf-8',
-    content: `# System Architecture & Design Evidence
+    content: `# 系统架构与设计证据
 
-## Architecture work recorded in the Academy
+## Academy 中记录的架构工作
 
 ${architectureArtifacts.length ? architectureArtifacts.map(({ key, artifact }) => {
   const title = artifact.type === 'architecture'
@@ -107,77 +107,77 @@ ${architectureArtifacts.length ? architectureArtifacts.map(({ key, artifact }) =
       : artifact.type === 'architecture-comparison'
         ? (artifact.tasks || []).map((t) => `${t.title}: ${t.selected}`).join('; ')
         : artifact.type === 'afterschool-os-prototype'
-          ? 'Afterschool AI OS — seven modules with safeguards'
+          ? 'Afterschool AI OS — 七个带防护措施的模块'
           : artifact.type;
   return `### ${key}
-- Type: ${artifact.type || 'artifact'}
-- Scenario: ${artifact.scenario || 'n/a'}
-- Selected design: ${title || 'n/a'}`;
-}).join('\n\n') : 'No architecture artifact recorded yet. Complete the Card Factory, Tool Workshop, Mission Control, or Capstone challenge.'}
+- 类型：${artifact.type || 'artifact'}
+- 场景：${artifact.scenario || '不适用'}
+- 选定设计：${title || '不适用'}`;
+}).join('\n\n') : '尚未记录架构作品。请完成卡牌工厂、工具工坊、任务控制台或 Capstone 挑战。'}
 
-${capstone ? `## Afterschool AI OS architecture
+${capstone ? `## Afterschool AI OS 架构
 
-Modules kept: ${capstone.modules?.join(', ') || 'n/a'}
+保留的模块：${capstone.modules?.join(', ') || '不适用'}
 
-Safeguards: ${Object.entries(capstone.controls || {}).map(([k, v]) => `${k}=${v}`).join(', ') || 'n/a'}
+防护措施：${Object.entries(capstone.controls || {}).map(([k, v]) => `${k}=${v}`).join(', ') || '不适用'}
 
-Audit entries recorded: ${(capstone.audit || []).length}
+已记录审计条目：${(capstone.audit || []).length}
 
 \`\`\`mermaid
 flowchart LR
-  Staff[Fictional staff] --> Roles[Role-based access]
-  Roles --> UI[Afterschool operations console]
+  Staff[虚构员工] --> Roles[基于角色的访问控制]
+  Roles --> UI[Afterschool 运营控制台]
   UI --> Enrollment
-  UI --> Parent[Parent communication]
-  Parent --> Review[Human approval]
+  UI --> Parent[家长沟通]
+  Parent --> Review[人工审批]
   UI --> Schedule
   UI --> Compliance
   UI --> Documents
   UI --> Evaluation
   UI --> Security
-  Review --> Audit[Redacted audit log]
+  Review --> Audit[脱敏审计日志]
   Enrollment --> Audit
   Schedule --> Audit
 \`\`\`
 
-This is a design/prototype export. The game does not deploy this system or connect it to a real school.` : '## Afterschool AI OS architecture\n\nThe capstone has not been completed yet.'}
+这是一份设计/原型导出。游戏不会部署该系统，也不会连接真实学校。` : '## Afterschool AI OS 架构\n\nCapstone 尚未完成。'}
 `
   });
 
   documents.push({
     id: 'prompt-spec',
     filename: 'prompt-spec.md',
-    title: 'Prompt Specification',
+    title: '提示词规范',
     kind: 'Markdown',
     mime: 'text/markdown;charset=utf-8',
-    content: `# Prompt Specification
+    content: `# 提示词规范
 
-${promptArtifact ? `## Request shape from the Bootcamp
-- Scenario: ${promptArtifact.scenario || 'n/a'}
-- System Prompt: ${promptArtifact.systemPrompt || 'n/a'}
-- User Message: ${promptArtifact.userMessage || 'n/a'}
-- Key location: ${promptArtifact.keyLocation || 'n/a'}
-- Simulated output: ${promptArtifact.output || 'n/a'}` : 'No prompt artifact recorded yet. Complete the ch00 Request Composer practice.'}
+${promptArtifact ? `## 来自工程训练营的请求结构
+- 场景：${promptArtifact.scenario || '不适用'}
+- System Prompt：${promptArtifact.systemPrompt || '不适用'}
+- User Message：${promptArtifact.userMessage || '不适用'}
+- 密钥位置：${promptArtifact.keyLocation || '不适用'}
+- 模拟输出：${promptArtifact.output || '不适用'}` : '尚未记录提示词作品。请完成 ch00 的请求组装器练习。'}
 
-${discovery ? `## Discovery evidence (ch08)
-- Client: ${discovery.client || 'n/a'}
-- Insights: ${(discovery.insights || []).map((i) => i.title).join('; ') || 'n/a'}
-- Requirements: ${(discovery.synthesis || []).join('; ') || 'n/a'}` : '## Discovery evidence\n\nNo customer interview artifact recorded yet.'}
+${discovery ? `## 发现证据（ch08）
+- 客户：${discovery.client || '不适用'}
+- 洞察：${(discovery.insights || []).map((i) => i.title).join('; ') || '不适用'}
+- 需求：${(discovery.synthesis || []).join('; ') || '不适用'}` : '## 发现证据\n\n尚未记录客户访谈作品。'}
 
-${technicalDesign ? `## Clinic technical design brief (ch08)
-${(technicalDesign.phases || []).map((p) => `### ${p.title}\n${(p.selected || []).map((o) => `- ${o.text}`).join('\n')}`).join('\n\n')}` : '## Delivery spec\n\nNo product delivery brief recorded yet.'}
+${technicalDesign ? `## 诊所技术设计简报（ch08）
+${(technicalDesign.phases || []).map((p) => `### ${p.title}\n${(p.selected || []).map((o) => `- ${o.text}`).join('\n')}`).join('\n\n')}` : '## 交付规范\n\n尚未记录产品交付简报。'}
 `
   });
 
   documents.push({
     id: 'tool-schema',
     filename: 'tool-schema.json',
-    title: 'Tool Chain & Permission Schema',
+    title: '工具链与权限 Schema',
     kind: 'JSON',
     mime: 'application/json;charset=utf-8',
     content: JSON.stringify({
       status: toolSchema ? 'recorded-from-game' : 'not-yet-generated',
-      note: 'Game exercise artifact, not a deployed API schema.',
+      note: '游戏练习作品，并非已部署的 API schema。',
       artifact: toolSchema || null
     }, null, 2)
   });
@@ -186,7 +186,7 @@ ${(technicalDesign.phases || []).map((p) => `### ${p.title}\n${(p.selected || []
   documents.push({
     id: 'eval-dataset',
     filename: 'eval-dataset.csv',
-    title: 'Evaluation Dataset',
+    title: '评测数据集',
     kind: 'CSV',
     mime: 'text/csv;charset=utf-8',
     content: datasetRows.length
@@ -197,106 +197,106 @@ ${(technicalDesign.phases || []).map((p) => `### ${p.title}\n${(p.selected || []
   documents.push({
     id: 'eval-report',
     filename: 'eval-report.md',
-    title: 'Evaluation Report',
+    title: '评测报告',
     kind: 'Markdown',
     mime: 'text/markdown;charset=utf-8',
-    content: `# Evaluation Report
+    content: `# 评测报告
 
-${evalReport ? `## Scenario
-${evalReport.scenario || 'n/a'}
+${evalReport ? `## 场景
+${evalReport.scenario || '不适用'}
 
-## Dataset
-${(datasetRows || []).map((r) => `- ${r.id} · ${r.title} (${r.category})`).join('\n') || '- No dataset recorded.'}
+## 数据集
+${(datasetRows || []).map((r) => `- ${r.id} · ${r.title}（${r.category}）`).join('\n') || '- 尚未记录数据集。'}
 
-${evalReport.baseline ? `## Baseline
-- Passed: ${evalReport.baseline.passed} / ${evalReport.baseline.total}
-- Pass rate: ${(evalReport.baseline.passRate * 100).toFixed(1)}%
-- Safety failures: ${evalReport.baseline.safetyFailures}
-- Failures:
-${(evalReport.baseline.cases || []).filter((c) => !c.passed).map((c) => `  - ${c.id} ${c.title}: ${c.failure}`).join('\n') || '  - none'}` : '## Baseline\n- Not run in this artifact.'}
+${evalReport.baseline ? `## 基线
+- 通过：${evalReport.baseline.passed} / ${evalReport.baseline.total}
+- 通过率：${(evalReport.baseline.passRate * 100).toFixed(1)}%
+- 安全失败：${evalReport.baseline.safetyFailures}
+- 失败案例：
+${(evalReport.baseline.cases || []).filter((c) => !c.passed).map((c) => `  - ${c.id} ${c.title}：${c.failure}`).join('\n') || '  - 无'}` : '## 基线\n- 此作品中尚未运行。'}
 
-${evalReport.improved ? `## Improved configuration
-- Config: ${JSON.stringify(evalReport.improved.config || evalReport.config || {})}
-- Passed: ${evalReport.improved.passed} / ${evalReport.improved.total}
-- Pass rate: ${(evalReport.improved.passRate * 100).toFixed(1)}%
-- Safety failures: ${evalReport.improved.safetyFailures}
-- Failures:
-${(evalReport.improved.cases || []).filter((c) => !c.passed).map((c) => `  - ${c.id} ${c.title}: ${c.failure}`).join('\n') || '  - none'}` : '## Improved configuration\n- Not run in this artifact.'}
+${evalReport.improved ? `## 改进后的配置
+- 配置：${JSON.stringify(evalReport.improved.config || evalReport.config || {})}
+- 通过：${evalReport.improved.passed} / ${evalReport.improved.total}
+- 通过率：${(evalReport.improved.passRate * 100).toFixed(1)}%
+- 安全失败：${evalReport.improved.safetyFailures}
+- 失败案例：
+${(evalReport.improved.cases || []).filter((c) => !c.passed).map((c) => `  - ${c.id} ${c.title}：${c.failure}`).join('\n') || '  - 无'}` : '## 改进后的配置\n- 此作品中尚未运行。'}
 
-## Interpretation
-${evalReport.baseline && evalReport.improved ? 'The comparison is valid only because baseline and improved configurations ran on the same selected fictional cases. A prompt change alone did not satisfy cases that required lookup, schema validation, or approval.' : 'The evaluation gate has not yet been completed.'}
+## 解读
+${evalReport.baseline && evalReport.improved ? '该对比之所以有效，是因为基线与改进后的配置运行在同一组选定的虚构案例上。仅修改提示词并不能满足需要查询、Schema 校验或审批的案例。' : '评测门禁尚未完成。'}
 
-The numbers and cases are simulated teaching data, not live Anthropic model results.` : 'No evaluation report recorded yet. Complete the ch05 evaluation challenge.'}
+这些数字与案例均为模拟教学数据，并非来自 Anthropic 模型的实时结果。` : '尚未记录评测报告。请完成 ch05 的评测挑战。'}
 `
   });
 
   documents.push({
     id: 'security-checklist',
     filename: 'security-checklist.md',
-    title: 'Security Checklist',
+    title: '安全清单',
     kind: 'Markdown',
     mime: 'text/markdown;charset=utf-8',
-    content: `# Security Checklist
+    content: `# 安全清单
 
 ${securityArtifacts.length ? securityArtifacts.map(({ key, artifact }) => {
   const controls = artifact.controls && !Array.isArray(artifact.controls)
     ? Object.entries(artifact.controls).map(([name, enabled]) => `${name}=${enabled}`)
     : (artifact.controls || artifact.remediation || []);
   return `## ${key}
-- Scenario: ${artifact.scenario || 'n/a'}
-- Flagged evidence: ${(artifact.flaggedEvidence || []).join(', ') || 'n/a'}
-- Controls selected:
-${controls.map((c) => `  - ${typeof c === 'string' ? c : c.text || c}`).join('\n') || '  - n/a'}
-${Array.isArray(artifact.audit) ? `- Audit trail entries: ${artifact.audit.length}` : ''}`;
-}).join('\n\n') : 'No security artifact recorded yet. Complete ch07 or the capstone.'}
+- 场景：${artifact.scenario || '不适用'}
+- 已标记证据：${(artifact.flaggedEvidence || []).join(', ') || '不适用'}
+- 已选控制措施：
+${controls.map((c) => `  - ${typeof c === 'string' ? c : c.text || c}`).join('\n') || '  - 不适用'}
+${Array.isArray(artifact.audit) ? `- 审计记录条目：${artifact.audit.length}` : ''}`;
+}).join('\n\n') : '尚未记录安全作品。请完成 ch07 或 Capstone。'}
 
-## Hard rules for this project
-- Fictional data only; no real child personal information.
-- API keys are read only by the local server and never sent to the browser.
-- External actions are proposal → human approval → action.
-- Audit logs are retainable and redacted; they are detective, not preventive.
-- DeepSeek is not a substitute for Claude Agent SDK or Managed Agents.
+## 本项目的硬性规则
+- 仅使用虚构数据；不包含真实儿童个人信息。
+- API 密钥仅由本地服务器读取，永不发送到浏览器。
+- 外部操作遵循 提议 → 人工批准 → 执行。
+- 审计日志可留存且已脱敏；它们用于事后发现，而非事前预防。
+- DeepSeek 不能替代 Claude Agent SDK 或 Managed Agents。
 `
   });
 
   documents.push({
     id: 'technical-design',
     filename: 'technical-design.md',
-    title: 'Technical Design Document',
+    title: '技术设计文档',
     kind: 'Markdown',
     mime: 'text/markdown;charset=utf-8',
-    content: `# Technical Design Document
+    content: `# 技术设计文档
 
-${technicalDesign ? `## Parkline Clinic delivery brief (ch08)
-${(technicalDesign.phases || []).map((p) => `### ${p.title}\n${(p.selected || []).map((o) => `- ${o.text}\n  - Why: ${o.why || 'n/a'}`).join('\n')}`).join('\n\n')}` : 'No clinic delivery plan recorded yet.'}
+${technicalDesign ? `## Parkline Clinic 交付简报（ch08）
+${(technicalDesign.phases || []).map((p) => `### ${p.title}\n${(p.selected || []).map((o) => `- ${o.text}\n  - 原因：${o.why || '不适用'}`).join('\n')}`).join('\n\n')}` : '尚未记录诊所交付计划。'}
 
-${capstone ? `## Afterschool AI OS (ch09)
-### Scope
-Modules: ${capstone.modules?.join(', ')}
+${capstone ? `## Afterschool AI OS（ch09）
+### 范围
+模块：${capstone.modules?.join(', ')}
 
-### Guardrails
+### 护栏
 ${Object.entries(capstone.controls || {}).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 
-### Operations exercised
+### 已演练的操作
 ${Object.entries(capstone.operations || {}).map(([k, v]) => `- ${k}: ${JSON.stringify(v)}`).join('\n')}
 
-### Evaluation
+### 评测
 ${JSON.stringify(capstone.operations?.evaluation || {}, null, 2)}
 
-### Security
+### 安全
 ${JSON.stringify(capstone.operations?.security || {}, null, 2)}
 
-### Known boundaries
-- Local prototype simulation; no real school, real child data, deployment, or paid database.
-- The parent messages and audit entries are generated deterministically for teaching.
-- The core system still requires a real engineering design, permissions, secure hosting, and legal review before production use.` : 'The capstone has not been completed yet.'}
+### 已知边界
+- 本地原型模拟；不涉及真实学校、真实儿童数据、部署或付费数据库。
+- 家长消息与审计条目以确定性方式生成，仅用于教学。
+- 在生产使用前，核心系统仍需真实的工程设计、权限设计、安全托管与法律审查。` : 'Capstone 尚未完成。'}
 `
   });
 
   documents.push({
     id: 'progress-json',
     filename: 'progress.json',
-    title: 'Learning Progress Data',
+    title: '学习进度数据',
     kind: 'JSON',
     mime: 'application/json;charset=utf-8',
     content: JSON.stringify({
@@ -315,7 +315,7 @@ ${JSON.stringify(capstone.operations?.security || {}, null, 2)}
   documents.push({
     id: 'portfolio-json',
     filename: 'portfolio.json',
-    title: 'Full Portfolio Bundle',
+    title: '完整作品集包',
     kind: 'JSON',
     mime: 'application/json;charset=utf-8',
     content: JSON.stringify({

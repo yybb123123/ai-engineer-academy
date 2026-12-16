@@ -1,62 +1,62 @@
 {
   "ch00": {
-    "title": "Request Anatomy",
+    "title": "请求解剖",
     "script": "labs/ch00/simulate.py",
     "simulated": true,
-    "nativeFeature": "Anthropic API fundamentals notebooks"
+    "nativeFeature": "Anthropic API 基础 Notebook"
   },
   "ch01": {
-    "title": "Bounded Loop Console",
+    "title": "有界循环控制台",
     "script": "labs/ch01/simulate.py",
     "simulated": true,
-    "nativeFeature": "Claude Agent SDK guided demo"
+    "nativeFeature": "Claude Agent SDK 引导演示"
   },
   "ch02": {
-    "title": "Model Sweep Sandbox",
+    "title": "模型扫描沙盒",
     "script": "labs/ch02/simulate.py",
     "simulated": true,
-    "nativeFeature": "cwc rightmodel eval sweep"
+    "nativeFeature": "cwc rightmodel 评测扫描"
   },
   "ch03": {
-    "title": "Tool Call Validation Bench",
+    "title": "工具调用校验台",
     "script": "labs/ch03/simulate.py",
     "simulated": true,
-    "nativeFeature": "Claude tool use / programmatic tool calling"
+    "nativeFeature": "Claude 工具使用 / 程序化工具调用"
   },
   "ch04": {
-    "title": "Memory and Context Lab",
+    "title": "记忆与上下文实验室",
     "script": "labs/ch04/simulate.py",
     "simulated": true,
-    "nativeFeature": "Claude memory tool, context editing, Managed Agents memory"
+    "nativeFeature": "Claude 记忆工具、上下文编辑、Managed Agents 记忆"
   },
   "ch05": {
-    "title": "Eval Gate Runner",
+    "title": "评测门运行器",
     "script": "labs/ch05/simulate.py",
     "simulated": true,
-    "nativeFeature": "Managed Agents eval-driven slide deck"
+    "nativeFeature": "Managed Agents 评测驱动的幻灯片"
   },
   "ch06": {
-    "title": "Mission Control Simulator",
+    "title": "任务控制台模拟器",
     "script": "labs/ch06/simulate.py",
     "simulated": true,
-    "nativeFeature": "Claude Managed Agents multi-agent systems"
+    "nativeFeature": "Claude Managed Agents 多 Agent 系统"
   },
   "ch07": {
-    "title": "Security Sandbox Replay",
+    "title": "安全沙箱回放",
     "script": "labs/ch07/simulate.py",
     "simulated": true,
-    "nativeFeature": "Managed Agents security review workflow"
+    "nativeFeature": "Managed Agents 安全审查工作流"
   },
   "ch08": {
-    "title": "Product Readiness Auditor",
+    "title": "产品就绪度审计器",
     "script": "labs/ch08/simulate.py",
     "simulated": true,
-    "nativeFeature": "How We Claude Code phases"
+    "nativeFeature": "How We Claude Code 各阶段"
   },
   "ch09": {
-    "title": "Afterschool AI OS Readiness",
+    "title": "Afterschool AI OS 就绪检查",
     "script": "labs/ch09/simulate.py",
     "simulated": true,
-    "nativeFeature": "Claude Managed Agents on-call team"
+    "nativeFeature": "Claude Managed Agents 值班团队"
   }
 }

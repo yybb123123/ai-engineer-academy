@@ -1,62 +1,62 @@
-# Visual Review
+# 视觉评审
 
-The design target is **Editorial Comic × Engineering Simulator × Technical Card Game**: warm paper, ink rules, hard offset shadows, halftone texture, a consistent comic cast, technical cards, and visible engineering constraints. It intentionally avoids large purple gradients, glassmorphism, glow borders, generic AI icon walls, and SaaS dashboard styling.
+设计目标是**编辑漫画 × 工程模拟器 × 技术卡牌游戏**：暖色纸张、墨线分隔、硬边偏移阴影、半调网点纹理、统一的漫画角色阵容、技术卡牌，以及清晰可见的工程约束。它有意避免大面积紫色渐变、玻璃拟态（glassmorphism）、发光边框、通用 AI 图标墙和 SaaS 仪表盘风格。
 
-## Reviewed screens
+## 已审查界面
 
-The following real screenshots were inspected after the final browser suite:
+在最终浏览器测试套件运行之后，检查了以下真实截图：
 
-- `tests/evidence/welcome-1280.png` — onboarding Welcome, cast, three promises, single Start button.
-- `tests/evidence/ch00-story-1280.png` — Story panel 1, character frame and dialogue panel separated; mission rail visible.
-- `tests/evidence/ch00-practice-1280.png` — guided Request Composer, right shift brief and hints.
-- `tests/evidence/ch00-review-complete-1280.png` — explicit completion summary with what was completed, what was practiced, and next.
-- `tests/evidence/home-after-ch00-1280.png` — post-review home, Continue Learning, chapter grid.
-- `tests/evidence/home-1280x720.png`, `home-1440x900.png`, `home-1920x1080.png` — home at all target viewports.
-- `tests/evidence/practice-1280x720.png`, `practice-1440x900.png`, `practice-1920x1080.png` — Chapter 02 model marketplace practice at all target viewports.
-- `tests/evidence/ch01-story-1280.png` — next chapter Story after unlock.
-- `tests/evidence/ch09-review-complete-1280.png` — capstone complete and skill map showing level updates.
-- `tests/evidence/tutor-1280.png` — Socratic tutor dialog, offline label, one-question style.
-- `tests/evidence/portfolio-1280.png` — generated portfolio documents and download actions.
-- `tests/evidence/cards-1280.png`, `glossary-1280.png`, `sources-1280.png`, `settings-1280.png`.
+- `tests/evidence/welcome-1280.png` — 新手引导欢迎页、角色阵容、三项承诺、单个“开始”按钮。
+- `tests/evidence/ch00-story-1280.png` — 剧情第 1 格，角色画框与对话面板分离；任务侧栏可见。
+- `tests/evidence/ch00-practice-1280.png` — 引导式请求组装器，右侧阶段简报与提示。
+- `tests/evidence/ch00-review-complete-1280.png` — 明确的完成摘要，列出已完成内容、练习过的内容以及下一步。
+- `tests/evidence/home-after-ch00-1280.png` — 复盘后的首页、“继续学习”按钮、章节网格。
+- `tests/evidence/home-1280x720.png`、`home-1440x900.png`、`home-1920x1080.png` — 首页在全部目标视口下的显示。
+- `tests/evidence/practice-1280x720.png`、`practice-1440x900.png`、`practice-1920x1080.png` — 第 02 章模型市场练习在全部目标视口下的显示。
+- `tests/evidence/ch01-story-1280.png` — 解锁后下一章的剧情。
+- `tests/evidence/ch09-review-complete-1280.png` — 最终项目已完成，技能地图显示等级更新。
+- `tests/evidence/tutor-1280.png` — 苏格拉底式导师对话框、离线标注、单问题风格。
+- `tests/evidence/portfolio-1280.png` — 生成的作品集文档与下载操作。
+- `tests/evidence/cards-1280.png`、`glossary-1280.png`、`sources-1280.png`、`settings-1280.png`。
 
-## Checks
+## 检查项
 
-### Character and dialogue separation
+### 角色与对话分离
 
-- Story layout uses two grid regions: a bordered figure frame for the character, and a separate `.dialogue-panel`.
-- Dialogue, speaker labels, aside text, and mission captions never overlay the portrait.
-- Onboarding uses separate framed portraits with captions below; the small "Studio rule" note overlaps the lower edge of a portrait card, not the face or dialogue.
+- 剧情布局使用两个网格区域：带边框的角色画框，以及独立的 `.dialogue-panel`。
+- 对话、说话者标签、旁白文字和任务说明绝不叠在角色肖像上。
+- 新手引导使用独立带框的肖像，下方配有说明文字；较小的“工作室守则”说明会叠在肖像卡片下边缘，而不是脸部或对话上。
 
-### Layout and overflow
+### 布局与溢出
 
-- Browser tests assert `document.documentElement.scrollWidth <= innerWidth` at 1280×720, 1440×900, and 1920×1080 for home, practice, cards, glossary, and sources.
-- Card content is not fixed-height; long definitions/limits wrap. Code blocks scroll internally if needed.
-- The mission layout keeps the chapter rail, stage region, and shift brief separate. At 1280×720 the main content scrolls within `#stage-content`; the footer Next/Back and shift brief remain reachable outside that scroll region.
-- The fixed footer does not overlap panels; it is a flex child below the scrollable stage content.
+- 浏览器测试在 1280×720、1440×900 和 1920×1080 下对首页、练习、卡牌、术语表和来源断言 `document.documentElement.scrollWidth <= innerWidth`。
+- 卡牌内容不是固定高度；较长的定义/局限会换行。代码块在需要时于内部滚动。
+- 任务布局让章节栏、阶段区域和阶段简报彼此分离。在 1280×720 下，主内容在 `#stage-content` 内滚动；页脚的“下一步/返回”和阶段简报位于该滚动区域之外，仍可访问。
+- 固定页脚不会与面板重叠；它是可滚动阶段内容下方的一个 flex 子元素。
 
-### Control spacing
+### 控件间距
 
-- Home at all three targets has no overlapping visible buttons in the automated check.
-- The automated suite also checks visible controls have accessible names on Welcome, Story, Home, Portfolio, Practice on three viewports, and Settings.
-- Buttons are standard `<button>` / `<a>` elements with visible labels or aria-labels; disabled controls are visibly dimmed and do not pretend to be active.
+- 自动化检查中，首页在全部三个目标视口下均无重叠的可见按钮。
+- 自动化套件还会在欢迎页、剧情、首页、作品集、三种视口下的练习以及设置页中检查可见控件是否具有可访问名称。
+- 按钮是标准的 `<button>` / `<a>` 元素，具有可见标签或 aria-label；禁用控件会明显变暗，不会伪装成可点击状态。
 
-### Readability and type
+### 可读性与字体
 
-- Headlines use a high-contrast serif; labels and code use monospace; body copy uses a sans stack with Chinese fallback fonts.
-- Ordinary interface controls are English (Start, Continue, Practice, Challenge, Lab, Review, Run, Next, Back, Submit, Hint).
-- Chinese teaching explanations and English technical terms coexist; first mentions such as Context Window（上下文窗口） are bilingual.
-- No garbled text was observed in screenshots; Chinese glyphs rendered through the system font stack.
+- 标题使用高对比衬线字体；标签与代码使用等宽字体；正文使用带中文回退字体的无衬线字体栈。
+- 界面普通文案为中文（开始、继续学习、剧情、学习、练习、挑战、实验、复盘、运行、下一步、返回、提交、提示等），技术术语、产品名与品牌保留英文。
+- 中文教学说明与英文技术术语共存；首次出现时使用双语，例如 Context Window（上下文窗口）。
+- 截图中未观察到乱码；中文字形通过系统字体栈渲染。
 
-### Information density
+### 信息密度
 
-- Learn shows one concept card at a time with tabs and a single interactive demonstration below.
-- Practice/Challenge show the current task, scenario, interaction, and feedback; the extended brief lives in the right rail.
-- Review asks one question at a time before showing results.
-- AI Tutor opens a modal instead of crowding the main flow.
+- 学习阶段一次显示一张概念卡，上方为标签页，下方为单个互动演示。
+- 练习/挑战显示当前任务、场景、互动和反馈；详细简报位于右侧栏。
+- 复盘每次只问一个问题，随后显示结果。
+- AI 导师以模态弹窗打开，而不是挤占主流程。
 
-## Known visual limitations
+## 已知视觉局限
 
-- At 1280×720 a long guided step may require scrolling within the stage region; this is intentional for density, not hidden content. The user can still see the task objective and hints in the shift brief.
-- There is no audio and no custom icon font; all icons are inline SVG.
-- Small mobile layouts are implemented but the visual acceptance here targets 1280–1920 desktop viewports.
-- The home "Studio rule" note in onboarding overlaps the bottom of a character card (not face/dialogue) as a deliberate collage element.
+- 在 1280×720 下，较长的引导步骤可能需要在阶段区域内滚动；这是出于信息密度的有意设计，并非隐藏内容。用户仍可在阶段简报中看到任务目标和提示。
+- 没有音频，也没有自定义图标字体；所有图标都是内联 SVG。
+- 已实现小屏移动端布局，但此处的视觉验收针对 1280–1920 的桌面视口。
+- 新手引导首页的“工作室守则”说明作为有意的拼贴元素，叠在角色卡底部（不是脸部或对话）。

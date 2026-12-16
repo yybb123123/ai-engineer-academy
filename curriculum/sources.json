@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-15",
-  "note": "Links below are pinned to the commit hashes of the local source checkouts inspected for this project. Official workshop materials are not maintained by Anthropic; this game is an independent educational adaptation, not an official Anthropic training product.",
+  "note": "下方链接固定为本项目所检查的本地源代码检出对应的 commit 哈希。官方工作坊材料并非由 Anthropic 维护；本游戏是一个独立的教育性改编，不是 Anthropic 的官方培训产品。",
   "sources": [
     {
       "id": "ga",
@@ -9,16 +9,16 @@
       "url": "https://github.com/HKUDS/Game-Anything",
       "commit": "5583153eb942ab2e9d895acaa24a727dfe5f70c8",
       "license": "MIT",
-      "localPath": "~/Projects/AI-Engineering-Game-Lab/game-anything (existing, not modified)",
+      "localPath": "~/Projects/AI-Engineering-Game-Lab/game-anything（本地已有，未修改）",
       "usedFor": [
-        "Lightweight plain-ESM game delivery pattern",
-        "Game-Anything manifest and local-serve conventions",
-        "Playwright browser-verification approach",
-        "Play. Learn. Iterate. product principle"
+        "轻量的纯 ESM 游戏交付模式",
+        "Game-Anything 的 manifest 与本地服务约定",
+        "Playwright 浏览器验证方法",
+        "“玩、学、迭代”（Play. Learn. Iterate.）产品原则"
       ],
       "notUsed": [
-        "No Docker or cloud requirement",
-        "No external art assets were copied from its games"
+        "不要求 Docker 或云服务",
+        "未从其游戏中复制任何外部美术资源"
       ]
     },
     {
@@ -29,14 +29,14 @@
       "commit": "2c65d16c6de16f8f24117d539a712ea706b5dee7",
       "license": "Apache-2.0",
       "localPath": "sources/cwc-workshops",
-      "note": "The README states workshop materials are not maintained and do not accept contributions. They are the primary workshop source for this curriculum.",
+      "note": "README 说明工作坊材料不再维护，也不接受贡献。它们是本课程的主要工作坊来源。",
       "usedFor": [
-        "Agent fundamentals through Claude platform building blocks",
-        "Eval-driven development",
-        "Multi-agent decomposition and production concerns",
-        "Memory and context management",
-        "Model selection and eval auditing",
-        "Product workflow"
+        "基于 Claude 平台构建模块的 Agent 基础",
+        "评测驱动开发",
+        "多 Agent 拆解与生产环境考量",
+        "记忆与上下文管理",
+        "模型选择与评测审计",
+        "产品工作流"
       ]
     },
     {
@@ -48,11 +48,11 @@
       "license": "Apache-2.0",
       "localPath": "sources/agent-sdk-workshop",
       "usedFor": [
-        "Agent loop and tool patterns",
-        "Decision-driven configuration teaching",
-        "Subagent and memory design as supplemental labs"
+        "Agent 循环与工具模式",
+        "决策驱动的配置教学",
+        "作为补充实验的子 Agent 与记忆设计"
       ],
-      "boundary": "Claude Agent SDK experiments require the Anthropic SDK/API and are not silently reimplemented as DeepSeek calls."
+      "boundary": "Claude Agent SDK 实验需要 Anthropic SDK/API，不会悄悄改写成 DeepSeek 调用。"
     },
     {
       "id": "courses",
@@ -63,12 +63,12 @@
       "license": "CC-BY-NC-4.0",
       "localPath": "sources/courses",
       "usedFor": [
-        "API fundamentals: system/user messages, models, parameters",
-        "Tool use workflow",
-        "Prompt evaluation and grading",
-        "Real-world prompting"
+        "API 基础：System Prompt/User Message、模型与参数",
+        "工具使用工作流",
+        "提示词评测与评分",
+        "真实场景提示词"
       ],
-      "licenseNote": "Attribution-NonCommercial 4.0. This course is a non-commercial educational adaptation. Original course text is not reproduced as a substitute for the course."
+      "licenseNote": "Attribution-NonCommercial 4.0（署名—非商业性使用 4.0）。本课程属于非商业性教育改编，未复制原课程文本以替代原课程。"
     },
     {
       "id": "cookbooks",
@@ -79,10 +79,10 @@
       "license": "MIT",
       "localPath": "sources/claude-cookbooks",
       "usedFor": [
-        "Agent security review and prompt-injection review concepts",
-        "Human-in-the-loop approval patterns",
-        "Orchestrator/worker and latency-budget patterns",
-        "Evaluation and tool-use examples"
+        "Agent 安全审查与提示注入审查概念",
+        "人工参与（Human-in-the-loop）审批模式",
+        "编排器/工作者与延迟预算模式",
+        "评测与工具使用示例"
       ]
     },
     {
@@ -94,13 +94,13 @@
       "license": "MIT",
       "localPath": "sources/agent_skills",
       "usedFor": [
-        "Skill map with levels 0-5",
-        "Short diagnostic",
-        "One main question at a time",
-        "Earned level increases and spaced review",
-        "Strict but non-flattering feedback"
+        "0-5 级技能图谱",
+        "简短诊断",
+        "一次只问一个主问题",
+        "通过实践赢得等级提升与间隔复习",
+        "严格但不吹捧的反馈"
       ]
     }
   ],
-  "adaptationStatement": "All scenarios, clients, models, costs, benchmarks, school records, names, and dialogues in the game are fictional teaching material unless clearly labelled as an official source. Costs, latencies, and quality numbers are simulated teaching assumptions, not Anthropic benchmarks. Simulated lab output is never presented as a live API result."
+  "adaptationStatement": "除非明确标注为官方来源，游戏中的所有场景、客户、模型、成本、基准、学校记录、姓名和对话均为虚构教学材料。成本、延迟和质量数字均为模拟教学假设，而非 Anthropic 的基准。模拟实验的输出绝不会被呈现为实时 API 结果。"
 }

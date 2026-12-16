@@ -6,11 +6,11 @@ export function renderChapterRail(host, ctx, currentChapterId) {
   const { progress, chapters } = ctx;
   host.innerHTML = `
     <div class="rail-head">
-      <div class="kicker">CHAPTER MAP</div>
-      <h2>10 shifts</h2>
-      <p>Evidence unlocks the next issue.</p>
+      <div class="kicker">章节地图</div>
+      <h2>10 个章节</h2>
+      <p>证据解锁下一章节。</p>
     </div>
-    <nav class="chapter-list" aria-label="Chapter map">
+    <nav class="chapter-list" aria-label="章节地图">
       ${chapters.map((chapter) => {
         const unlocked = chapterUnlocked(progress, chapter.id);
         const complete = stageCompleted(progress, chapter.id, 'review');
@@ -19,20 +19,20 @@ export function renderChapterRail(host, ctx, currentChapterId) {
           const done = stageCompleted(progress, chapter.id, stage);
           const open = unlocked && stageUnlocked(progress, chapter.id, stage);
           const current = chapter.id === currentChapterId && stage === ctx.currentStage;
-          return `<span class="stage-pip ${done ? 'done' : open ? 'open' : 'closed'} ${current ? 'current' : ''}" title="${escapeHtml(STAGE_LABELS[stage])}${done ? ' · complete' : open ? '' : ' · locked'}"></span>`;
+          return `<span class="stage-pip ${done ? 'done' : open ? 'open' : 'closed'} ${current ? 'current' : ''}" title="${escapeHtml(STAGE_LABELS[stage])}${done ? ' · 已完成' : open ? '' : ' · 未解锁'}"></span>`;
         }).join('');
         const inner = `<span class="chapter-index">${escapeHtml(chapter.number)}</span>
           <span class="chapter-rail-text"><strong>${escapeHtml(chapter.title)}</strong><small>${escapeHtml(chapter.mechanism)}</small><span class="pips">${pips}</span></span>
-          ${complete ? '<span class="rail-check" aria-label="Complete">✓</span>' : ''}${!unlocked ? '<span class="rail-lock" aria-label="Locked">▣</span>' : ''}`;
+          ${complete ? '<span class="rail-check" aria-label="已完成">✓</span>' : ''}${!unlocked ? '<span class="rail-lock" aria-label="已锁定">▣</span>' : ''}`;
         if (!unlocked) {
-          return `<div class="chapter-link locked" data-testid="chapter-link-${escapeHtml(chapter.id)}" aria-disabled="true" title="Finish the previous chapter review first.">${inner}</div>`;
+          return `<div class="chapter-link locked" data-testid="chapter-link-${escapeHtml(chapter.id)}" aria-disabled="true" title="请先完成上一章的复盘。">${inner}</div>`;
         }
         return `<a class="chapter-link ${chapter.id === currentChapterId ? 'is-current' : ''}" href="#/chapter/${escapeHtml(chapter.id)}/${escapeHtml(target)}" data-testid="chapter-link-${escapeHtml(chapter.id)}" ${chapter.id === currentChapterId ? 'aria-current="page"' : ''}>${inner}</a>`;
       }).join('')}
     </nav>
     <div class="rail-foot">
-      <div class="rail-progress"><span>LOCAL PROGRESS</span><strong>${Object.values(progress.chapters).filter((c) => c.stages?.review?.completed).length} / ${chapters.length} chapters</strong></div>
-      <p>Saved in this browser only. No account, cloud, or paid database.</p>
+      <div class="rail-progress"><span>本地进度</span><strong>${Object.values(progress.chapters).filter((c) => c.stages?.review?.completed).length} / ${chapters.length} 个章节</strong></div>
+      <p>仅保存在此浏览器中。无需账号、云端或付费数据库。</p>
     </div>`;
 }
 
@@ -55,51 +55,51 @@ export function renderMissionRail(host, ctx, chapter, stage, meta, completed) {
     const showSolution = Boolean(meta.solution) && hintsUsed >= 4 && (solutionShown || completed);
     host.innerHTML = `
       <div class="rail-brief-head">
-        <div class="kicker">SHIFT BRIEF · ${escapeHtml(meta.stageLabel.toUpperCase())}</div>
+        <div class="kicker">阶段简报 · ${escapeHtml(meta.stageLabel.toUpperCase())}</div>
         <h2>${escapeHtml(chapter.title)}</h2>
         <div class="rail-status-row">
           <span class="status-tag">${escapeHtml(meta.difficulty)}</span>
-          <span class="status-tag">~${meta.minutes} min</span>
-          ${completed ? '<span class="status-tag status-done">COMPLETE</span>' : ''}
+          <span class="status-tag">约 ${meta.minutes} 分钟</span>
+          ${completed ? '<span class="status-tag status-done">已完成</span>' : ''}
         </div>
       </div>
 
       <section class="rail-section">
-        <h3>Current Objective</h3>
+        <h3>当前目标</h3>
         <p>${escapeHtml(meta.objective)}</p>
       </section>
       <section class="rail-section">
-        <h3>Why This Matters</h3>
+        <h3>为什么重要</h3>
         <p>${escapeHtml(meta.why)}</p>
       </section>
       <section class="rail-section">
-        <h3>What To Do</h3>
+        <h3>操作步骤</h3>
         <ol class="rail-steps">${(meta.whatToDo || []).map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
       </section>
       <section class="rail-section rail-done-when">
-        <h3>Completion Criteria</h3>
+        <h3>完成标准</h3>
         <p>${escapeHtml(meta.completion)}</p>
       </section>
       <section class="rail-section rail-skills">
-        <h3>Skills on this shift</h3>
+        <h3>本阶段技能</h3>
         <div class="skill-chips">${skillList.map((skill) => {
           const level = ctx.progress.skills[skill.id]?.level || 0;
-          return `<span class="skill-chip">${escapeHtml(skill.name)} <b>L${level}</b></span>`;
+          return `<span class="skill-chip">${escapeHtml(skill.name)} <b>等级 ${level}</b></span>`;
         }).join('')}</div>
       </section>
       <section class="rail-section hints-box">
-        <div class="hints-title"><h3>Available Hints</h3><span class="hint-count">${hintsUsed} / ${Math.min(4, hints.length)}</span></div>
-        <p class="microcopy">Hints reveal progressively. Using hints is allowed; it reduces independence evidence.</p>
+        <div class="hints-title"><h3>可用提示</h3><span class="hint-count">${hintsUsed} / ${Math.min(4, hints.length)}</span></div>
+        <p class="microcopy">提示会逐步揭示。可以使用提示，但会减少独立性证据。</p>
         <div class="revealed-hints">${hints.slice(0, hintsUsed).map((hint, i) => `<div class="revealed-hint"><span>${i + 1}</span><p>${escapeHtml(hint)}</p></div>`).join('')}</div>
-        ${completed ? '<div class="callout-neutral compact">Hints are preserved from your run. Replay the stage to try independently.</div>' : `<button class="btn btn-quiet" type="button" data-testid="hint-button" ${hintsUsed >= 4 ? 'disabled' : ''}>${hintsUsed >= 4 ? 'All hints revealed' : `Reveal Hint ${hintsUsed + 1} / 4`}</button>`}
-        ${meta.solution && hintsUsed >= 4 ? `<button class="btn btn-quiet" type="button" data-testid="solution-button" ${solutionShown || completed ? 'disabled' : ''}>${solutionShown || completed ? 'Solution shown' : 'Show full solution'}</button>` : ''}
-        ${showSolution ? `<div class="solution-box"><strong>Full solution</strong><p>${escapeHtml(meta.solution)}</p></div>` : ''}
-        ${meta.solution && hintsUsed < 4 ? '<p class="microcopy">The full solution unlocks after all four hints. Try the task before using it.</p>' : ''}
+        ${completed ? '<div class="callout-neutral compact">你使用过的提示会被保留。重玩本阶段可以独立尝试。</div>' : `<button class="btn btn-quiet" type="button" data-testid="hint-button" ${hintsUsed >= 4 ? 'disabled' : ''}>${hintsUsed >= 4 ? '已显示全部提示' : `显示提示 ${hintsUsed + 1} / 4`}</button>`}
+        ${meta.solution && hintsUsed >= 4 ? `<button class="btn btn-quiet" type="button" data-testid="solution-button" ${solutionShown || completed ? 'disabled' : ''}>${solutionShown || completed ? '已显示完整解答' : '显示完整解答'}</button>` : ''}
+        ${showSolution ? `<div class="solution-box"><strong>完整解答</strong><p>${escapeHtml(meta.solution)}</p></div>` : ''}
+        ${meta.solution && hintsUsed < 4 ? '<p class="microcopy">使用完全部四个提示后才会解锁完整解答。请先尝试完成任务。</p>' : ''}
       </section>
       <section class="rail-tutor">
-        <h3>AI Tutor</h3>
-        <p>${ctx.progress.settings.mode === 'simulation' ? 'Simulation Tutor is available with no API call.' : ctx.progress.settings.mode === 'deepseek' ? 'DeepSeek Mode uses the optional local server proxy only after you confirm a paid API request.' : 'Native Claude Mode: this app does not proxy Anthropic; local Socratic guidance remains available.'} One main question at a time.</p>
-        <button class="btn btn-dark" type="button" data-testid="ask-tutor">Ask Tutor</button>
+        <h3>AI 导师</h3>
+        <p>${ctx.progress.settings.mode === 'simulation' ? '模拟导师可用，不会调用 API。' : ctx.progress.settings.mode === 'deepseek' ? 'DeepSeek 模式仅在你确认付费 API 请求后，才会使用可选的本地服务器代理。' : '原生 Claude 模式：本应用不代理 Anthropic；本地苏格拉底式引导仍然可用。'}每次只问一个主要问题。</p>
+        <button class="btn btn-dark" type="button" data-testid="ask-tutor">向导师提问</button>
       </section>
     `;
     const hintButton = host.querySelector('[data-testid="hint-button"]');

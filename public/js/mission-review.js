@@ -1,11 +1,12 @@
 import { escapeHtml, bar } from './dom.js';
 import { SKILLS, LEVELS } from './progress.js';
+import { STAGE_LABELS } from './mission-meta.js';
 
 function skillRow(skillId, progress) {
   const skill = SKILLS.find((s) => s.id === skillId);
   if (!skill) return '';
   const level = progress.skills[skillId]?.level || 0;
-  return `<div class="review-skill-row"><div><strong>${escapeHtml(skill.name)}</strong><small>${escapeHtml(skill.zh)} · ${escapeHtml(LEVELS[level].code)}</small></div>${bar(level, 5, 'bar-teal')}<span class="level-number">L${level}</span></div>`;
+  return `<div class="review-skill-row"><div><strong>${escapeHtml(skill.name)}</strong><small>${escapeHtml(skill.zh)} · ${escapeHtml(LEVELS[level].code)}</small></div>${bar(level, 5, 'bar-teal')}<span class="level-number">等级 ${level}</span></div>`;
 }
 
 export function renderReviewView(host, ctx, chapter, meta, { replaying = false } = {}) {
@@ -30,34 +31,34 @@ export function renderReviewView(host, ctx, chapter, meta, { replaying = false }
     }
     const stageRows = Object.entries(progress.chapters[chapter.id]?.stages || {}).map(([stage, state]) => {
       if (!state || !state.completed) return null;
-      return `<div class="review-evidence-row"><span>${escapeHtml(stage.toUpperCase())}</span><strong>${state.score !== undefined ? state.score + '%' : 'DONE'}</strong></div>`;
+      return `<div class="review-evidence-row"><span>${escapeHtml(STAGE_LABELS[stage] || stage.toUpperCase())}</span><strong>${state.score !== undefined ? state.score + '%' : '已完成'}</strong></div>`;
     }).filter(Boolean);
     root.innerHTML = `
       <div class="stage-head-card review-head">
-        <div class="section-kicker">Review · ${escapeHtml(chapter.review.title)}</div>
-        <h2>What survived the shift?</h2>
-        <p class="lead-copy">You are not here to prove you memorized terms. You are here to name evidence, spot a gap, and decide what to review next.</p>
-        ${replaying ? '<div class="callout-neutral compact">Replay mode: this review is already complete. Another review can change your skill evidence.</div>' : ''}
+        <div class="section-kicker">复盘 · ${escapeHtml(chapter.review.title)}</div>
+        <h2>这一阶段留下了什么？</h2>
+        <p class="lead-copy">你来这里不是证明自己背下了术语，而是说出证据、发现缺口，并决定下一步复习什么。</p>
+        ${replaying ? '<div class="callout-neutral compact">重玩模式：本次复盘已完成。再次复盘会改变你的技能证据。</div>' : ''}
       </div>
       <div class="review-top-grid">
         <section class="review-card">
-          <div class="section-kicker">Chapter skills</div>
+          <div class="section-kicker">本章技能</div>
           ${(chapter.skills || []).map((skillId) => skillRow(skillId, progress)).join('')}
-          <div class="section-kicker spaced">Evidence from this chapter</div>
-          ${stageRows.length ? stageRows.join('') : '<p class="microcopy">No completed stages recorded yet.</p>'}
+          <div class="section-kicker spaced">本章证据</div>
+          ${stageRows.length ? stageRows.join('') : '<p class="microcopy">尚未记录已完成阶段。</p>'}
         </section>
         <section class="review-card">
-          <div class="section-kicker">Reflection prompts</div>
+          <div class="section-kicker">反思问题</div>
           ${(chapter.review.reflectionPrompts || []).map((prompt) => `<blockquote class="reflection-question">${escapeHtml(prompt)}</blockquote>`).join('')}
         </section>
       </div>
       <section class="knowledge-check">
-        <div class="check-progress"><span>KNOWLEDGE CHECK</span><strong>${index + 1} / ${questions.length}</strong></div>
+        <div class="check-progress"><span>知识检查</span><strong>${index + 1} / ${questions.length}</strong></div>
         <h3>${escapeHtml(question.prompt)}</h3>
         <div class="choice-list">${question.options.map((option) => `<button class="option-card ${selected === option.id ? 'is-selected' : ''} ${checked && option.correct ? 'is-correct' : ''}" type="button" data-review-option="${escapeHtml(option.id)}" data-testid="review-option-${escapeHtml(question.id)}-${escapeHtml(option.id)}" ${checked ? 'disabled' : ''}><span class="option-marker">${selected === option.id ? '●' : '○'}</span><span>${escapeHtml(option.text)}</span></button>`).join('')}</div>
         <div class="action-row">
-          <button class="btn btn-primary" type="button" data-review-check data-testid="review-check" ${!selected || checked ? 'disabled' : ''}>Check answer</button>
-          ${checked ? `<button class="btn btn-primary" type="button" data-review-next data-testid="review-next">${index === questions.length - 1 ? 'See the review result' : 'Next question'}</button>` : ''}
+          <button class="btn btn-primary" type="button" data-review-check data-testid="review-check" ${!selected || checked ? 'disabled' : ''}>检查答案</button>
+          ${checked ? `<button class="btn btn-primary" type="button" data-review-next data-testid="review-next">${index === questions.length - 1 ? '查看复盘结果' : '下一题'}</button>` : ''}
         </div>
         <div class="task-feedback" data-review-feedback role="status"></div>
       </section>`;
@@ -72,7 +73,7 @@ export function renderReviewView(host, ctx, chapter, meta, { replaying = false }
       checked = true;
       answers[index] = { questionId: question.id, selected: option.id, correct: Boolean(option.correct) };
       render();
-      root.querySelector('[data-review-feedback]').innerHTML = `<span class="result-stamp ${option.correct ? 'good' : 'bad'}">${option.correct ? 'CORRECT' : 'NOT QUITE'}</span><p>${escapeHtml(question.explanation)}</p>`;
+      root.querySelector('[data-review-feedback]').innerHTML = `<span class="result-stamp ${option.correct ? 'good' : 'bad'}">${option.correct ? '正确' : '不太对'}</span><p>${escapeHtml(question.explanation)}</p>`;
     });
     const next = root.querySelector('[data-review-next]');
     if (next) next.addEventListener('click', () => {
@@ -93,26 +94,26 @@ export function renderReviewView(host, ctx, chapter, meta, { replaying = false }
     const score = total ? Math.round((correct / total) * 100) : 0;
     root.innerHTML = `
       <div class="stage-head-card review-head">
-        <div class="section-kicker">Review result</div>
-        <h2>${correct} / ${total} correct · ${score}%</h2>
-        <p class="lead-copy">${score >= 90 ? 'Strong recall. Only evidence across independent work should move you to mastery.' : score >= 70 ? 'The core idea is within reach; the gaps below are useful, not shameful.' : 'This is a signal to revisit the chapter using a hint-guided replay. Mastery is earned over more than one check.'}</p>
+        <div class="section-kicker">复盘结果</div>
+        <h2>${correct} / ${total} 正确 · ${score}%</h2>
+        <p class="lead-copy">${score >= 90 ? '记忆牢固。只有跨独立任务的证据才能让你达到精熟。' : score >= 70 ? '核心思路已经不远；下面的缺口是有用的线索，而不是丢脸的事。' : '这是一个信号：借助提示重玩来重新学习本章。精熟需要通过不止一次检查来获得。'}</p>
       </div>
       <div class="review-top-grid">
         <section class="review-card">
-          <div class="section-kicker">Your answers</div>
+          <div class="section-kicker">你的答案</div>
           ${answers.map((answer) => {
             const q = questions.find((x) => x.id === answer.questionId);
             return `<div class="review-answer ${answer.correct ? 'ok' : 'bad'}"><span>${answer.correct ? '✓' : '×'}</span><p><strong>${escapeHtml(q?.prompt)}</strong><br>${escapeHtml(q?.explanation)}</p></div>`;
           }).join('')}
         </section>
         <section class="review-card">
-          <div class="section-kicker">Skill map before update</div>
+          <div class="section-kicker">更新前的技能地图</div>
           ${(chapter.skills || []).map((skillId) => skillRow(skillId, progress)).join('')}
-          <p class="microcopy">Updating records evidence, may lower a level after a failed review, and schedules an interval review.</p>
+          <p class="microcopy">更新会记录证据，复盘未通过时可能降低等级，并安排一次间隔复习。</p>
         </section>
       </div>
       <div class="action-row">
-        <button class="btn btn-primary btn-big" type="button" data-review-finish data-testid="review-finish">Update Skill Map & Schedule Review</button>
+        <button class="btn btn-primary btn-big" type="button" data-review-finish data-testid="review-finish">更新技能地图并安排复盘</button>
       </div>
       <div class="task-feedback" data-review-final role="status"></div>`;
     root.querySelector('[data-review-finish]').addEventListener('click', () => {

@@ -1,144 +1,144 @@
-# Test Report
+# 测试报告
 
-**Date:** 2026-12-15 (America/New_York)  
-**Machine:** MacBook Air, Apple M1, 8 GB RAM, macOS 26.5.2  
-**Runtime:** Node.js v22.22.1, npm 10.9.4, Python 3.8.0, Google Chrome (Playwright `channel: 'chrome'`)  
-**Test server:** `http://127.0.0.1:4399`, launched by `tests/e2e.test.mjs` with empty `DEEPSEEK_API_KEY` and `ANTHROPIC_API_KEY` so no-key behavior is tested deliberately.  
-**App server:** `http://127.0.0.1:4320`.
+**日期：** 2026-12-15（America/New_York）  
+**机器：** MacBook Air、Apple M1、8 GB 内存、macOS 26.5.2  
+**运行环境：** Node.js v22.22.1、npm 10.9.4、Python 3.8.0、Google Chrome（Playwright `channel: 'chrome'`）  
+**测试服务器：** `http://127.0.0.1:4399`，由 `tests/e2e.test.mjs` 启动，并将 `DEEPSEEK_API_KEY` 与 `ANTHROPIC_API_KEY` 设为空，以便有意测试无密钥时的行为。  
+**应用服务器：** `http://127.0.0.1:4320`。
 
-No Docker, no database, no cloud, and no local LLM were used. No paid API call was made.
+未使用 Docker、数据库、云服务或本地 LLM。未发起任何付费 API 调用。
 
-## Mandatory gate
+## 强制门禁
 
-Command actually executed:
+实际执行的命令：
 
 ```bash
 bash scripts/verify.sh --full
 ```
 
-Result: **exit code 0**, `tests/evidence/summary.json` → `"result": "pass"`.
+结果：**exit code 0**，`tests/evidence/summary.json` → `"result": "pass"`。
 
-| Gate step | Command | Result | Evidence |
+| 门禁步骤 | 命令 | 结果 | 证据 |
 |---|---|---|---|
-| Static syntax | `node --check` over frontend/server/E2E files | exit 0 | `tests/evidence/static.log` |
-| Node tests | `npm test` | exit 0; **27/27 pass** | `tests/evidence/tests.log` |
-| Browser E2E | `node tests/e2e.test.mjs` | exit 0; **8/8 results pass** | `tests/evidence/e2e-summary.json`, `tests/evidence/e2e.log` |
+| 静态语法 | 对前端/服务端/E2E 文件运行 `node --check` | exit 0 | `tests/evidence/static.log` |
+| Node 测试 | `npm test` | exit 0；**27/27 pass** | `tests/evidence/tests.log` |
+| 浏览器 E2E | `node tests/e2e.test.mjs` | exit 0；**8/8 results pass** | `tests/evidence/e2e-summary.json`、`tests/evidence/e2e.log` |
 
-`npm test` breakdown: **13 unit tests**, **10 data/curriculum tests**, **4 lab simulation tests**.
+`npm test` 细分：**13 个单元测试**、**10 个数据/课程测试**、**4 个实验模拟测试**。
 
-The full run's E2E duration was about **63 seconds**; the total suite (including unit/data/lab) was longer but still a single short local verification. All evidence is under `tests/evidence/`.
+完整运行的 E2E 耗时约 **58 秒**；总测试套件（含单元/数据/实验测试）更久，但仍只是一次简短的本地验证。所有证据都位于 `tests/evidence/` 下。
 
-## Browser tests (real Chrome via Playwright)
+## 浏览器测试（通过 Playwright 驱动真实 Chrome）
 
-The E2E suite is `tests/e2e.test.mjs`. It launches Chrome, navigates the real UI, clicks the real controls, uses localStorage, downloads real generated files, and watches console/page errors and external network requests.
+E2E 测试套件为 `tests/e2e.test.mjs`。它会启动 Chrome，操作真实界面，点击真实控件，使用 localStorage，下载真实生成的文件，并监控控制台/页面错误与外部网络请求。
 
-### 1. New player → first chapter → refresh → next chapter
+### 1. 新玩家 → 首章 → 刷新 → 下一章
 
-Tested in one fresh browser context:
+在一个全新的浏览器上下文中测试：
 
-1. Base URL opens Welcome (not a free-exploration dashboard).
-2. Profile form accepts name and coding experience.
-3. Five-question Skill Check proceeds one question at a time.
-4. Starting skill map appears; “Not sure” is available.
-5. Interactive Tutorial: click System Prompt, click User Message, select server-side key location, then Begin Mission 00.
-6. Chapter 00 Story: all 4 comic panels and Accept mission.
-7. Learn: all 11 concept cards and the Request X-Ray interaction, then Finish Learn.
-8. Practice: Request Composer solved interactively.
-9. Challenge: Harborlight Library code puzzle reordered and both fixes selected.
-10. Lab: local Python simulation actually called `POST /api/lab/run`; artifact recorded.
-11. Review: both knowledge-check questions answered through the UI; skill map updated.
-12. Refresh: route, completion state, and enabled Next survived.
-13. Home → Continue Learning opened Chapter 01 Story (next unlocked chapter).
-14. Sources modal opened from the chapter header and contained official repository/file links.
-15. Portfolio downloaded JSON, CSV, and Python simulation files; the JSON contained the real recorded artifacts.
+1. 访问基础 URL 会打开欢迎页（而不是自由探索仪表盘）。
+2. 档案表单接受姓名与编程经验。
+3. 五题能力检查逐题进行。
+4. 显示初始技能地图；“还不太确定”选项可用。
+5. 互动教程：点击 System Prompt，点击 User Message，选择服务端密钥位置，然后点击“开始任务 00”。
+6. 第 00 章剧情：查看全部 4 个漫画分格，并接受任务。
+7. 学习：查看全部 11 张概念卡，完成“检查这条请求”互动，然后完成学习。
+8. 练习：“请求组装器”任务已通过交互完成。
+9. 挑战：Harborlight Library 代码谜题已重新排序，且两处修复均已选中。
+10. 实验：本地 Python 模拟实际调用了 `POST /api/lab/run`，并记录了产物。
+11. 复盘：两道知识检查题均通过界面作答；技能地图已更新。
+12. 刷新后：路由、完成状态和已启用的“下一步”均保留。
+13. 首页 →“继续学习”打开了第 01 章剧情（下一个已解锁章节）。
+14. 从章节头部打开“来源”弹窗，其中包含官方仓库/文件链接。
+15. 作品集下载了 JSON、CSV 和 Python 模拟文件；JSON 中包含真实记录的产物。
 
-**Result:** PASS (10.3 s in the final full run).
+**结果：** PASS（最后一次完整运行中用时 11.1 秒）。
 
-### 2. Hints, solution gate, Simulation Tutor, API boundary
+### 2. 提示、完整解答门槛、模拟导师与 API 边界
 
-Seeded at Chapter 01 Practice:
+以第 01 章练习阶段为起点预置进度：
 
-- Revealed all 4 hints; the full-solution control became available only after that.
-- Opened the full solution.
-- Opened AI Tutor; the Simulation Tutor produced one open question, answered one local user message, and made **zero** `/api/tutor` calls.
-- Confirmed no DeepSeek button is shown in Simulation Mode.
-- Server no-key DeepSeek request: HTTP **503** with `deepseek_not_configured`.
-- Server wrong-mode request (`mode: "simulation"`): HTTP **400** with `deepseek_mode_required`.
-- Both boundary probes were executed from Node, not from the page, to avoid false browser console 503/400 messages.
+- 揭示了全部 4 条提示；之后“完整解答”控件才变为可用。
+- 打开了完整解答。
+- 打开 AI 导师；模拟导师提出了一个开放问题，回答了一条本地用户消息，并且**没有**发起任何 `/api/tutor` 调用。
+- 确认模拟模式下不显示 DeepSeek 按钮。
+- 服务器无密钥的 DeepSeek 请求：HTTP **503**，返回 `deepseek_not_configured`。
+- 服务器模式不匹配的请求（`mode: "simulation"`）：HTTP **400**，返回 `deepseek_mode_required`。
+- 两次边界探测都是从 Node 执行，而非从页面执行，以避免浏览器控制台出现虚假的 503/400 消息。
 
-**Result:** PASS.
+**结果：** PASS。
 
-### 3. All chapters' mandatory loop
+### 3. 所有章节的必做循环
 
-The first-run test covers **Chapter 00**. A separate loop covers **Chapters 01–09**. Each chapter is opened with a real browser context whose prior chapters are seeded complete, then the suite really performs:
+首次运行测试覆盖**第 00 章**。另一组循环覆盖**第 01–09 章**。每章都会在一个真实的浏览器上下文中打开，其中此前章节已预置为完成；随后测试套件实际执行：
 
-Story (all panels + Accept) → Learn (all concept cards + the chapter's interaction) → Practice (real solutions through the UI) → Challenge (different scenario/data) → Lab (actual local Python via the server) → Review (all questions + update).
+剧情（全部分格 + 接受任务）→ 学习（全部概念卡 + 本章互动）→ 练习（通过界面提交真实解答）→ 挑战（不同的场景/数据）→ 实验（通过服务器运行真实的本地 Python）→ 复盘（全部问题 + 更新）。
 
-Each chapter's result is checked in localStorage:
+每章的结果都会在 localStorage 中校验：
 
-- all six stages recorded;
-- Review complete;
-- completion summary visible;
-- Chapter 09 additionally checks the capstone artifact reached the Portfolio and all ten chapters are counted complete.
+- 全部六个阶段均已记录；
+- 复盘已完成；
+- 完成摘要可见；
+- 第 09 章还额外检查最终项目产物已进入作品集，并且全部十个章节都计为完成。
 
-**Result:** PASS for Chapters 01–09; 42.9 s. Chapter 00 is covered by the first-run test at 10.3 s.
+**结果：** 第 01–09 章为 PASS；用时 37.9 秒。第 00 章由首次运行测试覆盖，用时 11.1 秒。
 
-### 4. Library, glossary, sources, 3 viewports
+### 4. 卡牌库、术语表、来源与 3 种视口
 
-Tested at **1280×720, 1440×900, 1920×1080**:
+在 **1280×720、1440×900、1920×1080** 下测试：
 
-- Home at each viewport; no horizontal overflow; visible controls have accessible names; no overlapping buttons on Home.
-- Chapter 02 Practice at each viewport; no horizontal overflow; accessible names checked; screenshots captured.
-- Card Library: 38 cards, category filter works, Memory Cards filter yields 4 cards.
-- Glossary: search for "Prompt Injection" finds the Chinese term.
-- Sources: page names `cwc-workshops` and links to original repositories.
-- Screenshots saved for Home, Practice, Cards, Glossary, Sources at all three viewports.
+- 在每种视口下检查首页；无水平溢出；可见控件具有可访问名称；首页按钮无重叠。
+- 在每种视口下检查第 02 章练习；无水平溢出；检查可访问名称；已截图。
+- 卡牌库：38 张卡牌，分类筛选正常，记忆卡牌筛选得到 4 张卡牌。
+- 术语表：搜索“Prompt Injection”可找到“提示注入”这一中文术语。
+- 来源：页面列出 `cwc-workshops` 并链接到原始仓库。
+- 首页、练习、卡牌、术语表、来源在全部三种视口下均已保存截图。
 
-**Result:** PASS.
+**结果：** PASS。
 
-### 5. Settings, mode switch, export, reset
+### 5. 设置、模式切换、导出与重置
 
-- Simulation Mode selected by default.
-- DeepSeek Mode button disabled when no key is configured.
-- Native Claude Mode can be selected for guidance; badge changes; no Anthropic network call is made.
-- Switching back to Simulation Mode works.
-- Progress JSON download has the expected filename and contains no API keys.
-- Reset opens a confirmation dialog, clears chapters, and returns to Welcome.
+- 默认选中模拟模式。
+- 未配置密钥时，DeepSeek 模式按钮处于禁用状态。
+- 可选择原生 Claude 模式用于引导；模式徽标会变化；不会发起 Anthropic 网络请求。
+- 可以切回模拟模式。
+- 进度 JSON 下载的文件名符合预期，且不包含 API 密钥。
+- 重置会打开确认对话框，清除章节进度并返回欢迎页。
 
-**Result:** PASS.
+**结果：** PASS。
 
-### 6. No external network / no console or page errors
+### 6. 无外部网络 / 无控制台或页面错误
 
-- Requests during the suite: **0** outside the local origin (ignoring `data:`/`blob:` download URLs).
-- Console/page errors: **0**.
-- Successful `/api/tutor` responses: **0**.
-- The empty-key test server's `/api/status` reported `simulation: true, deepseek: false, nativeClaude: false`.
+- 测试套件运行期间的请求：本地源之外为 **0**（忽略 `data:`/`blob:` 下载 URL）。
+- 控制台/页面错误：**0**。
+- 成功的 `/api/tutor` 响应：**0**。
+- 使用空密钥的测试服务器，其 `/api/status` 返回 `simulation: true, deepseek: false, nativeClaude: false`。
 
-**Result:** PASS.
+**结果：** PASS。
 
-## Browser screenshots reviewed
+## 已审查的浏览器截图
 
-Key screenshots in `tests/evidence/`:
+`tests/evidence/` 中的关键截图：
 
-- `welcome-1280.png` — onboarding Welcome
-- `ch00-story-1280.png` — comic panel with separated illustration and dialogue
-- `ch00-practice-1280.png` — guided request composer
-- `ch00-review-complete-1280.png` — completion summary with next stage
-- `home-after-ch00-1280.png`, `home-1280x720.png`, `home-1440x900.png`, `home-1920x1080.png`
-- `practice-1280x720.png`, `practice-1440x900.png`, `practice-1920x1080.png`
-- `ch01-story-1280.png`, `ch09-review-complete-1280.png`
-- `tutor-1280.png`, `portfolio-1280.png`, `settings-1280.png`, `cards-1280.png`, `glossary-1280.png`, `sources-1280.png`
+- `welcome-1280.png` — 新手引导欢迎页
+- `ch00-story-1280.png` — 插画与对话分离的漫画分格
+- `ch00-practice-1280.png` — 引导式请求组装器
+- `ch00-review-complete-1280.png` — 带下一阶段入口的完成摘要
+- `home-after-ch00-1280.png`、`home-1280x720.png`、`home-1440x900.png`、`home-1920x1080.png`
+- `practice-1280x720.png`、`practice-1440x900.png`、`practice-1920x1080.png`
+- `ch01-story-1280.png`、`ch09-review-complete-1280.png`
+- `tutor-1280.png`、`portfolio-1280.png`、`settings-1280.png`、`cards-1280.png`、`glossary-1280.png`、`sources-1280.png`
 
-Visual review notes are in [VISUAL_REVIEW.md](./VISUAL_REVIEW.md).
+视觉评审说明见 [VISUAL_REVIEW.md](./VISUAL_REVIEW.md)。
 
-## Game-Anything and Native experiments not claimed as passed
+## Game-Anything 与原生实验未宣称通过
 
-- `ga doctor .` was executed and its unedited output is at `tests/evidence/ga-doctor.log`. It reports FAIL/PASS lines for Game-Anything-specific workspace/package/browser/skill expectations. This is **not** presented as a passed Game-Anything validation. The technical reason is that this independent app needs its own Node API server and is not a frozen Game-Anything game folder. Its stack and real-browser verification still follow the Game-Anything approach.
-- No Native Claude lab was run. No Anthropic request was made. The original notebooks/workshops require their own dependencies and keys; the game shows their source paths, requirements, commands, and not-portable features.
-- No live DeepSeek response was tested due to no key and no paid-call permission. The no-key and wrong-mode server boundaries were tested.
+- 已执行 `ga doctor .`，其未修改的输出位于 `tests/evidence/ga-doctor.log`。它针对 Game-Anything 特有的工作区/包/浏览器/技能预期输出 FAIL/PASS 行。这**不**表示 Game-Anything 验证已通过。技术原因是这个独立应用需要自己的 Node API 服务器，并非冻结的 Game-Anything 游戏目录。其技术栈和真实浏览器验证仍然遵循 Game-Anything 方法。
+- 未运行原生 Claude 实验。未发起任何 Anthropic 请求。原始 notebook/工作坊需要各自的依赖和密钥；游戏会展示它们的来源路径、依赖要求、命令以及不可移植的功能。
+- 由于没有密钥且没有付费调用权限，未测试 DeepSeek 的实时响应。已测试无密钥和模式不匹配两种服务器边界。
 
-## Known test coverage gaps
+## 已知测试覆盖缺口
 
-- Completed stages and in-progress onboarding drafts survive refresh; a currently incomplete *activity widget* restarts after refresh (see LIMITATIONS.md).
-- The automated suite exercises all primary stage actions and the critical auxiliary controls (hints, solution, tutor, sources, downloads, mode switch, reset, 3 viewports, no-overflow checks, accessible names on core pages, Home button-overlap check). It does not literally click every optional auxiliary button or every disabled-state control. Visual and manual checks cover those controls; the test report does not claim otherwise.
-- No automated VoiceOver/screen-reader session was performed.
+- 已完成阶段和进行中的新手引导草稿在刷新后保留；当前未完成的*活动控件*在刷新后会重新开始（见 LIMITATIONS.md）。
+- 自动化套件覆盖了所有主要阶段操作和关键辅助控件（提示、完整解答、导师、来源、下载、模式切换、重置、3 种视口、无溢出检查、核心页面可访问名称、首页按钮重叠检查）。它并未逐一实际点击每个可选辅助按钮或每个禁用状态控件。这些控件由视觉与人工检查覆盖；本测试报告不作其他声明。
+- 未执行自动化的 VoiceOver/屏幕阅读器会话。

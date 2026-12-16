@@ -20,17 +20,17 @@ def main():
     user_message = str(params.get("user_message", "")).strip()
     issues = []
     if key_location not in ("server_env", "browser"):
-        issues.append("key_location must be server_env or browser")
+        issues.append("key_location 必须是 server_env 或 browser")
     if not 1 <= max_tokens <= 2000:
-        issues.append("max_tokens must be between 1 and 2000")
+        issues.append("max_tokens 必须介于 1 和 2000 之间")
     if not 0 <= temperature <= 1:
-        issues.append("temperature must be between 0 and 1")
+        issues.append("temperature 必须介于 0 和 1 之间")
     if not system_prompt:
-        issues.append("system_prompt is required")
+        issues.append("system_prompt 为必填项")
     if not user_message:
-        issues.append("user_message is required")
+        issues.append("user_message 为必填项")
     request = {
-        "model": "academy-demo-model (simulated)",
+        "model": "academy-demo-model（模拟）",
         "max_tokens": max_tokens,
         "temperature": temperature,
         "system": system_prompt,
@@ -38,7 +38,7 @@ def main():
     }
     ok = not issues and key_location == "server_env"
     if key_location == "browser":
-        issues.append("api_key_visible_to_client: browser JavaScript is readable by users")
+        issues.append("api_key_visible_to_client：浏览器端 JavaScript 可被用户读取")
     result = {
         "lab": "ch00",
         "simulated": True,
@@ -48,8 +48,8 @@ def main():
         "approximate_input_tokens": approximate_tokens(system_prompt + " " + user_message),
         "issues": issues,
         "notes": [
-            "approximate_input_tokens is an illustrative segmentation, not a real tokenizer.",
-            "No model API was called. This is the output of a local Python simulation.",
+            "approximate_input_tokens 仅为示意性切分结果，并非真实分词器。",
+            "未调用任何模型 API。这是本地 Python 模拟的输出。",
         ],
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))

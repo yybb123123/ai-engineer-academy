@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Idempotently fetch the inspected source repositories at the recorded commits.
-# This is optional for playing the game; the curriculum and references work without it.
+# 幂等地抓取已检查的源仓库到记录的 commit。
+# 游戏运行不依赖这些仓库；没有它们，课程和来源引用仍可使用。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p sources
@@ -9,13 +9,13 @@ fetch() {
   local name="$1" url="$2" commit="$3"
   local dir="sources/$name"
   if [ ! -d "$dir/.git" ]; then
-    echo "Fetching $name..."
+    echo "正在抓取 $name..."
     git init -q "$dir"
     git -C "$dir" remote add origin "$url"
   fi
   git -C "$dir" fetch --depth 1 origin "$commit" >/dev/null
   git -C "$dir" checkout -q "$commit"
-  echo "  $name at $commit"
+  echo "  $name 已固定到 $commit"
 }
 
 fetch cwc-workshops https://github.com/anthropics/cwc-workshops.git 2c65d16c6de16f8f24117d539a712ea706b5dee7

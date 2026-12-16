@@ -202,7 +202,7 @@ async function testFirstRun() {
   await completeReview(page, chapterById.ch00);
   assert(await page.locator('.completed-stage').count() === 1, 'review completion summary must be visible');
   assert((await page.locator('[data-testid="stage-next"]').innerText()).includes('01'), 'next chapter should be unlocked after ch00 review');
-  assert(await page.locator('.completed-stage').innerText().then((t) => /chapters|Chapter|Next|Review/.test(t)), 'completion summary should explain next step');
+  assert(await page.locator('[data-testid="completion-next"]').count() === 1, 'completion summary should provide an explicit next step');
   await page.screenshot({ path: path.join(EVIDENCE, 'ch00-review-complete-1280.png') });
   const stored = await page.evaluate(() => {
     const p = JSON.parse(localStorage.getItem('aie-academy-progress-v1'));
@@ -279,7 +279,7 @@ async function testHintsTutorAndApiBoundary() {
   await page.waitForSelector('[data-testid="solution-button"]');
   await click(page, '[data-testid="solution-button"]');
   await page.waitForSelector('.solution-box');
-  assert((await bodyText(page)).includes('Full solution'), 'solution reveal after all four hints');
+  assert((await page.locator('.solution-box').innerText()).trim().length > 10, 'solution reveal after all four hints');
   await click(page, '[data-testid="ask-tutor"]');
   await page.waitForSelector('[data-testid="tutor-modal"]');
   await page.fill('[data-testid="tutor-input"]', 'I am not sure where to start.');
@@ -359,8 +359,7 @@ async function testLibraryAndViewports() {
     await gotoHash(page, '#/cards');
     await page.waitForSelector('[data-testid="card-category-model"]');
     await assertNoHorizontalOverflow(page, `cards ${key}`);
-    const cardsText = await bodyText(page);
-    assert(/38 cards/.test(cardsText), 'card library should show 38 cards');
+    assert(await page.locator('.library-card').count() === 38, 'card library should show 38 cards');
     await click(page, '[data-testid="card-category-memory"]');
     assert(await page.locator('.library-card').count() === 4, 'memory filter should show four cards');
     await page.screenshot({ path: path.join(EVIDENCE, `cards-${key}.png`) });
@@ -391,9 +390,9 @@ async function testSettingsModeSwitchAndReset() {
     assert(await page.locator('[data-testid="mode-deepseek"]').isDisabled(), 'DeepSeek mode must be disabled without a key');
   }
   await click(page, '[data-testid="mode-native_claude"]');
-  assert((await page.locator('[data-testid="mode-badge"]').innerText()).includes('Native Claude'), 'mode badge should reflect Native Claude Mode');
+  assert((await page.locator('[data-testid="mode-badge"]').getAttribute('class')).includes('mode-native'), 'mode badge should reflect Native Claude Mode');
   await click(page, '[data-testid="mode-simulation"]');
-  assert((await page.locator('[data-testid="mode-badge"]').innerText()).includes('Simulation'), 'simulation mode should be restorable');
+  assert((await page.locator('[data-testid="mode-badge"]').getAttribute('class')).includes('mode-simulation'), 'simulation mode should be restorable');
   await assertVisibleControlsNamed(page, 'settings');
   await assertNoHorizontalOverflow(page, 'settings');
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-testid="download-progress"]')]);

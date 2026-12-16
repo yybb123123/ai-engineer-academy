@@ -1,58 +1,58 @@
 {
   "id": "ch06",
   "number": "06",
-  "title": "Multi-Agent Architecture",
-  "subtitle": "Too Many Captains on the Bridge",
-  "mechanism": "AI Mission Control",
-  "mechanismBlurb": "Compare single-agent and multi-agent designs against quality, latency, cost, and dependency constraints.",
-  "mechanismTags": ["Architecture Comparison", "Simulation", "Resource Tradeoffs"],
+  "title": "多 Agent 架构",
+  "subtitle": "舰桥上的船长太多了",
+  "mechanism": "AI 任务控制台",
+  "mechanismBlurb": "对照质量、延迟、成本和依赖约束，比较单 Agent 与多 Agent 设计。",
+  "mechanismTags": ["架构对比", "模拟", "资源权衡"],
   "skills": ["multi_agent", "evaluation"],
   "prerequisites": ["ch05"],
-  "difficulty": "Architect",
+  "difficulty": "架构师",
   "minutes": 35,
-  "client": "Sasha Miller — Pinecrest Emergency Network (fictional)",
+  "client": "Sasha Miller — Pinecrest Emergency Network（虚构）",
   "objectives": [
-    "Explain orchestrator, worker, parallel execution, task decomposition, coordination cost, and failure propagation.",
-    "Choose a single agent or multi-agent design based on the task's shape and explicit limits.",
-    "Explain why more agents can be slower, more expensive, and less reliable.",
-    "Recognize when a fixed workflow is enough."
+    "解释编排器（Orchestrator）、工作智能体（Worker Agent）、并行执行、任务分解、协调成本和失败传播。",
+    "根据任务形态和明确限制，选择单 Agent 或多 Agent 设计。",
+    "解释为什么更多 Agent 可能更慢、更贵，也更不可靠。",
+    "识别何时固定工作流就足够。"
   ],
   "learnOutcomes": [
-    "Multi-agent design vocabulary and tradeoffs",
-    "Architecture comparison before commitment"
+    "多 Agent 设计术语与权衡",
+    "做出承诺前先比较架构"
   ],
   "provenance": {
-    "summary": "The decomposition and production multi-agent patterns come from cwc-workshops agent-decomposition and production-ready-agent, supplemented by Anthropic Cookbooks orchestrator/worker patterns. The game's comparison numbers are invented simulations.",
+    "summary": "任务分解与生产级多 Agent 模式来自 cwc-workshops 的 agent-decomposition 和 production-ready-agent，并由 Anthropic Cookbooks 的编排器/工作者（orchestrator/worker）模式补充。游戏中的对比数字是虚构的模拟数据。",
     "refs": [
       {
         "source": "cwc",
         "officialTitle": "StockPilot — Compose multi-agent systems with Skills and MCP",
         "path": "agent-decomposition/README.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/agent-decomposition/README.md",
-        "points": ["Decompose an overgrown agent", "Skills + code execution + a well-placed subagent", "Run evals after each change"],
-        "official": "The workshop decomposes a legacy inventory agent and measures improvements with evals.",
-        "adaptation": "The game asks the learner to compare architectures before committing; numeric outcomes are simplified teaching assumptions.",
-        "supplement": "Coordination cost and failure propagation are explicit beginner notes."
+        "points": ["拆解过度膨胀的 Agent", "Skills + 代码执行 + 位置恰当的 subagent", "每次改动后运行 eval（评测）"],
+        "official": "该工作坊拆解一个遗留库存 Agent，并用 eval 衡量改进。",
+        "adaptation": "游戏要求学习者在做出决定前先比较架构；数值结果经过简化，只是教学假设。",
+        "supplement": "协调成本与失败传播被写成明确的初学者提示。"
       },
       {
         "source": "cwc",
         "officialTitle": "Deal Desk — Claude Managed Agents workshop",
         "path": "production-ready-agent/README.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/production-ready-agent/README.md",
-        "points": ["Coordinator delegates to four research sub-agents in parallel", "Gated tool calls", "Graded investment thesis"],
-        "official": "The workshop shows a real multi-agent coordinator/worker topology with MCP and approval gates.",
-        "adaptation": "The game's architecture cards show the shape but do not call Managed Agents.", 
-        "supplement": "The game adds failure propagation and 'do not use multi-agent by default' discipline."
+        "points": ["协调器并行委派给四个研究子 Agent", "带审批门控的工具调用", "被评分的投资论点"],
+        "official": "该工作坊展示了一个真实的多 Agent 协调器/工作者（coordinator/worker）拓扑，包含 MCP 与审批门。",
+        "adaptation": "游戏中的架构卡片只展示形态，不调用 Managed Agents。", 
+        "supplement": "游戏补充了失败传播，以及“不要默认使用多 Agent”的纪律。"
       },
       {
         "source": "cookbooks",
         "officialTitle": "Building Effective Agents — orchestrator/workers and latency patterns",
         "path": "patterns/agents/README.md",
         "url": "https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/README.md",
-        "points": ["Prompt chaining and routing", "Orchestrator-subagents", "Multi-agent teams under latency pressure and budgets"],
-        "official": "The cookbook contains reference notebooks for common workflow and multi-agent patterns.",
-        "adaptation": "The game uses the pattern names and tradeoff questions, not the notebooks' code.",
-        "supplement": "All simulated numbers and task cases are original."
+        "points": ["提示链（prompt chaining）与路由", "编排器-子 Agent", "延迟压力与预算下的多 Agent 团队"],
+        "official": "该 Cookbook 包含常见工作流与多 Agent 模式的参考 notebook。",
+        "adaptation": "游戏使用这些模式的名称与权衡问题，不使用 notebook 中的代码。",
+        "supplement": "所有模拟数字与任务案例均为原创。"
       }
     ]
   },
@@ -63,118 +63,118 @@
     "mood": "decisive"
   },
   "story": {
-    "title": "Too Many Captains on the Bridge",
-    "premise": "An emergency network wants to add three agents to every request. The team does not know whether the work is actually decomposable.",
+    "title": "舰桥上的船长太多了",
+    "premise": "一家应急网络机构想在每个请求上增加三个 Agent。团队并不确定这项工作是否真的可以分解。",
     "panels": [
       {
         "art": "mission",
-        "caption": "Pinecrest Emergency Network · fictional operations floor",
+        "caption": "Pinecrest Emergency Network · 虚构运营现场",
         "speaker": "Sasha",
-        "role": "Operations lead",
+        "role": "运营负责人",
         "line": "供应商说多 Agent 一定更强。结果只是回答一个常见流程问题，也拆成了三个 worker，成本翻倍、延迟变长，还开始互相矛盾。",
-        "aside": "Multi-Agent（多智能体）is not a higher difficulty setting. It is a different architecture with new costs."
+        "aside": "Multi-Agent（多智能体）不是一个更高的难度档位，而是一种会带来新成本的不同架构。"
       },
       {
         "art": "studio",
-        "caption": "Mission control board",
+        "caption": "任务控制台看板",
         "speaker": "Dr. Ward",
-        "role": "Senior engineer",
+        "role": "高级工程师",
         "line": "先问任务能不能独立分解。能并行，才可能更快；必须顺序依赖，拆开只会让错传得更远。",
-        "aside": "Orchestrator（编排器）coordinates; Worker Agent（工作智能体）does a scoped task. Coordination itself costs tokens and time."
+        "aside": "Orchestrator（编排器）负责协调；Worker Agent（工作智能体）执行限定范围的任务。协调本身也要消耗 Token 和时间。"
       },
       {
         "art": "bench",
-        "caption": "Kilo shows two paths",
+        "caption": "Kilo 展示两条路径",
         "speaker": "Kilo",
-        "role": "Bench bot",
-        "line": "Single: one trace, simple retries. Multi: more parallel workers, more interfaces, more ways to fail.",
-        "aside": "More agents can reduce latency only for truly independent work; otherwise the merge step and duplicated context add overhead."
+        "role": "基准测试机器人",
+        "line": "单 Agent：一条轨迹，重试逻辑简单。多 Agent：更多并行工作者、更多接口、更多失败方式。",
+        "aside": "只有工作真正独立时，更多 Agent 才能降低延迟；否则合并步骤和重复的上下文会带来额外开销。"
       },
       {
         "art": "mission",
-        "caption": "Mission brief",
+        "caption": "任务简报",
         "speaker": "Sasha",
-        "role": "Operations lead",
+        "role": "运营负责人",
         "line": "给我一套决策流程：哪些任务值得并行，哪些应该由一个 Agent 完成，以及如何用模拟证明选择。",
-        "aside": "Your deliverable: architecture choices for different task shapes with evidence."
+        "aside": "你的交付物：针对不同任务形态的架构选择，并附上证据。"
       }
     ]
   },
   "learn": {
-    "title": "When to Split — and When Not To",
+    "title": "何时拆分，何时不拆",
     "bridge": "多 Agent 的价值来自“可分离的工作”。如果任务不可分离，协调成本会变成净损失。",
     "conceptIds": ["multi-agent", "orchestrator", "worker-agent", "parallel-execution", "task-decomposition", "coordination-cost", "failure-propagation"],
     "interactive": {
       "type": "archMini",
-      "title": "Two Architectures, One Task",
-      "instruction": "Toggle the architecture and run the simulated comparison. Both outcomes are fictional forecasts.",
-      "task": "Analyze three independent service logs and return a simple incident summary.",
-      "single": { "quality": 78, "cost": 4, "latency": 9, "risk": "low", "note": "One agent reads all three logs; it is slow and has limited quality on this mix." },
-      "multi": { "quality": 92, "cost": 12, "latency": 4, "risk": "medium", "note": "Three workers read independently, then an orchestrator merges. Faster and higher quality, with more cost and a new merge failure risk." },
+      "title": "两种架构，同一任务",
+      "instruction": "切换架构并运行模拟对比。两种结果都是虚构预测。",
+      "task": "分析三份独立的服务日志，并返回一份简单的故障摘要。",
+      "single": { "quality": 78, "cost": 4, "latency": 9, "risk": "低", "note": "一个 Agent 读完三份日志；速度慢，而且在这种混合任务上质量有限。" },
+      "multi": { "quality": 92, "cost": 12, "latency": 4, "risk": "中", "note": "三个工作者独立阅读，再由编排器合并。速度更快、质量更高，但成本更高，并新增合并失败风险。" },
       "constraints": { "qualityMin": 85, "latencyMax": 6, "budget": 15 }
     },
     "comparison": {
       "bad": {
-        "title": "Split everything",
+        "title": "把所有工作都拆开",
         "code": "orchestrator → agent for billing\n              → agent for billing\n              → agent for billing\n# same answer, three times the bill",
-        "note": "Duplicated work, no clear interface, and errors propagate upward."
+        "note": "工作重复、接口不清晰，而且错误会向上传播。"
       },
       "good": {
-        "title": "Split only independent work",
+        "title": "只拆分独立工作",
         "code": "if tasks_are_independent and gain > coordination_cost:\n    delegate(tasks, scoped_workers, interfaces)\nelse:\n    use_one_agent()",
-        "note": "Test the architecture. Compare quality, latency, cost, and failure modes."
+        "note": "测试架构本身。比较质量、延迟、成本和失败模式。"
       }
     },
     "keyTakeaways": [
-      "Decompose only when tasks are genuinely separable and the benefit is measured.",
-      "Parallel workers can cut latency, but merging has a cost and can hide disagreements.",
-      "Failure in one worker must not silently become a confident final answer."
+      "只有当任务确实可分离且收益经过测量时才分解。",
+      "并行工作者能降低延迟，但合并有成本，也可能掩盖分歧。",
+      "一个工作者的失败不能悄无声息地变成自信的最终答案。"
     ]
   },
   "practice": {
     "id": "ch06-practice",
     "type": "archCompare",
-    "title": "Pinecrest Architecture Board",
-    "objective": "Choose the architecture that best meets each task's quality, latency, and cost limits.",
-    "why": "Architecture is a decision under constraints, not a style preference.",
+    "title": "Pinecrest 架构评审会",
+    "objective": "为每个任务选择最符合其质量、延迟和成本限制的架构。",
+    "why": "架构是在约束下做出的决策，而不是风格偏好。",
     "steps": [
-      "Read both task briefs and their targets.",
-      "Choose Single or Multi for each task.",
-      "Run the simulated comparison.",
-      "Read the outcomes for both architectures and adjust if needed."
+      "阅读两个任务简报及其目标。",
+      "为每个任务选择单 Agent（Single）或多 Agent（Multi）。",
+      "运行模拟对比。",
+      "阅读两种架构的结果，必要时调整。"
     ],
-    "completion": "Both architecture choices are the better fit for their stated constraints.",
-    "difficulty": "Guided",
+    "completion": "两个架构选择都更符合各自声明的约束。",
+    "difficulty": "引导式",
     "skills": ["multi_agent", "evaluation"],
     "hints": [
-      "The first task is one short report. Extra workers add cost without a clear quality gain.",
-      "The second task has three independent regions. Check whether a single agent can meet the quality and latency targets.",
-      "Compare the selected architecture against all constraints, not just quality.",
-      "Task 1: Single. Task 2: Multi. One is cheaper; the other is needed to meet quality and latency."
+      "第一个任务是一份简短报告。增加工作者只会增加成本，没有明显的质量收益。",
+      "第二个任务有三个独立区域。检查单个 Agent 是否能达到质量和延迟目标。",
+      "对照所有约束检查所选架构，而不只看质量。",
+      "任务 1：单 Agent。任务 2：多 Agent。前者更便宜，后者是达到质量和延迟目标所必需的。"
     ],
-    "solution": "Task 1 (single incident report) → Single. Task 2 (three independent regional logs) → Multi-agent. The multi-agent design only wins because the task is parallel and the single agent misses the quality/latency targets.",
+    "solution": "任务 1（单份故障报告）→ 单 Agent。任务 2（三份独立的区域性日志）→ 多 Agent。多 Agent 设计之所以胜出，只是因为任务可并行，而单 Agent 未达到质量/延迟目标。",
     "data": {
-      "scenario": "Pinecrest Emergency Network (fictional) · architecture comparison drill",
+      "scenario": "Pinecrest Emergency Network（虚构）· 架构对比演练",
       "tasks": [
         {
           "id": "p1",
-          "title": "Brief one incident report",
-          "brief": "Summarize one 2-page after-action report for a manager who needs the top three lessons. The same writer can do it in one pass.",
+          "title": "撰写一份简短的故障报告",
+          "brief": "为需要前三条经验教训的经理总结一份 2 页的事后复盘报告。同一个撰写者一次就能完成。",
           "target": { "minQuality": 80, "maxLatency": 3, "maxCost": 5 },
-          "single": { "quality": 85, "cost": 2, "latency": 2, "risk": "low", "note": "One coherent trace; cheap and fast." },
-          "multi": { "quality": 87, "cost": 7, "latency": 4, "risk": "medium", "note": "Slightly higher quality, but over latency and cost limits; a second trace adds little." },
+          "single": { "quality": 85, "cost": 2, "latency": 2, "risk": "低", "note": "一条连贯的轨迹；便宜且快速。" },
+          "multi": { "quality": 87, "cost": 7, "latency": 4, "risk": "中", "note": "质量略高，但超出延迟和成本限制；多一条轨迹收益不大。" },
           "best": "single",
-          "why": "The task is small and sequential. Multi-agent adds cost and latency without enough gain."
+          "why": "任务小且需要顺序执行。多 Agent 会增加成本和延迟，收益不足。"
         },
         {
           "id": "p2",
-          "title": "Three regional outage analyses",
-          "brief": "Analyze three independent regional outage logs, each with different local metadata, and return a combined brief. You have a quality floor and a six-hour deadline.",
+          "title": "三项区域中断分析",
+          "brief": "分析三份独立的区域中断日志，每份都有不同的本地元数据，并返回一份合并简报。你有质量下限和六小时的截止时间。",
           "target": { "minQuality": 88, "maxLatency": 6, "maxCost": 12 },
-          "single": { "quality": 80, "cost": 4, "latency": 10, "risk": "medium", "note": "One agent tries all regions; it misses the quality and latency targets." },
-          "multi": { "quality": 91, "cost": 9, "latency": 4, "risk": "medium", "note": "Three parallel region workers plus a coordinator; meets all targets, with merge risk." },
+          "single": { "quality": 80, "cost": 4, "latency": 10, "risk": "中", "note": "一个 Agent 处理所有区域；它达不到质量和延迟目标。" },
+          "multi": { "quality": 91, "cost": 9, "latency": 4, "risk": "中", "note": "三个并行区域工作者加一个协调器；满足所有目标，但存在合并风险。" },
           "best": "multi",
-          "why": "The work is independent and parallel; the single agent cannot meet the quality and latency limits. Keep the merge trace and test the workers."
+          "why": "工作独立且可并行；单 Agent 无法满足质量和延迟限制。保留合并轨迹并测试各工作者。"
         }
       ]
     }
@@ -182,75 +182,75 @@
   "challenge": {
     "id": "ch06-challenge",
     "type": "archCompare",
-    "title": "Mercer Rail Mission Control",
-    "objective": "Plan four different tasks under budgets, deadlines, and safety constraints.",
-    "why": "Different task shapes need different architectures. This scenario is new and includes sequential work that should not be split.",
+    "title": "Mercer Rail 任务控制台",
+    "objective": "在预算、截止时间和安全约束下规划四项不同任务。",
+    "why": "不同任务形态需要不同架构。这个场景是全新的，并包含不该拆分的顺序型工作。",
     "steps": [
-      "Read each of the four mission briefs.",
-      "Choose Single or Multi for each.",
-      "Run the simulated mission.",
-      "Use the cost, latency, quality, and risk results to revise if needed."
+      "阅读四份任务简报。",
+      "为每项任务选择单 Agent 或多 Agent。",
+      "运行模拟任务。",
+      "根据成本、延迟、质量和风险结果，在需要时修改选择。"
     ],
-    "completion": "All four architecture choices are the better fit under their constraints.",
-    "difficulty": "Independent",
+    "completion": "四项架构选择都在各自约束下更合适。",
+    "difficulty": "独立",
     "skills": ["multi_agent", "evaluation"],
     "hints": [
-      "A sequential database change is not parallel work; splitting can duplicate side effects.",
-      "Look for tasks with independent data and specialist needs; those are the multi-agent candidates.",
-      "Check every target: one option can be better on quality but over cost.",
-      "Two tasks favor single (brief checklist, sequential migration), two favor multi (independent inspections, four independent notices)."
+      "顺序执行的数据库变更不是并行工作；拆分可能重复产生副作用。",
+      "寻找数据独立且需要专门知识的任务；这些是多 Agent 的候选。",
+      "检查每一项指标：某个选项可能质量更好，但超出成本限制。",
+      "两项任务更适合单 Agent（简短清单、顺序迁移），另外两项更适合多 Agent（独立检查、四份独立通知）。"
     ],
-    "solution": "1) Single for the known checklist. 2) Multi for four independent inspection reports. 3) Single for the sequential migration with rollback. 4) Multi for four independent notices needing different specialists.",
+    "solution": "1）已知清单使用单 Agent。2）四份独立检查报告使用多 Agent。3）带回滚的顺序迁移使用单 Agent。4）需要不同专家的四份独立通知使用多 Agent。",
     "data": {
-      "scenario": "Mercer Rail Operations (fictional) · mission control planning board",
+      "scenario": "Mercer Rail Operations（虚构）· 任务控制台规划板",
       "tasks": [
         {
           "id": "m1",
-          "title": "One known compliance checklist",
-          "brief": "Fill a fixed 12-item checklist for one known route. The steps are stable.",
+          "title": "一份已知的合规清单",
+          "brief": "为一条已知路线填写固定的 12 项清单。步骤稳定。",
           "target": { "minQuality": 85, "maxLatency": 3, "maxCost": 4 },
-          "single": { "quality": 90, "cost": 2, "latency": 2, "risk": "low", "note": "A fixed workflow/one agent fits the stable steps." },
-          "multi": { "quality": 91, "cost": 7, "latency": 4, "risk": "medium", "note": "Extra coordination adds cost and latency, and risks inconsistent checklist items." },
+          "single": { "quality": 90, "cost": 2, "latency": 2, "risk": "低", "note": "固定工作流或单个 Agent 足以应对稳定步骤。" },
+          "multi": { "quality": 91, "cost": 7, "latency": 4, "risk": "中", "note": "额外的协调会增加成本和延迟，还可能造成清单条目不一致。" },
           "best": "single",
-          "why": "The task is stable and sequential; use one agent or a workflow."
+          "why": "任务稳定且需要顺序执行；使用一个 Agent 或工作流即可。"
         },
         {
           "id": "m2",
-          "title": "Four independent inspection reports",
-          "brief": "Four depots send independent inspection reports with different safety metadata. Each needs a specialist rubric and they all need a merged review by the deadline.",
+          "title": "四份独立的检查报告",
+          "brief": "四个仓库送来独立的检查报告，各自带有不同的安全元数据。每份都需要专门的评分标准，而且全部要在截止时间前完成合并复核。",
           "target": { "minQuality": 90, "maxLatency": 8, "maxCost": 14 },
-          "single": { "quality": 84, "cost": 5, "latency": 14, "risk": "medium", "note": "Too slow and weak on the combined specialist rubric." },
-          "multi": { "quality": 93, "cost": 12, "latency": 6, "risk": "medium", "note": "Parallel depot workers plus an orchestrator; meets the targets, with a merge-review risk." },
+          "single": { "quality": 84, "cost": 5, "latency": 14, "risk": "中", "note": "速度太慢，在合并后的专家评分标准上表现也偏弱。" },
+          "multi": { "quality": 93, "cost": 12, "latency": 6, "risk": "中", "note": "并行仓库工作者加一个编排器；满足目标，但存在合并复核风险。" },
           "best": "multi",
-          "why": "Independent work, specialist needs, and a deadline make parallel decomposition valuable. Keep a merge check."
+          "why": "独立的工作、专家需求与截止时间让并行分解更有价值。保留合并检查。"
         },
         {
           "id": "m3",
-          "title": "Sequential database migration",
-          "brief": "Apply a schema migration in order, verify each step, then roll back if any step fails. A single misordered write is dangerous.",
+          "title": "顺序数据库迁移",
+          "brief": "按顺序执行 schema 迁移，验证每一步，任何一步失败就回滚。一次顺序错误的写入就很危险。",
           "target": { "minQuality": 90, "maxLatency": 10, "maxCost": 6 },
-          "single": { "quality": 93, "cost": 3, "latency": 6, "risk": "low", "note": "One trace with explicit checkpoints and rollback." },
-          "multi": { "quality": 92, "cost": 8, "latency": 9, "risk": "high", "note": "Parallel workers can double-apply side effects or ignore ordering; exceeds cost limit." },
+          "single": { "quality": 93, "cost": 3, "latency": 6, "risk": "低", "note": "一条带有明确检查点和回滚的轨迹。" },
+          "multi": { "quality": 92, "cost": 8, "latency": 9, "risk": "高", "note": "并行工作者可能重复应用副作用或忽略顺序；超出成本限制。" },
           "best": "single",
-          "why": "The work is ordered with shared state. Parallelism adds high failure propagation and duplicate side-effect risk."
+          "why": "工作有顺序且共享状态。并行会增加高失败传播和重复副作用的风险。"
         },
         {
           "id": "m4",
-          "title": "Four independent customer notices",
-          "brief": "Draft four separate route-change notices: one for accessibility services, one for freight customers, one for school groups, one for local community liaisons. Each uses an independent data source and rubric.",
+          "title": "四份独立的客户通知",
+          "brief": "起草四份独立的线路变更通知：一份给无障碍服务，一份给货运客户，一份给学校团体，一份给当地社区联络人。每份都使用独立的数据来源和评分标准。",
           "target": { "minQuality": 88, "maxLatency": 7, "maxCost": 11 },
-          "single": { "quality": 82, "cost": 4, "latency": 12, "risk": "medium", "note": "Misses quality and latency; too much context switching for one agent." },
-          "multi": { "quality": 90, "cost": 9, "latency": 5, "risk": "medium", "note": "Specialist workers in parallel; a coordinator must check consistent claims." },
+          "single": { "quality": 82, "cost": 4, "latency": 12, "risk": "中", "note": "达不到质量和延迟目标；对一个 Agent 来说上下文切换过多。" },
+          "multi": { "quality": 90, "cost": 9, "latency": 5, "risk": "中", "note": "专业工作者并行处理；协调器必须检查说法是否一致。" },
           "best": "multi",
-          "why": "Different specialist voices for independent notices. Parallelism meets the deadline; monitor the consistency check."
+          "why": "不同专业口吻的独立通知。并行能满足截止时间；要监控一致性检查。"
         }
       ]
     }
   },
   "lab": {
     "id": "ch06",
-    "title": "Lab 06 · Mission Control Simulator",
-    "objective": "Run a local Python model of single-agent vs multi-agent execution and see how worker count, dependency, and coordination affect cost and reliability.",
+    "title": "实验 06 · 任务控制台模拟器",
+    "objective": "运行单 Agent 与多 Agent 执行的本地 Python 模型，观察工作者数量、依赖关系和协调如何影响成本与可靠性。",
     "reference": {
       "source": "cwc",
       "originalTitle": "StockPilot — Compose multi-agent systems with evals",
@@ -259,85 +259,85 @@
       "license": "Apache-2.0"
     },
     "requirements": [
-      "Python 3.8+ for the local simulation.",
-      "No API key for the simulation.",
-      "The original workshop requires Managed Agents access, the ant CLI, Python/uv, and a live Anthropic key."
+      "本地模拟需要 Python 3.8+。",
+      "模拟不需要 API 密钥。",
+      "原始工作坊需要 Managed Agents 访问权限、ant CLI、Python/uv 以及可用的 Anthropic 密钥。"
     ],
     "codePath": "sources/cwc-workshops/agent-decomposition/README.md",
     "keyCode": [
       {
-        "label": "Why the flow graph matters",
+        "label": "为什么流程图很重要",
         "code": "# ideal for independent tasks:\nfor worker in workers:\n    result = worker.run(scoped_task)\nmerge(results)\n# add an explicit merge and failure check; workers are not automatically correct",
-        "note": "The official workshop turns a 402-line prompt into Skills, code execution, and a well-placed subagent, with evals after each change."
+        "note": "官方工作坊把一个 402 行的提示变成 Skills、代码执行和一个位置恰当的 subagent，并在每次改动后运行 eval。"
       }
     ],
     "modifiableParams": [
-      { "name": "architecture", "change": "Compare single and multi for the same task count." },
-      { "name": "tasks", "change": "Increase independent tasks; multi-agent latency may improve, but cost rises." },
-      { "name": "dependencies", "change": "Set true for sequential work and watch failure propagation increase." },
-      { "name": "workers", "change": "Too many workers add coordination overhead without added work." }
+      { "name": "architecture", "change": "在相同任务数量下比较单 Agent 与多 Agent。" },
+      { "name": "tasks", "change": "增加独立任务数；多 Agent 的延迟可能改善，但成本会上升。" },
+      { "name": "dependencies", "change": "对顺序型工作设为 true，观察失败传播如何增加。" },
+      { "name": "workers", "change": "工作者过多会增加协调开销，却没有增加实际工作。" }
     ],
     "expectedOutput": [
-      "A JSON comparison with estimated quality, cost, latency, coordination overhead, and risk.",
-      "A recommendation for the given task shape and limits.",
-      "ok: true only when the selected architecture clears the simulation's quality and latency constraints."
+      "一份 JSON 对比结果，包含估算的质量、成本、延迟、协调开销和风险。",
+      "针对给定任务形态和限制给出建议。",
+      "只有当所选架构满足模拟的质量和延迟约束时，才返回 ok: true。"
     ],
     "commonErrors": [
-      { "error": "Multi looks better only by quality.", "fix": "Check cost and latency; more agents often trade higher cost for modest quality." },
-      { "error": "dependencies true makes multi perform worse.", "fix": "That is the intended lesson. Do not split tightly ordered work." },
-      { "error": "The simulation recommends no architecture.", "fix": "Relax a target or choose single; data is fictional." }
+      { "error": "多 Agent 只是质量看起来更好。", "fix": "检查成本和延迟；更多 Agent 往往用更高成本换取有限的质量提升。" },
+      { "error": "dependencies 设为 true 时多 Agent 表现更差。", "fix": "这正是本节课要讲的。不要拆分强顺序依赖的工作。" },
+      { "error": "模拟没有推荐任何架构。", "fix": "放宽某个目标或选择单 Agent；数据是虚构的。" }
     ],
     "validation": [
-      "Run single defaults and confirm simulated: true.",
-      "Switch to multi with dependencies true and observe the risk warning.",
-      "Find one configuration that passes the targets and read why."
+      "用默认值运行单 Agent，确认 simulated: true。",
+      "切换到多 Agent，将 dependencies 设为 true，观察风险警告。",
+      "找到一组满足目标的配置，并阅读原因。"
     ],
     "simulation": {
-      "label": "Local Python simulation · not a real multi-agent run",
-      "description": "labs/ch06/simulate.py uses deterministic formulas for this lesson. Coordination overhead and risk are illustrative, not measured from real agents.",
+      "label": "本地 Python 模拟 · 不是真实的多 Agent 运行",
+      "description": "labs/ch06/simulate.py 为本课使用确定性公式。协调开销和风险只作示意，并非从真实 Agent 测量得到。",
       "params": [
-        { "name": "architecture", "label": "Architecture", "type": "select", "options": [ { "value": "single", "label": "Single agent" }, { "value": "multi", "label": "Orchestrator + workers" } ], "default": "single" },
-        { "name": "tasks", "label": "Independent tasks", "type": "number", "min": 1, "max": 6, "default": 3 },
-        { "name": "workers", "label": "Workers", "type": "number", "min": 1, "max": 6, "default": 3 },
-        { "name": "dependencies", "label": "Tasks have sequential dependencies", "type": "boolean", "default": false },
-        { "name": "max_latency", "label": "Latency target (minutes, simulated)", "type": "number", "min": 1, "max": 30, "default": 8 }
+        { "name": "architecture", "label": "架构", "type": "select", "options": [ { "value": "single", "label": "单 Agent" }, { "value": "multi", "label": "编排器 + 工作者" } ], "default": "single" },
+        { "name": "tasks", "label": "独立任务数", "type": "number", "min": 1, "max": 6, "default": 3 },
+        { "name": "workers", "label": "工作者数", "type": "number", "min": 1, "max": 6, "default": 3 },
+        { "name": "dependencies", "label": "任务之间存在顺序依赖", "type": "boolean", "default": false },
+        { "name": "max_latency", "label": "延迟目标（分钟，模拟值）", "type": "number", "min": 1, "max": 30, "default": 8 }
       ]
     },
     "native": {
       "status": "native_claude_only",
-      "title": "Optional original: StockPilot (Claude Managed Agents)",
-      "requires": ["Managed Agents access", "ant CLI", "uv", "Anthropic API key", "Python 3.10+"],
+      "title": "可选原始版本：StockPilot（Claude Managed Agents）",
+      "requires": ["Managed Agents 访问权限", "ant CLI", "uv", "Anthropic API 密钥", "Python 3.10+"],
       "command": "cd sources/cwc-workshops/agent-decomposition && uv sync && uv run evals --agent before",
-      "boundary": "The original uses Claude Managed Agents, deployed agents, and live evals. It cannot be run by DeepSeek. The local simulation only teaches the coordination tradeoffs.",
-      "notPortable": ["Managed Agents deployment", "ant CLI agent/environment IDs", "live Claude evals", "server-side Skills/runtime"]
+      "boundary": "原始版本使用 Claude Managed Agents、已部署的 Agent 和实时 eval，无法用 DeepSeek 运行。本地模拟只用于讲解协调方面的权衡。",
+      "notPortable": ["Managed Agents 部署", "ant CLI 的 Agent/环境 ID", "实时 Claude eval", "服务端 Skills/运行时"]
     }
   },
   "review": {
-    "title": "Shift Debrief · 06",
+    "title": "阶段复盘 · 06",
     "reflectionPrompts": [
-      "Which task would you never parallelize? Why?",
-      "What must an orchestrator check before trusting a worker result?"
+      "你会坚决不并行的任务是什么？为什么？",
+      "编排器在采信工作者结果之前必须检查什么？"
     ],
     "knowledgeCheck": [
       {
         "id": "r06-1",
-        "prompt": "When is a multi-agent design a reasonable investment?",
+        "prompt": "什么时候多 Agent 设计是合理的投入？",
         "options": [
-          { "id": "a", "text": "When independent, specialist work benefits enough on quality or latency to outweigh coordination cost and failure risk.", "correct": true },
-          { "id": "b", "text": "Always, because more agents optimize the answer.", "correct": false },
-          { "id": "c", "text": "For a one-step lookup, to reduce cost.", "correct": false }
+          { "id": "a", "text": "当独立、专业的工作在质量或延迟上的收益足以超过协调成本与失败风险时。", "correct": true },
+          { "id": "b", "text": "任何时候都应该，因为更多 Agent 会优化答案。", "correct": false },
+          { "id": "c", "text": "对于一步式查询，为了降低成本。", "correct": false }
         ],
-        "explanation": "Multi-agent is justified by separable work and measured benefit, not by a general rule."
+        "explanation": "多 Agent 的合理性来自可分离的工作和经过测量的收益，而不是一条通用规则。"
       },
       {
         "id": "r06-2",
-        "prompt": "What is failure propagation in a multi-agent system?",
+        "prompt": "什么是多 Agent 系统中的失败传播？",
         "options": [
-          { "id": "a", "text": "A worker's error or missing tool result contaminates the orchestrator's final result.", "correct": true },
-          { "id": "b", "text": "Each agent automatically retries forever.", "correct": false },
-          { "id": "c", "text": "Cost decreases when a worker fails.", "correct": false }
+          { "id": "a", "text": "工作者的错误或缺失的工具结果会污染编排器的最终结果。", "correct": true },
+          { "id": "b", "text": "每个 Agent 都会自动无限重试。", "correct": false },
+          { "id": "c", "text": "工作者失败时成本会下降。", "correct": false }
         ],
-        "explanation": "Errors cross agent boundaries. Interfaces, checks, and evidence need design."
+        "explanation": "错误会跨越 Agent 边界。接口、检查和证据都需要设计。"
       }
     ]
   }

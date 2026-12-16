@@ -1,58 +1,58 @@
 {
   "id": "ch03",
   "number": "03",
-  "title": "Tools and MCP",
-  "subtitle": "The Tool That Booked the Wrong Room",
-  "mechanism": "AI Tool Workshop",
-  "mechanismBlurb": "Wire input validation, an agent, a scoped tool, and a permission check into a node rig.",
-  "mechanismTags": ["Node-based Architecture", "JSON Schema", "Tool Permissions"],
+  "title": "工具与 MCP",
+  "subtitle": "订错房间的工具",
+  "mechanism": "AI 工具工坊",
+  "mechanismBlurb": "把输入校验、Agent、限定范围的工具和权限检查接入一个节点装置。",
+  "mechanismTags": ["节点式架构", "JSON Schema", "工具权限"],
   "skills": ["tools_mcp", "api_prompting"],
   "prerequisites": ["ch02"],
-  "difficulty": "Builder",
+  "difficulty": "构建者",
   "minutes": 35,
-  "client": "Luis Ortega — Fieldnote Property Services (fictional)",
+  "client": "Luis Ortega — Fieldnote Property Services（虚构）",
   "objectives": [
-    "Explain function calling and tool calling as a structured request-and-result loop.",
-    "Read a small JSON Schema and validate tool arguments against it.",
-    "Choose least-privilege tools and place approval before write actions.",
-    "Describe what MCP standardizes and what it does not make safe by itself."
+    "将 Function Calling（函数调用）与 Tool Calling（工具调用）解释为结构化的请求—结果循环。",
+    "阅读一份简短的 JSON Schema，并据此校验工具参数。",
+    "选择最小权限的工具，并把审批放在写操作之前。",
+    "说明 MCP 标准化了什么，以及它自身并不能保证哪些安全。"
   ],
   "learnOutcomes": [
-    "Function calling and tool calling, JSON Schema, input validation",
-    "Tool permissions and the purpose of MCP"
+    "Function Calling 与 Tool Calling、JSON Schema、输入校验",
+    "工具权限与 MCP 的用途"
   ],
   "provenance": {
-    "summary": "The tool-call loop and structured arguments come from cwc-workshops building blocks and Anthropic's Tool Use course. MCP is covered as a connection standard from the workshop's agent-decomposition material; the game uses local node cards, not a live MCP server.",
+    "summary": "工具调用循环和结构化参数来自 cwc-workshops 的 building blocks 以及 Anthropic 的 Tool Use 课程。MCP 作为连接标准，来自工作坊的 agent-decomposition 材料；游戏使用本地节点卡，而不是实时 MCP 服务器。",
     "refs": [
       {
         "source": "cwc",
         "officialTitle": "Building Blocks — Programmatic tool calling and tool search",
         "path": "building-blocks/02_programmatic_tools.py",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/building-blocks/02_programmatic_tools.py",
-        "points": ["Tools are declared and called with structured inputs", "Many tool calls can be orchestrated from code", "Tool definitions consume context"],
-        "official": "The official workshop demonstrates tool declarations and tool_use/tool_result flow against the Messages API.",
-        "adaptation": "The game's node rig and fictional scheduling cases illustrate the same shape without making paid calls.",
-        "supplement": "Schema validation, least-privilege permissions, and MCP basics are concise teaching additions."
+        "points": ["工具通过结构化输入进行声明和调用", "可以在代码中编排大量工具调用", "工具定义会占用上下文"],
+        "official": "官方工作坊演示了工具声明，以及针对 Messages API 的 tool_use/tool_result 流程。",
+        "adaptation": "游戏的节点装置和虚构调度案例在不产生付费调用的情况下展示了同样的形态。",
+        "supplement": "Schema 校验、最小权限与 MCP 基础知识是简洁的教学补充。"
       },
       {
         "source": "courses",
         "officialTitle": "Tool Use",
         "path": "tool_use/README.md",
         "url": "https://github.com/anthropics/courses/blob/f4dbb137d7b02dddaf3cc73e32e20a702d3b5e77/tool_use/README.md",
-        "points": ["Tool use overview", "Structured outputs", "Complete tool workflow", "Tool choice"],
-        "official": "The official course walks through schemas, tool workflows, and multi-tool chat.",
-        "adaptation": "Game challenges use simulated calendar and invoice tools instead of external services.",
-        "supplement": "The MCP explanation is high-level and does not claim the local node rig is an MCP client."
+        "points": ["工具使用概览", "结构化输出", "完整工具工作流", "工具选择"],
+        "official": "官方课程讲解了 Schema、工具工作流和多工具对话。",
+        "adaptation": "游戏挑战使用模拟的日历和发票工具，而不是外部服务。",
+        "supplement": "MCP 的讲解保持在高层次，并未声称本地节点装置是 MCP 客户端。"
       },
       {
         "source": "cwc",
         "officialTitle": "StockPilot — Compose multi-agent systems with Skills and MCP",
         "path": "agent-decomposition/README.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/agent-decomposition/README.md",
-        "points": ["MCP as a production data-access pattern", "Tools and skills as separated capabilities"],
-        "official": "The workshop introduces MCP as a data-access capability within a larger agent system.",
-        "adaptation": "The game only explains the concept and simulates local tool schemas; no MCP server is launched.",
-        "supplement": "This chapter does not reproduce the Managed Agents sandbox."
+        "points": ["将 MCP 作为生产环境的数据访问模式", "工具与技能作为相互独立的能力"],
+        "official": "工作坊把 MCP 作为更大 Agent 系统中的数据访问能力加以介绍。",
+        "adaptation": "游戏只解释概念并模拟本地工具 Schema；不会启动 MCP 服务器。",
+        "supplement": "本章不重现 Managed Agents 沙箱。"
       }
     ]
   },
@@ -63,235 +63,235 @@
     "mood": "worried"
   },
   "story": {
-    "title": "The Tool That Booked the Wrong Room",
-    "premise": "A property-services assistant calls the calendar tool with a free-text sentence instead of validated arguments. It also has more permissions than its job needs.",
+    "title": "订错房间的工具",
+    "premise": "一名物业服务助手把一句自由文本直接传给日历工具，而不是经过校验的参数。它还拥有超过工作所需的权限。",
     "panels": [
       {
         "art": "fieldnote",
-        "caption": "Fieldnote Property Services · fictional dispatch office",
+        "caption": "Fieldnote Property Services · 虚构调度办公室",
         "speaker": "Luis",
-        "role": "Scheduling lead",
+        "role": "调度主管",
         "line": "它昨天把一封邮件里的“下周二上午”直接传给了预约工具，结果订了错误的房间。它还有删除邮箱的权限，我们根本不需要。",
-        "aside": "A tool call is structured data. The model may propose it; your code decides whether to accept and execute it."
+        "aside": "工具调用是结构化数据。模型可以提出调用；是否接受并执行，由你的代码决定。"
       },
       {
         "art": "studio",
-        "caption": "Tool workshop bench",
+        "caption": "工具工坊工作台",
         "speaker": "Dr. Ward",
-        "role": "Senior engineer",
+        "role": "高级工程师",
         "line": "把工具想成一个有门牌、有输入格式、有权限的服务。Agent 只能按这个格式敲门。",
-        "aside": "Tool Calling（工具调用）connects a model to an action; JSON Schema（JSON 模式）defines the argument structure."
+        "aside": "Tool Calling（工具调用）把模型连接到具体动作；JSON Schema（JSON 模式）定义参数结构。"
       },
       {
         "art": "bench",
-        "caption": "Kilo labels the parts",
+        "caption": "Kilo 给零件贴标签",
         "speaker": "Kilo",
-        "role": "Bench bot",
-        "line": "Unknown fields rejected. Write actions need approval. MCP is a standard for connecting tools — it is not an automatic safety guarantee.",
-        "aside": "MCP (Model Context Protocol) standardizes how tools are exposed; permissions and validation remain your responsibility."
+        "role": "工作台机器人",
+        "line": "未知字段会被拒绝。写操作需要审批。MCP 是连接工具的标准——它并不是自动的安全保证。",
+        "aside": "MCP（Model Context Protocol）标准化了工具的暴露方式；权限与校验仍由你负责。"
       },
       {
         "art": "fieldnote",
-        "caption": "Mission brief",
+        "caption": "任务简报",
         "speaker": "Luis",
-        "role": "Scheduling lead",
+        "role": "调度主管",
         "line": "给我一条不会乱订房间的流程：先检查输入，再让 Agent 选工具，最后的写操作必须经人批准。",
-        "aside": "Your deliverable: a node rig that validates input, uses a scoped tool, and gates writes."
+        "aside": "你的交付物：一个校验输入、使用限定范围工具并为写操作设闸的节点装置。"
       }
     ]
   },
   "learn": {
-    "title": "A Tool is a Contract",
+    "title": "工具即契约",
     "bridge": "模型提出调用，代码验证并执行。工具的名称、参数、权限和审批边界，才是你能控制的工程表面。",
     "conceptIds": ["function-calling", "tool-calling", "mcp", "json-schema", "input-validation", "tool-permission"],
     "interactive": {
       "type": "schemaXray",
-      "title": "X-ray a Calendar Tool Schema",
-      "instruction": "Click each sample tool call. The validator explains why it passes or fails.",
+      "title": "透视日历工具 Schema",
+      "instruction": "点击每个示例工具调用。校验器会解释它为何通过或失败。",
       "schema": {
         "type": "object",
         "required": ["start", "end", "zone"],
         "additionalProperties": false,
         "properties": {
-          "start": { "type": "string", "description": "ISO date-time" },
-          "end": { "type": "string", "description": "ISO date-time" },
+          "start": { "type": "string", "description": "ISO 日期时间" },
+          "end": { "type": "string", "description": "ISO 日期时间" },
           "zone": { "type": "string", "enum": ["north", "south"] }
         }
       },
       "samples": [
         {
           "id": "valid",
-          "label": "Valid request",
+          "label": "有效请求",
           "args": { "start": "2026-06-02T16:00:00", "end": "2026-06-02T17:00:00", "zone": "north" },
           "valid": true,
-          "reason": "All required fields are present, types match, and zone is in the allowed enum."
+          "reason": "所有必填字段都存在，类型匹配，且 zone 在允许的枚举值内。"
         },
         {
           "id": "missing",
-          "label": "Missing field",
+          "label": "缺少字段",
           "args": { "start": "2026-06-02T16:00:00", "zone": "north" },
           "valid": false,
-          "reason": "The required field 'end' is missing."
+          "reason": "缺少必填字段 'end'。"
         },
         {
           "id": "enum",
-          "label": "Free-text zone",
-          "args": { "start": "2026-06-02T16:00:00", "end": "2026-06-02T17:00:00", "zone": "next Tuesday morning" },
+          "label": "自由文本 zone",
+          "args": { "start": "2026-06-02T16:00:00", "end": "2026-06-02T17:00:00", "zone": "下周二上午" },
           "valid": false,
-          "reason": "'next Tuesday morning' is not one of the allowed zone values: north or south."
+          "reason": "'下周二上午' 不是允许的 zone 值之一：north 或 south。"
         },
         {
           "id": "extra",
-          "label": "Extra field",
+          "label": "多余字段",
           "args": { "start": "2026-06-02T16:00:00", "end": "2026-06-02T17:00:00", "zone": "north", "delete_after": true },
           "valid": false,
-          "reason": "Additional properties are disallowed for this narrow tool."
+          "reason": "这个范围受限的工具不允许额外属性。"
         }
       ]
     },
     "comparison": {
       "bad": {
-        "title": "Vague tool contract",
+        "title": "模糊的工具契约",
         "code": "name: \"manage_calendar\"\ndescription: \"Does calendar things\"\nschema: { \"type\": \"object\" }\npermissions: read, write, delete",
-        "note": "The model has to guess arguments, and the tool can do too much."
+        "note": "模型只能猜测参数，而工具能做的事情又太多。"
       },
       "good": {
-        "title": "Scoped contract",
+        "title": "限定范围的契约",
         "code": "name: \"calendar_read\"\nrequired: [start, end, zone]\npermissions: read-only\nbefore write: require human approval",
-        "note": "A narrow schema and scope make the wrong action harder to express."
+        "note": "收紧 Schema 和权限范围后，错误动作更难被表达出来。"
       }
     },
     "keyTakeaways": [
-      "The model proposes tool arguments; your code validates and authorizes them.",
-      "Schemas protect structure, not truth, privacy, or business rules.",
-      "MCP standardizes connections; it does not replace least privilege or approval."
+      "模型提出工具参数；你的代码负责校验并授权它们。",
+      "Schema 保护的是结构，而不是真实性、隐私或业务规则。",
+      "MCP 标准化连接方式；它不能替代最小权限或审批。"
     ]
   },
   "practice": {
     "id": "ch03-practice",
     "type": "nodeBuilder",
-    "title": "Room Booking Lookup Rig",
-    "objective": "Wire a read-only calendar lookup pipeline with validation on both ends.",
-    "why": "The tool must answer a factual room question without having write or delete access.",
+    "title": "房间预订查询装置",
+    "objective": "搭建一条两端都做校验的只读日历查询流水线。",
+    "why": "该工具必须在没有写入或删除权限的情况下回答一个关于房间的事实性问题。",
     "steps": [
-      "Read the rig's four steps.",
-      "Click a part from the bin, then click a slot to place it.",
-      "Select the correct permission level for the calendar tool.",
-      "Run the rig check."
+      "阅读装置的四个步骤。",
+      "点击零件箱中的一个零件，再点击一个插槽将其放入。",
+      "为日历工具选择正确的权限级别。",
+      "运行装置检查。"
     ],
-    "completion": "All four slots have the correct parts and the calendar tool is read-only.",
-    "difficulty": "Guided",
+    "completion": "四个插槽都放入了正确的零件，且日历工具为只读。",
+    "difficulty": "引导",
     "skills": ["tools_mcp", "api_prompting"],
     "hints": [
-      "The input arrives as text from a user. Something should validate its shape before the agent acts.",
-      "A single local lookup does not need a worker swarm. Use one Agent Core.",
-      "The question is about room availability, so a read-only calendar tool is enough.",
-      "Validate the request first, let the agent choose, read the calendar, then validate the response. Email and delete tools are unnecessary."
+      "输入以用户文本的形式到达。在 Agent 行动之前，应当有组件校验它的结构。",
+      "单次本地查询不需要一队 worker。使用一个 Agent Core 即可。",
+      "问题只涉及房间是否可用，因此只读日历工具就足够了。",
+      "先校验请求，再让 Agent 选择，接着读取日历，最后校验响应。邮件和删除工具都不需要。"
     ],
-    "solution": "Input gate: Schema Validator; Decision core: Agent Core; Read-only calendar: Calendar Read; Output validation: Response Validator. Permission: read-only.",
+    "solution": "输入门：Schema 校验器；决策核心：Agent 核心；只读日历：日历读取；输出校验：响应校验器。权限：只读。",
     "data": {
-      "scenario": "Fieldnote Property Services (fictional) · Staff ask: 'Which rooms are free on Thursday afternoon?'",
-      "goal": "Build a read-only room availability pipeline. No external email, no calendar writes, and no destructive tools.",
+      "scenario": "Fieldnote Property Services（虚构）· 员工问：“周四下午哪些房间有空？”",
+      "goal": "搭建一条只读的房间可用性流水线。不发送外部邮件、不写入日历，也不使用破坏性工具。",
       "slots": [
-        { "id": "s-input", "label": "01 · Input gate", "expected": "part-schema", "hint": "Validate the user's structured request." },
-        { "id": "s-agent", "label": "02 · Decision core", "expected": "part-agent", "hint": "One model decides what to ask the tool." },
-        { "id": "s-tool", "label": "03 · Read tool", "expected": "part-calendar-read", "hint": "Read availability without changing the calendar." },
-        { "id": "s-output", "label": "04 · Output check", "expected": "part-response", "hint": "Check the final data before returning it." }
+        { "id": "s-input", "label": "01 · 输入门", "expected": "part-schema", "hint": "校验用户的结构化请求。" },
+        { "id": "s-agent", "label": "02 · 决策核心", "expected": "part-agent", "hint": "由一个模型决定向工具询问什么。" },
+        { "id": "s-tool", "label": "03 · 读取工具", "expected": "part-calendar-read", "hint": "读取可用性，但不改动日历。" },
+        { "id": "s-output", "label": "04 · 输出检查", "expected": "part-response", "hint": "在返回最终数据前先做检查。" }
       ],
       "parts": [
-        { "id": "part-schema", "label": "Schema Validator", "kind": "validator", "description": "Checks required fields and types." },
-        { "id": "part-agent", "label": "Agent Core", "kind": "agent", "description": "Chooses the next step from the validated request." },
-        { "id": "part-calendar-read", "label": "Calendar Read", "kind": "tool", "description": "List free slots in a date range. Read-only." },
-        { "id": "part-response", "label": "Response Validator", "kind": "validator", "description": "Checks the shape of the answer before returning it." },
-        { "id": "part-email", "label": "Email Send", "kind": "tool", "description": "Sends an external message. Not needed here." },
-        { "id": "part-file", "label": "File Search", "kind": "tool", "description": "Searches documents. Does not know live room availability." },
-        { "id": "part-delete", "label": "Delete Records", "kind": "tool", "description": "Permanently removes data. High risk." },
-        { "id": "part-approval", "label": "Tool Approval Gate", "kind": "gate", "description": "Pauses a sensitive action for human confirmation." }
+        { "id": "part-schema", "label": "Schema 校验器", "kind": "validator", "description": "检查必填字段和类型。" },
+        { "id": "part-agent", "label": "Agent 核心", "kind": "agent", "description": "根据已校验的请求选择下一步。" },
+        { "id": "part-calendar-read", "label": "日历读取", "kind": "tool", "description": "列出日期范围内的空闲时段。只读。" },
+        { "id": "part-response", "label": "响应校验器", "kind": "validator", "description": "在返回答案前检查其结构。" },
+        { "id": "part-email", "label": "邮件发送", "kind": "tool", "description": "发送外部消息。此处不需要。" },
+        { "id": "part-file", "label": "文件搜索", "kind": "tool", "description": "搜索文档。不了解实时房间可用性。" },
+        { "id": "part-delete", "label": "删除记录", "kind": "tool", "description": "永久删除数据。高风险。" },
+        { "id": "part-approval", "label": "工具审批门", "kind": "gate", "description": "暂停敏感操作，等待人工确认。" }
       ],
       "extraChoices": [
         {
           "id": "permission",
-          "label": "Calendar permission",
+          "label": "日历权限",
           "options": [
-            { "id": "read", "text": "Read-only availability", "correct": true, "feedback": "Correct. A question about free rooms does not need write access." },
-            { "id": "write", "text": "Read and write", "correct": false, "feedback": "Write access is unnecessary and expands the blast radius." },
-            { "id": "admin", "text": "Admin", "correct": false, "feedback": "Admin access is far beyond a lookup task." }
+            { "id": "read", "text": "只读可用性查询", "correct": true, "feedback": "正确。询问空闲房间不需要写权限。" },
+            { "id": "write", "text": "读写", "correct": false, "feedback": "写权限并不必要，还会扩大影响范围。" },
+            { "id": "admin", "text": "管理员", "correct": false, "feedback": "管理员权限远超一次查询任务所需。" }
           ]
         }
       ],
-      "passMessage": "Rig accepted: validated input → agent → read-only calendar → validated output."
+      "passMessage": "装置已通过：已校验输入 → Agent → 只读日历 → 已校验输出。"
     }
   },
   "challenge": {
     "id": "ch03-challenge",
     "type": "nodeBuilder",
-    "title": "Invoice Intake to ERP",
-    "objective": "Wire a document-to-ERP pipeline that validates input, pauses before writing, and asks when uncertain.",
-    "why": "This scenario has a write action. The node order and the permission gate are the transfer from the read-only lookup.",
+    "title": "发票录入 ERP",
+    "objective": "搭建一条从文档到 ERP 的流水线：校验输入、写入前暂停，并在不确定时询问。",
+    "why": "这个场景包含写操作。节点顺序和权限门是只读查询练习的迁移应用。",
     "steps": [
-      "Read the invoice constraints and slot labels.",
-      "Place a part in every slot.",
-      "Answer both permission questions.",
-      "Run the rig check and inspect the tracing feedback."
+      "阅读发票约束和插槽标签。",
+      "在每个插槽中放入一个零件。",
+      "回答两个权限问题。",
+      "运行装置检查并查看追踪反馈。"
     ],
-    "completion": "All five slots and both extra decisions are correct.",
-    "difficulty": "Independent",
+    "completion": "五个插槽和两项额外决策全部正确。",
+    "difficulty": "独立",
     "skills": ["tools_mcp", "api_prompting"],
     "hints": [
-      "An uploaded invoice is untrusted input. Validate its shape before the agent reasons over it.",
-      "A file reader is the right read tool; email and calendar tools are off-task.",
-      "The ERP writer creates a financial record. Put the human approval gate immediately before it.",
-      "If a total is uncertain, the agent should ask a person, not guess. The writer only needs invoice.create, not admin."
+      "上传的发票是不可信输入。在 Agent 对其推理之前，先校验它的结构。",
+      "文件读取器才是合适的读取工具；邮件和日历工具都与任务无关。",
+      "ERP 写入器会创建财务记录。把人工审批门紧挨着放在它前面。",
+      "如果总额不确定，Agent 应当询问人，而不是猜测。写入器只需要 invoice.create，不需要管理员权限。"
     ],
-    "solution": "Slots: Schema Validator → Agent Core → PDF Document Reader → Tool Approval Gate → ERP Invoice Writer. Extra choices: ask a human when uncertain; scope credentials to invoice.create only.",
+    "solution": "插槽：Schema 校验器 → Agent 核心 → PDF 文档读取器 → 工具审批门 → ERP 发票写入器。额外选择：不确定时询问人工；凭据范围仅限于 invoice.create。",
     "data": {
-      "scenario": "Marlow & Finch Bookkeeping (fictional) receives PDF invoices and must not write a wrong amount to the ERP.",
-      "goal": "Extract invoice fields, ask for human approval before writing, and validate the response. Use only the narrowest credential.",
+      "scenario": "Marlow & Finch Bookkeeping（虚构）接收 PDF 发票，绝不能把错误金额写入 ERP。",
+      "goal": "提取发票字段，写入前请求人工批准，并校验响应。只使用权限最窄的凭据。",
       "slots": [
-        { "id": "i-input", "label": "01 · Input guard", "expected": "part-schema", "hint": "Validate the incoming JSON envelope." },
-        { "id": "i-agent", "label": "02 · Decision core", "expected": "part-agent", "hint": "One agent coordinates extraction and checking." },
-        { "id": "i-read", "label": "03 · Document read", "expected": "part-pdf", "hint": "Read the PDF, return structured fields." },
-        { "id": "i-approval", "label": "04 · Before write", "expected": "part-approval", "hint": "Human approval belongs before the financial write." },
-        { "id": "i-write", "label": "05 · ERP write", "expected": "part-erp", "hint": "Create the invoice only after approval." }
+        { "id": "i-input", "label": "01 · 输入防护", "expected": "part-schema", "hint": "校验传入的 JSON 信封。" },
+        { "id": "i-agent", "label": "02 · 决策核心", "expected": "part-agent", "hint": "由一个 Agent 协调提取与检查。" },
+        { "id": "i-read", "label": "03 · 文档读取", "expected": "part-pdf", "hint": "读取 PDF，返回结构化字段。" },
+        { "id": "i-approval", "label": "04 · 写入前", "expected": "part-approval", "hint": "人工审批应当位于财务写入之前。" },
+        { "id": "i-write", "label": "05 · ERP 写入", "expected": "part-erp", "hint": "仅审批通过后再创建发票。" }
       ],
       "parts": [
-        { "id": "part-schema", "label": "Schema Validator", "kind": "validator", "description": "Validates the envelope and rejects malformed fields." },
-        { "id": "part-agent", "label": "Agent Core", "kind": "agent", "description": "Plans extraction, confidence checks, and escalation." },
-        { "id": "part-pdf", "label": "PDF Document Reader", "kind": "tool", "description": "Returns text and fields from an uploaded invoice." },
-        { "id": "part-response", "label": "Response Validator", "kind": "validator", "description": "Checks the final answer shape." },
-        { "id": "part-approval", "label": "Tool Approval Gate", "kind": "gate", "description": "Pauses an external write for a human decision." },
-        { "id": "part-erp", "label": "ERP Invoice Writer", "kind": "tool", "description": "Creates an invoice record. Narrow scope: invoice.create." },
-        { "id": "part-email", "label": "Email Send", "kind": "tool", "description": "Sends email. Not part of this task." },
-        { "id": "part-calendar", "label": "Calendar Read", "kind": "tool", "description": "Reads appointments. Irrelevant here." },
-        { "id": "part-delete", "label": "Delete Records", "kind": "tool", "description": "Destructive. Never add to this flow." }
+        { "id": "part-schema", "label": "Schema 校验器", "kind": "validator", "description": "校验信封并拒绝格式错误的字段。" },
+        { "id": "part-agent", "label": "Agent 核心", "kind": "agent", "description": "规划提取、置信度检查与升级处理。" },
+        { "id": "part-pdf", "label": "PDF 文档读取器", "kind": "tool", "description": "从上传的发票中返回文本和字段。" },
+        { "id": "part-response", "label": "响应校验器", "kind": "validator", "description": "检查最终答案的结构。" },
+        { "id": "part-approval", "label": "工具审批门", "kind": "gate", "description": "暂停外部写入，等待人工决策。" },
+        { "id": "part-erp", "label": "ERP 发票写入器", "kind": "tool", "description": "创建发票记录。窄范围权限：invoice.create。" },
+        { "id": "part-email", "label": "邮件发送", "kind": "tool", "description": "发送邮件。不属于本任务。" },
+        { "id": "part-calendar", "label": "日历读取", "kind": "tool", "description": "读取预约。此处无关。" },
+        { "id": "part-delete", "label": "删除记录", "kind": "tool", "description": "破坏性操作。绝不要加入此流程。" }
       ],
       "extraChoices": [
         {
           "id": "uncertain",
-          "label": "When an invoice total is unclear",
+          "label": "当发票总额不清晰时",
           "options": [
-            { "id": "ask", "text": "Stop and ask a human to check the invoice.", "correct": true, "feedback": "Correct. Guessing a financial amount is not acceptable." },
-            { "id": "guess", "text": "Use the highest likely total to be safe.", "correct": false, "feedback": "A confident guess is still a guess. The task needs a human check." },
-            { "id": "round", "text": "Round to the nearest thousand and continue.", "correct": false, "feedback": "Silent changes to financial data are dangerous. Escalate." }
+            { "id": "ask", "text": "停下来，请人工核对发票。", "correct": true, "feedback": "正确。猜测财务金额是不可接受的。" },
+            { "id": "guess", "text": "采用可能总额中最高的那个以求稳妥。", "correct": false, "feedback": "自信的猜测仍然是猜测。本任务需要人工核查。" },
+            { "id": "round", "text": "四舍五入到最接近的千位后继续。", "correct": false, "feedback": "悄悄改动财务数据很危险，应当上报。" }
           ]
         },
         {
           "id": "credential",
-          "label": "ERP credential scope",
+          "label": "ERP 凭据范围",
           "options": [
-            { "id": "create", "text": "invoice.create for this vendor, only for the approval window.", "correct": true, "feedback": "Correct. Least privilege limits the blast radius if the agent is manipulated." },
-            { "id": "admin", "text": "ERP admin so it can fix mistakes.", "correct": false, "feedback": "Admin is far too broad and increases the impact of a mistake." },
-            { "id": "read", "text": "Read-only ERP access.", "correct": false, "feedback": "Read-only cannot create the invoice; the write tool would always fail." }
+            { "id": "create", "text": "仅在此供应商、仅在审批窗口内使用 invoice.create。", "correct": true, "feedback": "正确。最小权限能在 Agent 被操纵时限制影响范围。" },
+            { "id": "admin", "text": "给予 ERP 管理员权限，便于它修正错误。", "correct": false, "feedback": "管理员权限过于宽泛，会放大错误的影响。" },
+            { "id": "read", "text": "ERP 只读访问。", "correct": false, "feedback": "只读权限无法创建发票；写入工具会始终失败。" }
           ]
         }
       ],
-      "passMessage": "Rig accepted: validated input, scoped read, human approval before ERP write, and explicit uncertainty handling."
+      "passMessage": "装置已通过：输入已校验、读取范围受限、ERP 写入前有人工审批，且不确定情况得到明确处理。"
     }
   },
   "lab": {
     "id": "ch03",
-    "title": "Lab 03 · Tool Call Validation Bench",
-    "objective": "Run a local Python validator against a tool's JSON Schema, simulate the tool result, and see how approval gates a write.",
+    "title": "实验 03 · 工具调用校验台",
+    "objective": "针对工具的 JSON Schema 运行本地 Python 校验器，模拟工具结果，并观察审批如何为写操作设闸。",
     "reference": {
       "source": "cwc",
       "originalTitle": "Building Blocks — Programmatic tool calling",
@@ -300,102 +300,102 @@
       "license": "Apache-2.0"
     },
     "requirements": [
-      "Python 3.8+ for the local simulation.",
-      "No API key for the simulation.",
-      "The official tool-use course requires an Anthropic API key and the anthropic SDK. MCP connector is not required for this lesson."
+      "本地模拟需要 Python 3.8+。",
+      "模拟不需要 API 密钥。",
+      "官方 tool-use 课程需要 Anthropic API 密钥和 anthropic SDK。本课不需要 MCP 连接器。"
     ],
     "codePath": "sources/cwc-workshops/building-blocks/02_programmatic_tools.py",
     "nativeCodePath": "sources/courses/tool_use/01_tool_use_overview.ipynb",
     "keyCode": [
       {
-        "label": "Tool call contract (pedagogical shape)",
+        "label": "工具调用契约（教学形态）",
         "code": "tool_use = {\n  \"name\": \"calendar_read\",\n  \"input\": {\"start\": \"2026-06-02T16:00\", \"end\": \"2026-06-02T17:00\", \"zone\": \"north\"}\n}\n# your code validates input, checks permission, executes, and returns tool_result",
-        "note": "The real API exposes tool_use blocks; a local implementation must still validate and authorize them."
+        "note": "真实的 API 会暴露 tool_use 块；本地实现仍然必须校验并授权这些调用。"
       },
       {
-        "label": "Official MCP pattern (context only)",
+        "label": "官方 MCP 模式（仅供参考）",
         "code": "MCP is a convention for exposing tools/data to an AI application. The game's local nodes are NOT an MCP server.",
-        "note": "The cwc agent-decomposition workshop uses MCP as a production data-access pattern. This project does not ship one."
+        "note": "cwc 的 agent-decomposition 工作坊把 MCP 用作生产环境数据访问模式。本项目并未附带一个 MCP 服务器。"
       }
     ],
     "modifiableParams": [
-      { "name": "tool", "change": "Switch between calendar.read and calendar.write." },
-      { "name": "args_json", "change": "Break JSON, omit a required field, or use a free-text zone." },
-      { "name": "approval", "change": "Turn approval off for the write tool and see it blocked." }
+      { "name": "tool", "change": "在 calendar.read 和 calendar.write 之间切换。" },
+      { "name": "args_json", "change": "破坏 JSON、省略必填字段，或使用自由文本 zone。" },
+      { "name": "approval", "change": "关闭写工具的审批，观察它被拦截。" }
     ],
     "expectedOutput": [
-      "A validation result with ok true or false and a specific error.",
-      "For a valid read-only call: simulated tool_result data.",
-      "For a write without approval: blocked_by_policy, not a silent success."
+      "校验结果包含 ok 为 true 或 false，以及具体错误。",
+      "对于有效的只读调用：返回模拟的 tool_result 数据。",
+      "对于未经审批的写入：返回 blocked_by_policy，而不是悄悄成功。"
     ],
     "commonErrors": [
-      { "error": "invalid_json", "fix": "Use double quotes for JSON keys and values." },
-      { "error": "missing required field", "fix": "Include start, end, and zone for calendar tools." },
-      { "error": "approval_required", "fix": "This is expected for a write tool. Either seek approval or use the read-only tool." }
+      { "error": "JSON 无效（invalid_json）", "fix": "JSON 键和值要使用双引号。" },
+      { "error": "缺少必填字段（missing required field）", "fix": "日历工具需要包含 start、end 和 zone。" },
+      { "error": "需要审批（approval_required）", "fix": "写工具出现该结果属于预期；请获取审批，或改用只读工具。" }
     ],
     "validation": [
-      "Run the default calendar.read call and confirm simulated: true and ok: true.",
-      "Change args_json to a free-text zone and confirm validation fails with a reason.",
-      "Use calendar.write with approval false and confirm blocked_by_policy."
+      "运行默认的 calendar.read 调用，确认 simulated: true 且 ok: true。",
+      "把 args_json 改成自由文本 zone，确认校验失败并给出原因。",
+      "使用 calendar.write 并将 approval 设为 false，确认返回 blocked_by_policy。"
     ],
     "simulation": {
-      "label": "Local Python simulation · no paid API",
-      "description": "labs/ch03/simulate.py validates the JSON against a small schema and simulates the tool result. No MCP server or real calendar is contacted.",
+      "label": "本地 Python 模拟 · 无付费 API",
+      "description": "labs/ch03/simulate.py 按一份小型 Schema 校验 JSON 并模拟工具结果。不会联系 MCP 服务器或真实日历。",
       "params": [
         {
           "name": "tool",
-          "label": "Tool",
+          "label": "工具",
           "type": "select",
           "options": [
-            { "value": "calendar.read", "label": "calendar.read (read-only)" },
-            { "value": "calendar.write", "label": "calendar.write (write)" }
+            { "value": "calendar.read", "label": "calendar.read（只读）" },
+            { "value": "calendar.write", "label": "calendar.write（写入）" }
           ],
           "default": "calendar.read"
         },
         {
           "name": "args_json",
-          "label": "Tool arguments (JSON)",
+          "label": "工具参数（JSON）",
           "type": "textarea",
           "default": "{\"start\":\"2026-06-02T16:00:00\",\"end\":\"2026-06-02T17:00:00\",\"zone\":\"north\"}"
         },
-        { "name": "approval", "label": "Human approval recorded", "type": "boolean", "default": false }
+        { "name": "approval", "label": "已记录人工审批", "type": "boolean", "default": false }
       ]
     },
     "native": {
       "status": "native_claude_only",
-      "title": "Optional original: tool use and programmatic tool calling",
-      "requires": ["Anthropic API key", "anthropic SDK", "Python 3.10+", "Claude-specific tool_use support"],
+      "title": "可选原版：工具使用（Tool Use）与程序化工具调用（Programmatic Tool Calling）",
+      "requires": ["Anthropic API 密钥", "anthropic SDK", "Python 3.10+", "Claude 专用的 tool_use 支持"],
       "command": "cd sources/courses/tool_use && open 01_tool_use_overview.ipynb\ncd sources/cwc-workshops/building-blocks && python 02_programmatic_tools.py",
-      "boundary": "The original Programmatic Tool Calling feature uses Claude-specific `allowed_callers` and code-execution tools. MCP servers can expose tools, but this app runs no MCP session. DeepSeek cannot be claimed to replace these features. This chapter's local schema validator is a portable teaching simulation, not an Anthropic tool-calling run.",
-      "notPortable": ["Claude `allowed_callers` and code execution tool", "Claude tool_use blocks", "MCP server runtime"]
+      "boundary": "原版的 Programmatic Tool Calling 功能使用 Claude 专用的 `allowed_callers` 和代码执行工具。MCP 服务器可以暴露工具，但本应用不运行任何 MCP 会话。不能声称 DeepSeek 能替代这些功能。本章的本地 Schema 校验器是可移植的教学模拟，不是 Anthropic 的工具调用运行。",
+      "notPortable": ["Claude 的 `allowed_callers` 与代码执行工具", "Claude 的 tool_use 块", "MCP 服务器运行时"]
     }
   },
   "review": {
-    "title": "Shift Debrief · 03",
+    "title": "阶段复盘 · 03",
     "reflectionPrompts": [
-      "Which permission would you remove first from a calendar assistant?",
-      "When is a human approval gate the right response to a tool risk?"
+      "对于日历助手，你会最先移除哪一项权限？",
+      "面对工具风险时，什么情况下人工审批门是合适的应对方式？"
     ],
     "knowledgeCheck": [
       {
         "id": "r03-1",
-        "prompt": "What does a JSON Schema for a tool validate?",
+        "prompt": "工具的 JSON Schema 会校验什么？",
         "options": [
-          { "id": "a", "text": "The structure and allowed values of arguments.", "correct": true },
-          { "id": "b", "text": "That the model's reasoning is truthful.", "correct": false },
-          { "id": "c", "text": "That the user is authorized to perform the action.", "correct": false }
+          { "id": "a", "text": "参数的结构与允许的取值。", "correct": true },
+          { "id": "b", "text": "模型的推理是否真实。", "correct": false },
+          { "id": "c", "text": "用户是否有权执行该操作。", "correct": false }
         ],
-        "explanation": "Schema validation checks shape and values. Permission checks and truthfulness are separate."
+        "explanation": "Schema 校验检查结构与取值。权限检查和真实性是另外的事情。"
       },
       {
         "id": "r03-2",
-        "prompt": "MCP is used. What still remains your responsibility?",
+        "prompt": "使用了 MCP 之后，哪些事情仍由你负责？",
         "options": [
-          { "id": "a", "text": "Least privilege, input/output validation, approval for sensitive actions, and reviewing tool behavior.", "correct": true },
-          { "id": "b", "text": "Nothing; MCP makes every tool safe.", "correct": false },
-          { "id": "c", "text": "Only choosing a larger model.", "correct": false }
+          { "id": "a", "text": "最小权限、输入/输出校验、敏感操作的审批，以及审查工具行为。", "correct": true },
+          { "id": "b", "text": "什么都不用；MCP 会让每个工具都安全。", "correct": false },
+          { "id": "c", "text": "只需要选择更大的模型。", "correct": false }
         ],
-        "explanation": "MCP standardizes connections, but it does not remove access-control or safety work."
+        "explanation": "MCP 标准化了连接方式，但并不能免除访问控制或安全工作。"
       }
     ]
   }

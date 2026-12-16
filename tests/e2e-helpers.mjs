@@ -24,12 +24,12 @@ export async function click(page, selector) {
 
 export function seedForChapter(targetId, currentStages = []) {
   const p = createProgress();
-  p.learner = { name: 'E2E Learner', codingExperience: 'some', goal: 'Build safe AI systems' };
+  p.learner = { name: '测试学员', codingExperience: 'some', goal: '构建安全的 AI 系统' };
   p.onboarding = { step: 'done', profileDone: true, assessmentDone: true, tutorialDone: true, completedAt: Date.now() };
   for (const id of CH_IDS) {
     if (id === targetId) break;
     for (const stage of ['story', 'learn', 'practice', 'challenge', 'lab', 'review']) {
-      markStageComplete(p, id, stage, { score: 100, summary: 'E2E seed' });
+      markStageComplete(p, id, stage, { score: 100, summary: '测试种子' });
     }
   }
   const target = chapterById[targetId];
@@ -39,18 +39,18 @@ export function seedForChapter(targetId, currentStages = []) {
     markStageComplete(p, targetId, 'learn', { summary: target.learnOutcomes.join(' · ') });
   }
   for (const stage of ['practice', 'challenge', 'lab', 'review']) {
-    if (currentStages.includes(stage)) markStageComplete(p, targetId, stage, { score: 100, summary: 'E2E seed' });
+    if (currentStages.includes(stage)) markStageComplete(p, targetId, stage, { score: 100, summary: '测试种子' });
   }
   return p;
 }
 
 export function seedAllChapters() {
   const p = createProgress();
-  p.learner = { name: 'E2E Learner', codingExperience: 'some', goal: 'Build safe AI systems' };
+  p.learner = { name: '测试学员', codingExperience: 'some', goal: '构建安全的 AI 系统' };
   p.onboarding = { step: 'done', profileDone: true, assessmentDone: true, tutorialDone: true, completedAt: Date.now() };
   for (const id of CH_IDS) {
     for (const stage of ['story', 'learn', 'practice', 'challenge', 'lab', 'review']) {
-      markStageComplete(p, id, stage, { score: 100, summary: 'E2E seed' });
+      markStageComplete(p, id, stage, { score: 100, summary: '测试种子' });
     }
   }
   return p;
@@ -82,7 +82,7 @@ export async function completeOnboarding(page) {
   await page.waitForSelector('[data-testid="start-onboarding"]');
   await click(page, '[data-testid="start-onboarding"]');
   await page.waitForSelector('[data-testid="profile-name"]');
-  await page.fill('[data-testid="profile-name"]', 'Maya E2E');
+  await page.fill('[data-testid="profile-name"]', '测试学员');
   await click(page, '[data-testid="profile-experience-new"]');
   await click(page, '[data-testid="profile-continue"]');
   await page.waitForSelector('[data-testid="assessment-option-d1-b"]');

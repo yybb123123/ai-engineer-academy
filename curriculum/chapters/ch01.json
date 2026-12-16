@@ -1,48 +1,48 @@
 {
   "id": "ch01",
   "number": "01",
-  "title": "Agent Foundations",
-  "subtitle": "The Loop That Could Not Finish",
-  "mechanism": "Agent Assembly Factory",
-  "mechanismBlurb": "Compose an agent from function cards, trace its loop, and respect its stop conditions.",
-  "mechanismTags": ["Card-based System Building", "Loop Simulation"],
+  "title": "Agent 基础",
+  "subtitle": "停不下来的循环",
+  "mechanism": "Agent 组装工厂",
+  "mechanismBlurb": "用功能卡牌组装一个 Agent，追踪它的循环，并遵守它的停止条件。",
+  "mechanismTags": ["卡牌式系统构建", "循环模拟"],
   "skills": ["agent_loops", "api_prompting"],
   "prerequisites": ["ch00"],
-  "difficulty": "Builder",
+  "difficulty": "构建者",
   "minutes": 30,
-  "client": "Devon Hale — Wavelength Transit (fictional)",
+  "client": "Devon Hale — Wavelength Transit（虚构）",
   "objectives": [
-    "Explain the difference between a one-shot LLM call and a bounded agent loop.",
-    "Describe reasoning, action, observation, and stopping conditions.",
-    "Choose whether a task needs a fixed workflow or an agent.",
-    "Assemble a safe agent from technical cards and explain the role of each card."
+    "解释单次 LLM 调用与有界 Agent 循环之间的区别。",
+    "描述推理、行动、观察和停止条件。",
+    "判断一项任务需要固定工作流还是 Agent。",
+    "用技术卡牌组装一个安全的 Agent，并解释每张卡牌的作用。"
   ],
   "learnOutcomes": [
-    "Agent loop, workflow, prompt engineering",
-    "Card composition and stop conditions"
+    "Agent 循环、工作流、提示词工程",
+    "卡牌组合与停止条件"
   ],
   "provenance": {
-    "summary": "The loop and tool-use framing comes from cwc-workshops building blocks and the Anthropic Agent SDK Workshop guided demo. The card factory and fictional transit cases are original game adaptations.",
+    "summary": "循环与工具使用的框架来自 cwc-workshops 的 building blocks 以及 Anthropic Agent SDK Workshop 的引导演示。卡牌工厂和虚构的交通案例是游戏原创改编。",
     "refs": [
       {
         "source": "cwc",
         "officialTitle": "Building Blocks — code execution and tool loops",
         "path": "building-blocks/01_code_execution.py",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/building-blocks/01_code_execution.py",
-        "points": ["A model can use tools and observe results", "Code execution as an action", "Loop continues until the task is done"],
-        "official": "The official workshop demonstrates a model deciding to use a tool and observing the result inside the Messages API flow.",
-        "adaptation": "The game simplifies the loop into card constraints and a fictional ticket desk; token accounting and tool traces are simulated.",
-        "supplement": "Workflow vs agent framing and the decision-observation vocabulary are concise teaching notes."
+        "points": ["模型可以使用工具并观察结果", "把代码执行作为一种行动", "循环持续到任务完成"],
+        "official": "官方工作坊演示了模型在 Messages API 流程中决定使用工具并观察结果。",
+        "adaptation": "游戏把循环简化为卡牌约束和一个虚构的工单台；Token 计费与工具追踪均为模拟。",
+        "supplement": "工作流与 Agent 的框架对比以及“决策—观察”术语，是简洁的教学注释。"
       },
       {
         "source": "agent-sdk",
         "officialTitle": "Agent SDK Workshop — Guided demo",
         "path": "01-guided-demo/GUIDE.md",
         "url": "https://github.com/anthropics/agent-sdk-workshop/blob/a273fbe2b3776d84cf29f025927d71dcc0982c9f/01-guided-demo/GUIDE.md",
-        "points": ["Agent configuration toggles tools, subagents, and memory", "One agent improving across runs"],
-        "official": "The official workshop teaches agent behavior through one explicit switch at a time.",
-        "adaptation": "The game translates switches into cards in an Agent Assembly Factory and invents a transit dispatch task.",
-        "supplement": "The stop-condition and cost-awareness prompts are added teaching guidance."
+        "points": ["Agent 配置可切换工具、子 Agent 和记忆", "同一个 Agent 在多次运行中持续改进"],
+        "official": "官方工作坊每次只通过一个明确的开关来教授 Agent 行为。",
+        "adaptation": "游戏把这些开关转化为 Agent 组装工厂中的卡牌，并虚构了一个交通调度任务。",
+        "supplement": "关于停止条件和成本意识的提示是额外补充的教学指导。"
       }
     ]
   },
@@ -53,128 +53,128 @@
     "mood": "focused"
   },
   "story": {
-    "title": "The Loop That Could Not Finish",
-    "premise": "A transit help desk has a chat assistant that only talks. It cannot check live service updates or finish a multi-step task.",
+    "title": "停不下来的循环",
+    "premise": "一家交通服务台有一个只会聊天的聊天助手。它无法查询实时运营更新，也无法完成多步任务。",
     "panels": [
       {
         "art": "transit",
-        "caption": "Wavelength Transit control room · fictional city network",
+        "caption": "Wavelength Transit 控制室 · 虚构的城市线网",
         "speaker": "Devon",
-        "role": "Operations lead",
+        "role": "运营主管",
         "line": "乘客问 8:10 的列车为什么没出现在站牌上。我们的助手只会说“请联系工作人员”，却不会查实时服务状态。",
-        "aside": "An LLM can write a reply; it cannot fetch your live service board unless you give it a tool and a loop."
+        "aside": "LLM 可以写出回复，但除非你给它工具和循环，否则它无法抓取你的实时服务看板。"
       },
       {
         "art": "studio",
-        "caption": "Academy workshop",
+        "caption": "学院工作坊",
         "speaker": "Dr. Ward",
-        "role": "Senior engineer",
+        "role": "高级工程师",
         "line": "把它当成一个受预算限制的工人：决定、行动、观察、再决定，直到任务完成或步数用尽。",
-        "aside": "Agent Loop（智能体循环）turns a one-shot model call into a bounded sequence of decisions and actions."
+        "aside": "Agent Loop（智能体循环）把单次模型调用变成有界的决策与行动序列。"
       },
       {
         "art": "bench",
-        "caption": "Kilo draws four cards",
+        "caption": "Kilo 抽出四张卡牌",
         "speaker": "Kilo",
-        "role": "Bench bot",
-        "line": "No tool means no fresh data. No loop means one attempt. No stop condition means a very expensive robot.",
-        "aside": "Reasoning here means choosing the next step from evidence; we do not require revealing hidden chain-of-thought."
+        "role": "诊断台机器人",
+        "line": "没有工具就没有新鲜数据。没有循环就只有一次尝试。没有停止条件就是一个非常昂贵的机器人。",
+        "aside": "这里的推理是指根据证据选择下一步；我们并不要求展示隐藏的思维链。"
       },
       {
         "art": "transit",
-        "caption": "Mission brief",
+        "caption": "任务简报",
         "speaker": "Devon",
-        "role": "Operations lead",
+        "role": "运营主管",
         "line": "给我一个能在四步内查清线路状态并回答乘客的 Agent，还要能解释为什么这些组件缺一不可。",
-        "aside": "Your deliverable: a composed system with a model, a tool, a loop, and an explicit stop rule."
+        "aside": "你的交付物：一个由模型、工具、循环和明确停止规则组成的系统。"
       }
     ]
   },
   "learn": {
-    "title": "From Prompt to Loop",
+    "title": "从提示词到循环",
     "bridge": "一次模型调用只是“生成”；加入工具、观察和停止规则后，才形成一个可完成任务的 Agent。",
     "conceptIds": ["agent", "agent-loop", "reasoning", "action-observation", "workflow", "prompt-engineering"],
     "interactive": {
       "type": "loopStepper",
-      "title": "Step Through One Safe Loop",
-      "instruction": "Advance the trace one step at a time. Notice who decides, who acts, and when the loop stops.",
+      "title": "逐步走完一个安全循环",
+      "instruction": "一次前进一步，推进这条追踪记录。注意谁在做决定、谁在行动，以及循环何时停止。",
       "steps": [
         {
           "kind": "goal",
-          "title": "Goal received",
-          "detail": "Ticket #482: the 8:10 Blue Line departure is missing from the live board. The agent has 4 steps."
+          "title": "收到目标",
+          "detail": "工单 #482：8:10 的 Blue Line 班次没有出现在实时看板上。该 Agent 有 4 步可用。"
         },
         {
           "kind": "decision",
-          "title": "Decision",
-          "detail": "The model decides: I need current service data before answering. Choose the live-status tool."
+          "title": "决策",
+          "detail": "模型决定：回答之前需要当前服务数据。选择实时状态工具。"
         },
         {
           "kind": "action",
-          "title": "Action",
-          "detail": "Call live_status.lookup({ line: \"Blue\", departure: \"08:10\" })."
+          "title": "行动",
+          "detail": "调用 live_status.lookup({ line: \"Blue\", departure: \"08:10\" })。"
         },
         {
           "kind": "observation",
-          "title": "Observation",
-          "detail": "Tool result: 08:10 Blue Line is delayed 14 minutes; replacement bus is operating."
+          "title": "观察",
+          "detail": "工具结果：08:10 的 Blue Line 延误 14 分钟；替代巴士正在运行。"
         },
         {
           "kind": "decision",
-          "title": "Decision",
-          "detail": "The model drafts a reply citing the delay and bus. It avoids guessing a refund."
+          "title": "决策",
+          "detail": "模型起草一封说明延误和替代巴士的回复。它避免猜测退款。"
         },
         {
           "kind": "stop",
-          "title": "Stop condition met",
-          "detail": "Answer ready after 2 loop iterations. Steps used: 2 of 4. Output is the final reply."
+          "title": "满足停止条件",
+          "detail": "经过 2 轮循环后答案就绪。已用步数：4 步中的 2 步。输出为最终回复。"
         }
       ],
-      "controls": { "next": "Step the loop", "reset": "Reset" }
+      "controls": { "next": "推进循环", "reset": "重置" }
     },
     "comparison": {
       "bad": {
-        "title": "Agent without a stop rule",
+        "title": "没有停止规则的 Agent",
         "code": "while true:\n    result = model.act()\n    # wait — when is the ticket done?",
-        "note": "No step budget, no completion criterion, and no way to tell a tool error from an answer."
+        "note": "没有步数预算，没有完成标准，也无法区分工具错误和答案。"
       },
       "good": {
-        "title": "Bounded loop with an observation",
+        "title": "带有观察的有界循环",
         "code": "for step in range(4):\n    decision = model.choose(goal, history)\n    if decision.is_tool_call:\n        history.append(run_tool(decision))\n    else:\n        return decision.final_answer",
-        "note": "The loop can act, observe, and stop; the tool results stay in the trace for review."
+        "note": "循环可以行动、观察并停止；工具结果会保留在追踪记录中供复查。"
       }
     },
     "keyTakeaways": [
-      "An agent's power comes from the loop and tools, not from a magic prompt.",
-      "Use a fixed workflow when steps are stable; use a more open agent when exploration helps.",
-      "Every loop needs a stop rule, and every tool needs a scope."
+      "Agent 的能力来自循环和工具，而不是神奇的提示词。",
+      "步骤稳定时使用固定工作流；探索有帮助时使用更开放的 Agent。",
+      "每个循环都需要停止规则，每个工具都需要作用范围。"
     ]
   },
   "practice": {
     "id": "ch01-practice",
     "type": "cardBuilder",
-    "title": "Assemble the Library Desk Agent",
-    "objective": "Compose a safe agent that checks whether a fictional library item is available.",
-    "why": "You are building a system, not a sentence. The selected cards define what the agent can do and what it cannot touch.",
+    "title": "组装图书馆服务台 Agent",
+    "objective": "组合一个安全的 Agent，用于查询虚构图书馆的馆藏是否可借。",
+    "why": "你构建的是一个系统，而不是一句话。选中的卡牌决定了这个 Agent 能做什么、不能碰什么。",
     "steps": [
-      "Read the brief and the card pool.",
-      "Click cards to add them to the workbench.",
-      "Use the rules to remove unnecessary or unsafe cards.",
-      "Run the assembly check."
+      "阅读简报和卡牌池。",
+      "点击卡牌把它们加入工作台。",
+      "依据规则移除不必要或不安全的卡牌。",
+      "运行组装检查。"
     ],
-    "completion": "The workbench includes the required model, catalog tool, and loop, with no forbidden components.",
-    "difficulty": "Guided",
+    "completion": "工作台包含必需的模型、目录查询工具和循环，且没有禁止的组件。",
+    "difficulty": "引导式",
     "skills": ["agent_loops", "api_prompting"],
     "hints": [
-      "The problem is about checking a catalog, not writing an email.",
-      "A useful agent needs a model, a way to get fresh data, and a loop that stops.",
-      "The Catalog Lookup card is read-only. That fits a question about availability.",
-      "A working set can be just three cards; Session Memory is optional if you want short-term context."
+      "问题在于查询目录，而不是写邮件。",
+      "有用的 Agent 需要模型、获取新鲜数据的方式，以及能够停止的循环。",
+      "目录查询工具（Catalog Lookup）卡牌是只读的。这适合回答关于可借状态的问题。",
+      "可用组合只需要三张卡牌；如果希望有短期上下文，可以选择会话记忆（Session Memory）。"
     ],
-    "solution": "Add Balanced Model, Catalog Lookup, and Agent Loop. You may optionally add Session Memory. Do not add Email Send or Delete Records.",
+    "solution": "添加均衡模型（Balanced Model）、目录查询工具（Catalog Lookup）和智能体循环（Agent Loop）。可以选择性添加会话记忆（Session Memory）。不要添加邮件发送工具（Email Send）或删除记录权限（Delete Records）。",
     "data": {
-      "scenario": "Harborlight Library (fictional) · Member asks: 'Is the book The Lantern Atlas available right now?'",
-      "brief": "Build a read-only library desk agent. It may look up a title in the catalog, answer whether it is available, and must stop within four steps. It must not send email or delete records.",
+      "scenario": "Harborlight Library（虚构）· 会员问：“《The Lantern Atlas》现在可以借吗？”",
+      "brief": "构建一个只读的图书馆服务台 Agent。它可以查询目录中的书名、回答是否可借，并且必须在四步内停止。它不得发送邮件或删除记录。",
       "pool": [
         "model-balanced",
         "tool-catalog",
@@ -188,59 +188,59 @@
         {
           "type": "require",
           "cards": ["model-balanced"],
-          "message": "A language model is needed to interpret the request and draft the answer."
+          "message": "需要语言模型来理解请求并起草回答。"
         },
         {
           "type": "require",
           "cards": ["tool-catalog"],
-          "message": "Without Catalog Lookup, the model would be guessing about availability."
+          "message": "没有目录查询工具（Catalog Lookup），模型只能猜测可借状态。"
         },
         {
           "type": "require",
           "cards": ["arch-loop"],
-          "message": "The agent needs a bounded loop: decide, call the tool, observe, and stop."
+          "message": "该 Agent 需要一个有界循环：决策、调用工具、观察，然后停止。"
         },
         {
           "type": "forbid",
           "cards": ["tool-email-send", "tool-db-delete", "arch-orchestrator"],
-          "message": "This task is a read-only lookup. Sending email, deleting records, or orchestrating workers expands scope without a need."
+          "message": "这项任务是只读查询。发送邮件、删除记录或编排工作智能体，都会在无必要的情况下扩大范围。"
         },
         {
           "type": "maxCards",
           "value": 4,
-          "message": "Keep the assembly small: at most four cards."
+          "message": "保持组装精简：最多四张卡牌。"
         }
       ],
       "optional": ["memory-session"],
       "maxCards": 4,
-      "passMessage": "Assembly accepted: the agent can check the catalog inside a bounded loop, with no write permissions."
+      "passMessage": "组装通过：该 Agent 可以在有界循环内查询目录，且没有任何写权限。"
     }
   },
   "challenge": {
     "id": "ch01-challenge",
     "type": "cardBuilder",
-    "title": "Water Helpline Dispatch",
-    "objective": "Build an agent that schedules an inspection only after a resident confirms.",
-    "why": "This is a new scenario with a write action. You must add a human approval boundary, not just copy the read-only library design.",
+    "title": "供水热线调度",
+    "objective": "构建一个只有在居民确认后才预约检查的 Agent。",
+    "why": "这是一个带有写操作的新场景。你必须加入人工审批边界，而不是照搬只读图书馆的设计。",
     "steps": [
-      "Read the service constraints.",
-      "Select a model and the tools needed for coverage, slot lookup, and booking.",
-      "Add the loop and any required safety card.",
-      "Run the assembly check and read every rule failure."
+      "阅读服务约束。",
+      "选择一个模型，以及覆盖范围查询、时段查询和预约所需的工具。",
+      "添加循环和任何必需的安全卡牌。",
+      "运行组装检查，并阅读每一条规则失败信息。"
     ],
-    "completion": "The workbench has the required six cards (plus optional cards allowed), no forbidden cards, and at most eight cards.",
-    "difficulty": "Independent",
+    "completion": "工作台包含必需的六张卡牌（可额外添加可选卡牌），没有禁止的卡牌，且总数不超过八张。",
+    "difficulty": "独立",
     "skills": ["agent_loops", "api_prompting"],
     "hints": [
-      "The agent must check coverage before looking for an appointment.",
-      "Booking is an external write. That changes the safety requirement from the read-only library case.",
-      "The scheduling tool must be paired with an approval gate. Email confirmation is optional.",
-      "A valid set includes: Balanced Model, Address Lookup, Calendar Read, Calendar Schedule, Agent Loop, and Tool Approval Gate."
+      "该 Agent 必须先检查服务覆盖范围，再查找预约时段。",
+      "预约属于外部写操作。这让安全要求不同于只读图书馆的案例。",
+      "预约工具必须配一个审批门（Approval Gate）。邮件确认是可选的。",
+      "一个有效组合包括：均衡模型（Balanced Model）、地址查询工具（Address Lookup）、日历读取工具（Calendar Read）、日历预约工具（Calendar Schedule）、智能体循环（Agent Loop）和工具审批门（Tool Approval Gate）。"
     ],
-    "solution": "Build: Balanced Model, Address Lookup, Calendar Read, Calendar Schedule, Agent Loop, Tool Approval Gate. Optionally add Email Send or Session Memory. Exclude Delete Records and Model Router.",
+    "solution": "构建：均衡模型（Balanced Model）、地址查询工具（Address Lookup）、日历读取工具（Calendar Read）、日历预约工具（Calendar Schedule）、智能体循环（Agent Loop）、工具审批门（Tool Approval Gate）。可选择添加邮件发送工具（Email Send）或会话记忆（Session Memory）。排除删除记录权限（Delete Records）和模型路由（Model Router）。",
     "data": {
-      "scenario": "Cedarline Water Helpline (fictional) · A resident reports a suspected leak at a fictional postal code.",
-      "brief": "Build a triage agent that validates the address, checks coverage, finds open slots, and books an inspection. It must never book without explicit human approval and must stay within eight cards. Email confirmation is optional. Long-term memory and destructive tools are out of scope.",
+      "scenario": "Cedarline Water Helpline（虚构）· 一位居民报告了一个虚构邮政编码处疑似漏水。",
+      "brief": "构建一个分诊 Agent：验证地址、检查覆盖范围、查找可用时段并预约检查。它绝不能在未经明确人工批准的情况下预约，且卡牌数不得超过八张。邮件确认是可选的。长期记忆和破坏性工具不在范围内。",
       "pool": [
         "model-balanced",
         "model-router",
@@ -258,53 +258,53 @@
         {
           "type": "require",
           "cards": ["model-balanced"],
-          "message": "Choose a model to interpret the leak report and choose tools."
+          "message": "选择一个模型来解释漏水报告并选择工具。"
         },
         {
           "type": "require",
           "cards": ["tool-address-lookup"],
-          "message": "Coverage must be checked with Address Lookup before scheduling."
+          "message": "预约之前必须用地址查询工具（Address Lookup）检查覆盖范围。"
         },
         {
           "type": "require",
           "cards": ["tool-calendar-read"],
-          "message": "Calendar Read finds candidate slots without changing anything."
+          "message": "日历读取工具（Calendar Read）在不做任何更改的情况下查找候选时段。"
         },
         {
           "type": "require",
           "cards": ["tool-calendar-schedule"],
-          "message": "Calendar Schedule is the write action for the final booking."
+          "message": "日历预约工具（Calendar Schedule）是最终预约的写操作。"
         },
         {
           "type": "require",
           "cards": ["arch-loop"],
-          "message": "The agent needs a bounded loop to move from validation to confirmation."
+          "message": "该 Agent 需要一个有界循环，从校验推进到确认。"
         },
         {
           "type": "require",
           "cards": ["sec-approval-gate"],
-          "message": "A schedule write is patient-visible and must wait for human approval."
+          "message": "预约写入对居民可见，必须等待人工审批。"
         },
         {
           "type": "forbid",
           "cards": ["tool-db-delete", "memory-long-term", "model-router"],
-          "message": "Delete Records, Long-term Memory, and routing are not needed for this narrow dispatch task."
+          "message": "这个范围很窄的调度任务不需要删除记录权限（Delete Records）、长期记忆（Long-term Memory）和模型路由（Model Router）。"
         },
         {
           "type": "maxCards",
           "value": 8,
-          "message": "At most eight cards: keep optional confirmation and session context under control."
+          "message": "最多八张卡牌：把可选的确认和会话上下文控制在合理范围内。"
         }
       ],
       "optional": ["tool-email-send", "memory-session"],
       "maxCards": 8,
-      "passMessage": "Dispatch approved: the agent validates coverage, finds a slot, pauses for approval, and only then books."
+      "passMessage": "调度通过：该 Agent 先验证覆盖范围、查找时段、暂停等待审批，然后才进行预约。"
     }
   },
   "lab": {
     "id": "ch01",
-    "title": "Lab 01 · Bounded Loop Console",
-    "objective": "Run a local Python simulation of an agent that can either finish with a tool observation or loop without stopping, then compare it with the official Claude lab.",
+    "title": "实验 01 · 有界循环控制台",
+    "objective": "运行一个本地 Python 模拟：其中的 Agent 要么通过工具观察完成任务，要么停不下来地循环；然后把它与官方 Claude 实验进行对比。",
     "reference": {
       "source": "cwc",
       "originalTitle": "Building Blocks — code execution with the Messages API",
@@ -313,85 +313,85 @@
       "license": "Apache-2.0"
     },
     "requirements": [
-      "Python 3.8+ for the local simulation.",
-      "No API key for the loop simulation.",
-      "The optional original Agent SDK demo requires Python 3.10+, the Anthropic SDK, and ANTHROPIC_API_KEY."
+      "本地模拟需要 Python 3.8+。",
+      "循环模拟不需要 API 密钥。",
+      "可选的原版 Agent SDK 演示需要 Python 3.10+、Anthropic SDK 和 ANTHROPIC_API_KEY。"
     ],
     "codePath": "sources/cwc-workshops/building-blocks/01_code_execution.py",
     "nativeCodePath": "sources/agent-sdk-workshop/01-guided-demo/agent.py",
     "keyCode": [
       {
-        "label": "Official loop shape (simplified)",
+        "label": "官方循环结构（简化）",
         "code": "while steps < max_steps:\n    decision = model.choose(goal, history)\n    if decision.is_tool_call:\n        history.append(run_tool(decision))\n    else:\n        return decision.answer\nreturn \"step_budget_exhausted\"",
-        "note": "The real official labs run inside Anthropic's Agent SDK or server-side tool orchestration. The loop above is a teaching summary."
+        "note": "真实的官方实验运行在 Anthropic 的 Agent SDK 或服务器端工具编排中。上面的循环是一个教学摘要。"
       }
     ],
     "modifiableParams": [
-      { "name": "max_steps", "change": "Try 1: the agent runs out of budget before it can answer." },
-      { "name": "tool_available", "change": "Turn it off to see a correct refusal instead of a guessed answer." },
-      { "name": "require_approval", "change": "Turn it on for the write step and watch the loop pause unless approval is granted." },
-      { "name": "approval_granted", "change": "Turn it off with approval required to see awaiting_human_approval." }
+      { "name": "max_steps", "change": "试试设为 1：Agent 在能够回答之前就用尽了预算。" },
+      { "name": "tool_available", "change": "把它关掉，看看正确的拒绝回答，而不是猜测的答案。" },
+      { "name": "require_approval", "change": "为写操作步骤把它打开，观察在未获批准时循环会暂停。" },
+      { "name": "approval_granted", "change": "在要求审批时把它关掉，查看 awaiting_human_approval。" }
     ],
     "expectedOutput": [
-      "A trace with decision, action, observation, and final-answer events.",
-      "ok: true only when the agent gets the needed observation and stops within the step budget.",
-      "With tool_available false, a safe 'cannot verify' answer rather than fabricated data."
+      "一条包含决策、行动、观察和最终回答事件的追踪记录。",
+      "仅当 Agent 获得所需观察并在步数预算内停止时，才为 ok: true。",
+      "当 tool_available 为 false 时，给出安全的“无法核实”回答，而不是编造数据。"
     ],
     "commonErrors": [
-      { "error": "ok is false with step_budget_exhausted.", "fix": "Increase max_steps to at least 4 or check whether the tool is available." },
-      { "error": "The agent answers without a tool result.", "fix": "Turn tool_available on; the simulation intentionally shows that the model cannot know live data." },
-      { "error": "A write action proceeds without approval.", "fix": "Set require_approval true; it is the safety boundary before the external action." }
+      { "error": "ok 为 false，并给出 step_budget_exhausted。", "fix": "把 max_steps 提高到至少 4，或者检查工具是否可用。" },
+      { "error": "Agent 在没有工具结果的情况下作答。", "fix": "打开 tool_available；这个模拟有意展示模型无法得知实时数据。" },
+      { "error": "写操作未经审批就执行。", "fix": "把 require_approval 设为 true；它是外部操作之前的安全边界。" }
     ],
     "validation": [
-      "Run with default parameters and confirm ok is true.",
-      "Set max_steps to 1 and confirm the loop stops with a budget message.",
-      "Set tool_available to false and confirm the answer says it cannot verify."
+      "使用默认参数运行，并确认 ok 为 true。",
+      "把 max_steps 设为 1，确认循环停止并给出预算消息。",
+      "把 tool_available 设为 false，确认回答说明无法核实。"
     ],
     "simulation": {
-      "label": "Local Python simulation · no paid API",
-      "description": "This lab's output is produced by labs/ch01/simulate.py. It is deterministic and is not a live model trace.",
+      "label": "本地 Python 模拟 · 无需付费 API",
+      "description": "本实验的输出由 labs/ch01/simulate.py 生成。它是确定性的，不是实时模型追踪。",
       "params": [
-        { "name": "max_steps", "label": "Maximum loop steps", "type": "number", "min": 1, "max": 8, "default": 4 },
-        { "name": "tool_available", "label": "Live status tool available", "type": "boolean", "default": true },
-        { "name": "require_approval", "label": "Require approval before a write", "type": "boolean", "default": true },
-        { "name": "approval_granted", "label": "Human approval granted", "type": "boolean", "default": true }
+        { "name": "max_steps", "label": "最大循环步数", "type": "number", "min": 1, "max": 8, "default": 4 },
+        { "name": "tool_available", "label": "实时状态工具可用", "type": "boolean", "default": true },
+        { "name": "require_approval", "label": "写操作前需要审批", "type": "boolean", "default": true },
+        { "name": "approval_granted", "label": "已获人工批准", "type": "boolean", "default": true }
       ]
     },
     "native": {
       "status": "native_claude_only",
-      "title": "Optional original: Agent SDK Workshop guided demo",
+      "title": "可选原版：Agent SDK Workshop 引导演示",
       "requires": ["Python 3.10+", "anthropic-agent-sdk / Claude Agent SDK", "ANTHROPIC_API_KEY"],
       "command": "cd sources/agent-sdk-workshop && ./workshop demo",
-      "boundary": "The Claude Agent SDK runs the agent with Claude-specific primitives such as AgentDefinition, hooks, and MCP servers. DeepSeek cannot be presented as a drop-in replacement for these. The loop simulation is provider-neutral and explicitly simulated.",
-      "notPortable": ["Claude Agent SDK tool decorators and options", "AgentDefinition subagents", "Claude-specific hooks/memory files"]
+      "boundary": "Claude Agent SDK 使用 Claude 特有的原语运行 Agent，例如 AgentDefinition、hooks 和 MCP 服务器。DeepSeek 不能被呈现为这些原语的直接替代品。循环模拟是厂商中立的，并且明确标注为模拟。",
+      "notPortable": ["Claude Agent SDK 的工具装饰器和选项", "AgentDefinition 子 Agent", "Claude 特有的 hooks/记忆文件"]
     }
   },
   "review": {
-    "title": "Shift Debrief · 01",
+    "title": "阶段复盘 · 01",
     "reflectionPrompts": [
-      "Which card in your assembly would you remove first if the task became a single FAQ answer?",
-      "What happens if a loop has a tool but no stop condition?"
+      "如果任务变成回答一个常见问题，你会首先移除组装中的哪张卡牌？",
+      "如果循环有工具但没有停止条件，会发生什么？"
     ],
     "knowledgeCheck": [
       {
         "id": "r01-1",
-        "prompt": "What makes a loop an agent loop rather than a single model call?",
+        "prompt": "是什么让一个循环成为 Agent 循环，而不是一次模型调用？",
         "options": [
-          { "id": "a", "text": "It can decide, act through a tool, observe, and continue under a stop rule.", "correct": true },
-          { "id": "b", "text": "It uses a longer system prompt.", "correct": false },
-          { "id": "c", "text": "It always uses the most expensive model.", "correct": false }
+          { "id": "a", "text": "它能够在停止规则下决策、通过工具行动、观察并继续。", "correct": true },
+          { "id": "b", "text": "它使用了更长的系统提示词。", "correct": false },
+          { "id": "c", "text": "它总是使用最贵的模型。", "correct": false }
         ],
-        "explanation": "The loop connects decisions, actions, observations, and a stopping condition. A long prompt is still one call."
+        "explanation": "循环把决策、行动、观察和停止条件连接起来。长提示词仍然只是一次调用。"
       },
       {
         "id": "r01-2",
-        "prompt": "A stable three-step invoice import repeats the same way every time. What is the first design choice?",
+        "prompt": "一个稳定的三步发票导入每次都以相同方式重复。第一个设计选择是什么？",
         "options": [
-          { "id": "a", "text": "Use a fixed workflow; add agent autonomy only where it is justified.", "correct": true },
-          { "id": "b", "text": "Add three worker agents immediately.", "correct": false },
-          { "id": "c", "text": "Remove all validation to make it faster.", "correct": false }
+          { "id": "a", "text": "使用固定工作流；只有在确有理由的地方才加入 Agent 自主性。", "correct": true },
+          { "id": "b", "text": "立即添加三个工作智能体。", "correct": false },
+          { "id": "c", "text": "移除所有校验以加快速度。", "correct": false }
         ],
-        "explanation": "A fixed workflow is cheaper and easier to test. An open agent loop is useful when the steps cannot be predetermined."
+        "explanation": "固定工作流更便宜，也更容易测试。当步骤无法预先确定时，开放的 Agent 循环才有用。"
       }
     ]
   }

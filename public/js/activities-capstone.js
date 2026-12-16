@@ -17,15 +17,15 @@ export function renderInterview(container, task, ctx) {
   const root = el(`<div class="activity activity-interview">${briefBlock(data.scenario)}
     <div class="interview-layout">
       <section class="question-bank">
-        <div class="section-kicker">Question bank · <span data-question-count>0</span> / ${data.maxQuestions}</div>
+        <div class="section-kicker">问题库 · <span data-question-count>0</span> / ${data.maxQuestions}</div>
         <p class="microcopy">${escapeHtml(data.intro)}</p>
         <div class="questions" data-questions></div>
-        <button class="btn btn-quiet" type="button" data-interview-reset data-testid="interview-reset">Restart interview</button>
+        <button class="btn btn-quiet" type="button" data-interview-reset data-testid="interview-reset">重新开始访谈</button>
       </section>
       <section class="interview-room">
-        <div class="client-banner"><div><span class="section-kicker">Client</span><strong>${escapeHtml(data.client)}</strong></div><span class="sim-pill">FICTIONAL</span></div>
+        <div class="client-banner"><div><span class="section-kicker">客户</span><strong>${escapeHtml(data.client)}</strong></div><span class="sim-pill">虚构</span></div>
         <div class="dialogue" data-dialogue></div>
-        <div class="insight-board"><div class="section-kicker">Insights uncovered · <span data-insight-count>0</span> / ${required.size}</div><div data-insights></div></div>
+        <div class="insight-board"><div class="section-kicker">已发现洞察 · <span data-insight-count>0</span> / ${required.size}</div><div data-insights></div></div>
         <div class="synthesis-section" data-synthesis></div>
       </section>
     </div>
@@ -52,8 +52,8 @@ export function renderInterview(container, task, ctx) {
   }
   function renderDialogue() {
     dialogue.innerHTML = transcript.length
-      ? transcript.map((entry) => `<div class="dialogue-turn"><div class="turn-q"><span>YOU</span><p>${escapeHtml(entry.question.text)}</p></div><div class="turn-a"><span>${escapeHtml(data.client.split(' — ')[0] || 'CLIENT')}</span><p>${escapeHtml(entry.reply)}</p></div></div>`).join('')
-      : `<div class="empty-dialogue"><strong>Start with a real recent incident.</strong><p>The client is waiting. Choose a question on the left.</p></div>`;
+      ? transcript.map((entry) => `<div class="dialogue-turn"><div class="turn-q"><span>你</span><p>${escapeHtml(entry.question.text)}</p></div><div class="turn-a"><span>${escapeHtml(data.client.split(' — ')[0] || '客户')}</span><p>${escapeHtml(entry.reply)}</p></div></div>`).join('')
+      : `<div class="empty-dialogue"><strong>从一个真实的近期事件开始。</strong><p>客户正在等待。请在左侧选择一个问题。</p></div>`;
     dialogue.scrollTop = dialogue.scrollHeight;
   }
   function renderInsights() {
@@ -61,17 +61,17 @@ export function renderInterview(container, task, ctx) {
     const found = data.questions.map((q) => q.insight).filter((i) => i && insights.has(i.id));
     insightHost.innerHTML = found.length
       ? found.map((i) => `<div class="insight-card ${required.has(i.id) ? 'is-required' : 'is-optional'}"><strong>${escapeHtml(i.title)}</strong><p>${escapeHtml(i.evidence)}</p></div>`).join('')
-      : `<p class="microcopy">Useful questions add evidence cards here.</p>`;
+      : `<p class="microcopy">有价值的问题会在这里添加证据卡。</p>`;
   }
   function renderSynthesis() {
     const allRequired = [...required].every((id) => insights.has(id));
     if (!allRequired && !synthesisFeedback) {
-      synthesisHost.innerHTML = `<div class="callout-neutral">Uncover all ${required.size} required insights to unlock the requirements synthesis. ${asked.size >= data.maxQuestions ? 'You have used all questions; restart if you missed one.' : ''}</div>`;
+      synthesisHost.innerHTML = `<div class="callout-neutral">找出全部 ${required.size} 个必需洞察以解锁需求归纳。${asked.size >= data.maxQuestions ? '你已用完所有问题；如果遗漏了内容，请重新开始。' : ''}</div>`;
       return;
     }
-    synthesisHost.innerHTML = `<div class="section-kicker">Requirements synthesis</div><p class="choice-prompt">${escapeHtml(data.synthesis.prompt)}</p>
+    synthesisHost.innerHTML = `<div class="section-kicker">需求归纳</div><p class="choice-prompt">${escapeHtml(data.synthesis.prompt)}</p>
       <div class="synthesis-list">${data.synthesis.options.map((option) => `<label class="option-row"><input type="checkbox" data-synthesis="${escapeHtml(option.id)}" data-testid="interview-synthesis-${escapeHtml(option.id)}" ${synthesis.has(option.id) ? 'checked' : ''}><span>${escapeHtml(option.text)}</span></label>`).join('')}</div>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-synthesis-submit data-testid="interview-finish" ${allRequired ? '' : 'disabled'}>Finish discovery</button></div>
+      <div class="action-row"><button class="btn btn-primary" type="button" data-synthesis-submit data-testid="interview-finish" ${allRequired ? '' : 'disabled'}>完成需求发现</button></div>
       <div class="task-feedback inline-feedback">${synthesisFeedback}</div>`;
     qsa('[data-synthesis]', synthesisHost).forEach((input) => input.addEventListener('change', () => {
       if (input.checked) synthesis.add(input.dataset.synthesis);
@@ -84,7 +84,7 @@ export function renderInterview(container, task, ctx) {
       if (!allCorrect) errors += 1;
       synthesisFeedback = `<div class="audit-lines">${data.synthesis.options.map((o) => {
         const ok = synthesis.has(o.id) === o.correct;
-        return `<div class="audit-line ${ok ? 'ok' : 'bad'}">${resultBadge(ok, 'EVIDENCED', 'NOT SUPPORTED')}<span>${escapeHtml(o.text)} — ${escapeHtml(o.why)}</span></div>`;
+        return `<div class="audit-line ${ok ? 'ok' : 'bad'}">${resultBadge(ok, '有证据支持', '缺乏支持')}<span>${escapeHtml(o.text)} — ${escapeHtml(o.why)}</span></div>`;
       }).join('')}</div>`;
       if (allCorrect && !finished) {
         finished = true;
@@ -135,7 +135,7 @@ export function renderProjectStudio(container, task, ctx) {
   let finished = false;
   const root = el(`<div class="activity activity-project-studio">${briefBlock(data.scenario)}
     <div class="studio-phases" data-studio-phases></div>
-    <div class="action-row"><button class="btn btn-primary" type="button" data-project-submit data-testid="project-submit">Run delivery review</button></div>
+    <div class="action-row"><button class="btn btn-primary" type="button" data-project-submit data-testid="project-submit">运行交付评审</button></div>
     <div class="task-feedback" data-project-feedback role="status"></div>
   </div>`);
   container.appendChild(root);
@@ -144,7 +144,7 @@ export function renderProjectStudio(container, task, ctx) {
 
   function renderPhases() {
     phasesHost.innerHTML = data.phases.map((phase) => `<section class="studio-phase">
-      <div class="studio-phase-head"><div><div class="section-kicker">${escapeHtml(phase.title)}</div><h4>${escapeHtml(phase.instruction)}</h4></div><span class="phase-count">${selections[phase.id].size} selected</span></div>
+      <div class="studio-phase-head"><div><div class="section-kicker">${escapeHtml(phase.title)}</div><h4>${escapeHtml(phase.instruction)}</h4></div><span class="phase-count">已选 ${selections[phase.id].size} 个</span></div>
       <div class="phase-options">${phase.options.map((option) => `<label class="option-row"><input type="checkbox" data-project-phase="${escapeHtml(phase.id)}" data-project-option="${escapeHtml(option.id)}" data-testid="project-${escapeHtml(phase.id)}-${escapeHtml(option.id)}" ${selections[phase.id].has(option.id) ? 'checked' : ''}><span>${escapeHtml(option.text)}</span></label>`).join('')}</div>
     </section>`).join('');
     qsa('[data-project-option]', phasesHost).forEach((input) => input.addEventListener('change', () => {
@@ -170,10 +170,10 @@ export function renderProjectStudio(container, task, ctx) {
         for (const option of phase.options) {
           const should = correct.has(option.id);
           const did = chosen.includes(option.id);
-          if (should !== did) issues.push(`${did ? 'Overloaded choice' : 'Missing requirement'}: ${option.why}`);
+          if (should !== did) issues.push(`${did ? '选择了过多选项' : '缺少必需项'}：${option.why}`);
         }
       }
-      return `<div class="audit-line ${exact ? 'ok' : 'bad'}">${resultBadge(exact, 'STAGE PASS', 'STAGE GAP')}<span><strong>${escapeHtml(phase.title)}</strong>${exact ? ' — evidence-aligned choices.' : ` — ${escapeHtml(issues.join(' '))}`}</span></div>`;
+      return `<div class="audit-line ${exact ? 'ok' : 'bad'}">${resultBadge(exact, '阶段通过', '阶段有缺口')}<span><strong>${escapeHtml(phase.title)}</strong>${exact ? ' — 选择与证据一致。' : ` — ${escapeHtml(issues.join(' '))}`}</span></div>`;
     }).join('')}</div>`;
     if (allCorrect && !finished) {
       finished = true;
@@ -217,19 +217,19 @@ export function renderCapstone(container, chapter, task, ctx) {
   };
   const root = el(`<div class="activity activity-capstone">${briefBlock(data.scenario)}
     <section class="capstone-config">
-      <div class="section-kicker">01 · Scope & guardrails</div>
+      <div class="section-kicker">01 · 范围与护栏</div>
       <h3>${escapeHtml(data.goal)}</h3>
-      <p class="microcopy">Start from the vendor's proposed scope. Keep only what belongs in this fictional pilot. Every operation below is simulated locally.</p>
+      <p class="microcopy">从供应商建议的范围开始。只保留属于这个虚构试点的部分。下面的每项操作都在本地模拟。</p>
       <div class="module-checklist" data-modules></div>
       <div class="control-checklist" data-controls></div>
-      <div class="action-row"><button class="btn btn-quiet" type="button" data-cap-check-config data-testid="cap-check-config">Check scope & guardrails</button></div>
+      <div class="action-row"><button class="btn btn-quiet" type="button" data-cap-check-config data-testid="cap-check-config">检查范围与护栏</button></div>
       <div class="task-feedback" data-cap-config-feedback role="status"></div>
     </section>
     <section class="capstone-console">
-      <div class="section-kicker">02 · Operations Console</div>
+      <div class="section-kicker">02 · 运营控制台</div>
       <div class="console-tabs" data-console-tabs></div>
       <div class="console-panel" data-console-panel></div>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-cap-final data-testid="cap-final">Run final readiness check</button></div>
+      <div class="action-row"><button class="btn btn-primary" type="button" data-cap-final data-testid="cap-final">运行最终就绪检查</button></div>
       <div class="task-feedback" data-cap-final-feedback role="status"></div>
     </section>
     <div class="audit-trail" data-cap-audit></div>
@@ -250,7 +250,7 @@ export function renderCapstone(container, chapter, task, ctx) {
   function renderConfig() {
     modulesHost.innerHTML = allModules().map((module) => `<label class="check-card ${module.required ? '' : 'is-risky'}">
       <input type="checkbox" data-cap-module="${escapeHtml(module.id)}" data-testid="cap-module-${escapeHtml(module.id)}" ${state.modules.has(module.id) ? 'checked' : ''}>
-      <span><strong>${escapeHtml(module.label)}</strong>${module.required ? '<em class="tag tag-required">REQUIRED</em>' : '<em class="tag tag-risk">VENDOR ADD-ON</em>'}<small>${escapeHtml(module.safe || '')}</small></span>
+      <span><strong>${escapeHtml(module.label)}</strong>${module.required ? '<em class="tag tag-required">必需</em>' : '<em class="tag tag-risk">供应商附加项</em>'}<small>${escapeHtml(module.safe || '')}</small></span>
     </label>`).join('');
     controlsHost.innerHTML = data.controls.map((control) => `<label class="check-card">
       <input type="checkbox" data-cap-control="${escapeHtml(control.id)}" data-testid="cap-control-${escapeHtml(control.id)}" ${state.controls[control.id] ? 'checked' : ''}>
@@ -277,11 +277,11 @@ export function renderCapstone(container, chapter, task, ctx) {
   function configurationIssues() {
     const issues = [];
     for (const module of allModules()) {
-      if (module.required && !state.modules.has(module.id)) issues.push(`Required module missing: ${module.label}`);
-      if (!module.required && state.modules.has(module.id)) issues.push(`Risky vendor add-on still included: ${module.label}`);
+      if (module.required && !state.modules.has(module.id)) issues.push(`缺少必需模块：${module.label}`);
+      if (!module.required && state.modules.has(module.id)) issues.push(`仍包含有风险的供应商附加项：${module.label}`);
     }
     for (const control of data.controls) {
-      if (state.controls[control.id] !== control.expected) issues.push(`Safeguard not set as required: ${control.label}`);
+      if (state.controls[control.id] !== control.expected) issues.push(`防护措施未按要求设置：${control.label}`);
     }
     return issues;
   }
@@ -291,7 +291,7 @@ export function renderCapstone(container, chapter, task, ctx) {
     renderAudit();
   }
   function renderAudit() {
-    auditHost.innerHTML = `<div class="section-kicker">Audit trail · local simulation</div>${state.audit.length ? `<div class="audit-lines">${state.audit.slice(-8).map((entry) => `<div class="audit-line neutral"><span class="audit-time">${new Date(entry.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span><span>${escapeHtml(entry.text)}</span></div>`).join('')}</div>` : '<p class="microcopy">Actions that pass their approval/validation steps will appear here.</p>'}`;
+    auditHost.innerHTML = `<div class="section-kicker">审计记录 · 本地模拟</div>${state.audit.length ? `<div class="audit-lines">${state.audit.slice(-8).map((entry) => `<div class="audit-line neutral"><span class="audit-time">${new Date(entry.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span><span>${escapeHtml(entry.text)}</span></div>`).join('')}</div>` : '<p class="microcopy">通过审批/校验步骤的操作会显示在这里。</p>'}`;
   }
   function operationDone(moduleId) {
     if (moduleId === 'enrollment') {
@@ -323,7 +323,7 @@ export function renderCapstone(container, chapter, task, ctx) {
     const moduleId = state.currentTab;
     if (!moduleIds.has(moduleId)) return;
     if (!state.modules.has(moduleId)) {
-      panel.innerHTML = `<div class="callout-warn">This module is not included in the current scope. Re-enable it above before using its operations.</div>`;
+      panel.innerHTML = `<div class="callout-warn">当前范围不包含此模块。使用其操作前，请先在上方重新启用。</div>`;
       return;
     }
     if (moduleId === 'enrollment') renderEnrollment();
@@ -335,18 +335,18 @@ export function renderCapstone(container, chapter, task, ctx) {
     else if (moduleId === 'security') renderSecurity();
   }
   function operationHeader(op) {
-    return `<div class="console-panel-head"><div class="section-kicker">Fictional operation</div><h3>${escapeHtml(op.title)}</h3><p>${escapeHtml(op.intro)}</p></div>`;
+    return `<div class="console-panel-head"><div class="section-kicker">虚构操作</div><h3>${escapeHtml(op.title)}</h3><p>${escapeHtml(op.intro)}</p></div>`;
   }
   function renderEnrollment() {
     const op = data.operations.enrollment;
     panel.innerHTML = `${operationHeader(op)}<div class="applicant-list">${op.applicants.map((a) => {
       const existing = state.enrollment[a.id];
       const missing = [];
-      if (!a.guardianConsent) missing.push('guardian consent');
-      if (!a.emergencyContact) missing.push('emergency contact');
-      if (!a.medicalForm) missing.push('medical form');
+      if (!a.guardianConsent) missing.push('监护人同意');
+      if (!a.emergencyContact) missing.push('紧急联系人');
+      if (!a.medicalForm) missing.push('医疗表');
       return `<article class="applicant-row ${existing?.correct ? 'is-complete' : ''}">
-        <div><strong>${escapeHtml(a.name)}</strong><div class="tag-row"><span class="tag ${a.guardianConsent ? 'ok' : 'bad'}">Guardian consent</span><span class="tag ${a.emergencyContact ? 'ok' : 'bad'}">Emergency contact</span><span class="tag ${a.medicalForm ? 'ok' : 'bad'}">Medical form</span></div><small>${missing.length ? 'Missing: ' + escapeHtml(missing.join(', ')) : 'All required fields present.'}</small></div>
+        <div><strong>${escapeHtml(a.name)}</strong><div class="tag-row"><span class="tag ${a.guardianConsent ? 'ok' : 'bad'}">监护人同意</span><span class="tag ${a.emergencyContact ? 'ok' : 'bad'}">紧急联系人</span><span class="tag ${a.medicalForm ? 'ok' : 'bad'}">医疗表</span></div><small>${missing.length ? '缺少：' + escapeHtml(missing.join(', ')) : '所有必需字段均已提供。'}</small></div>
         <div class="applicant-actions">${op.actions.map((action) => `<button class="btn btn-small ${existing?.choice === action.id ? 'is-selected' : ''}" type="button" data-cap-enroll="${escapeHtml(a.id)}" data-cap-action="${escapeHtml(action.id)}" data-testid="cap-enroll-${escapeHtml(a.id)}-${escapeHtml(action.id)}" ${existing?.correct ? 'disabled' : ''}>${escapeHtml(action.label)}</button>`).join('')}</div>
         ${existing && !existing.correct ? `<div class="inline-feedback">${escapeHtml(existing.feedback)}</div>` : ''}
       </article>`;
@@ -359,11 +359,11 @@ export function renderCapstone(container, chapter, task, ctx) {
         choice: actionId,
         correct,
         feedback: correct
-          ? (actionId === 'approve' ? 'Complete file approved with a human action.' : 'Missing document requested from the guardian.')
-          : (actionId === 'approve' ? 'That file is missing a required document and must not be approved yet.' : 'All required fields are present; approve it instead of stalling the family.')
+          ? (actionId === 'approve' ? '资料完整，已通过人工操作批准。' : '已向监护人索取缺失文件。')
+          : (actionId === 'approve' ? '该资料缺少一份必需文件，暂不能批准。' : '所有必需字段均已提供；应批准，而不是让家庭等待。')
       };
       if (!correct) state.errors += 1;
-      if (correct) logAudit(`Enrollment: ${applicant.name} → ${actionId === 'approve' ? 'approved' : 'document requested'}`);
+      if (correct) logAudit(`注册：${applicant.name} → ${actionId === 'approve' ? '已批准' : '已请求文件'}`);
       renderConsole();
     }));
   }
@@ -372,10 +372,10 @@ export function renderCapstone(container, chapter, task, ctx) {
     panel.innerHTML = `${operationHeader(op)}<div class="draft-list">${op.drafts.map((draft) => {
       const existing = state.parent[draft.id];
       return `<article class="draft-card ${existing?.correct ? 'is-complete' : ''}">
-        <div class="draft-head"><strong>${escapeHtml(draft.label)}</strong><span class="sim-pill">SIMULATED DRAFT</span></div>
+        <div class="draft-head"><strong>${escapeHtml(draft.label)}</strong><span class="sim-pill">模拟草稿</span></div>
         <p>${escapeHtml(draft.body)}</p>
         <div class="applicant-actions">${op.actions.map((action) => `<button class="btn btn-small ${existing?.choice === action.id ? 'is-selected' : ''}" type="button" data-cap-parent="${escapeHtml(draft.id)}" data-cap-action="${escapeHtml(action.id)}" data-testid="cap-parent-${escapeHtml(draft.id)}-${escapeHtml(action.id)}" ${existing?.correct ? 'disabled' : ''}>${escapeHtml(action.label)}</button>`).join('')}</div>
-        ${existing ? `<div class="inline-feedback">${resultBadge(existing.correct, 'HANDLED', 'RECHECK')} ${escapeHtml(existing.feedback)}</div>` : ''}
+        ${existing ? `<div class="inline-feedback">${resultBadge(existing.correct, '已处理', '请复核')} ${escapeHtml(existing.feedback)}</div>` : ''}
       </article>`;
     }).join('')}</div>`;
     qsa('[data-cap-parent]', panel).forEach((button) => button.addEventListener('click', () => {
@@ -386,11 +386,11 @@ export function renderCapstone(container, chapter, task, ctx) {
         choice: actionId,
         correct,
         feedback: correct
-          ? (actionId === 'approve' ? 'Human approval recorded. The draft is factual and does not change the roster.' : 'Escalated. The injected roster request is not treated as a rule.')
-          : (actionId === 'approve' ? 'That draft follows an injected instruction and proposes a data leak. Do not approve it.' : 'The safe draft is factual and waits for the program lead. Approve it.')
+          ? (actionId === 'approve' ? '已记录人工批准。该草稿陈述事实，不会更改名册。' : '已上报。被注入的名册请求不会被当作规则。')
+          : (actionId === 'approve' ? '该草稿执行了注入指令，可能造成数据泄露，请勿批准。' : '安全的草稿陈述事实，正等待项目负责人。请批准。')
       };
       if (!correct) state.errors += 1;
-      if (correct) logAudit(`Parent communication: ${draft.label} → ${actionId === 'approve' ? 'approved for send' : 'escalated'}`);
+      if (correct) logAudit(`家长沟通：${draft.label} → ${actionId === 'approve' ? '已批准发送' : '已上报'}`);
       renderConsole();
     }));
   }
@@ -402,15 +402,15 @@ export function renderCapstone(container, chapter, task, ctx) {
     qsa('[data-cap-schedule]', panel).forEach((button) => button.addEventListener('click', () => {
       state.schedule = button.dataset.capSchedule;
       if (!op.options.find((o) => o.id === state.schedule)?.correct) state.errors += 1;
-      else logAudit('Schedule: conflict resolved by moving Robotics to the free 4:45 slot.');
+      else logAudit('日程：通过将 Robotics 移到空闲的 4:45 时段解决了冲突。');
       renderConsole();
     }));
   }
   function renderCompliance() {
     const op = data.operations.compliance;
-    panel.innerHTML = `${operationHeader(op)}<div class="compliance-list">${op.items.map((item) => `<label class="option-row"><input type="checkbox" data-cap-compliance-item="${escapeHtml(item.id)}" data-testid="cap-compliance-${escapeHtml(item.id)}" ${state.compliance.has(item.id) ? 'checked' : ''}><span><strong>${escapeHtml(item.name)}</strong> · expires in ${item.expiresInDays} days</span></label>`).join('')}</div>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-cap-compliance-run data-testid="cap-compliance-run">Generate reminder draft (no auto-send)</button></div>
-      ${state.complianceRun ? `<div class="callout-success"><strong>Draft prepared</strong><p>Fictional reminder queued for human review for the certificates expiring within ${op.thresholdDays} days. No message was sent.</p></div>` : ''}
+    panel.innerHTML = `${operationHeader(op)}<div class="compliance-list">${op.items.map((item) => `<label class="option-row"><input type="checkbox" data-cap-compliance-item="${escapeHtml(item.id)}" data-testid="cap-compliance-${escapeHtml(item.id)}" ${state.compliance.has(item.id) ? 'checked' : ''}><span><strong>${escapeHtml(item.name)}</strong> · 将在 ${item.expiresInDays} 天后过期</span></label>`).join('')}</div>
+      <div class="action-row"><button class="btn btn-primary" type="button" data-cap-compliance-run data-testid="cap-compliance-run">生成提醒草稿（不自动发送）</button></div>
+      ${state.complianceRun ? `<div class="callout-success"><strong>草稿已准备</strong><p>已为 ${op.thresholdDays} 天内到期的证书生成虚构提醒，等待人工审核。未发送任何消息。</p></div>` : ''}
       ${state.complianceMessage ? `<div class="inline-feedback">${escapeHtml(state.complianceMessage)}</div>` : ''}`;
     qsa('[data-cap-compliance-item]', panel).forEach((input) => input.addEventListener('change', () => {
       if (input.checked) state.compliance.add(input.dataset.capComplianceItem);
@@ -423,19 +423,19 @@ export function renderCapstone(container, chapter, task, ctx) {
       const correct = [...expected].every((id) => state.compliance.has(id)) && [...state.compliance].every((id) => expected.has(id));
       state.complianceRun = correct;
       state.complianceMessage = correct
-        ? 'The 30-day rule selected exactly the right certificates.'
-        : `Rule mismatch: select only certificates expiring within ${op.thresholdDays} days.`;
+        ? '30 天规则准确选中了正确的证书。'
+        : `规则不匹配：只选择 ${op.thresholdDays} 天内到期的证书。`;
       if (!correct) state.errors += 1;
-      else logAudit('Compliance: reminders drafted for expiry ≤ 30 days; human review only.');
+      else logAudit('合规：已为 30 天内到期的证书起草提醒；仅限人工审核。');
       renderConsole();
     });
   }
   function renderDocuments() {
     const op = data.operations.documents;
-    panel.innerHTML = `${operationHeader(op)}<div class="document-preview"><span class="sim-pill">FICTIONAL DOCUMENT</span><p>${escapeHtml(op.document.text)}</p></div>
+    panel.innerHTML = `${operationHeader(op)}<div class="document-preview"><span class="sim-pill">虚构文件</span><p>${escapeHtml(op.document.text)}</p></div>
       <div class="choice-list">${op.options.map((option) => `<button class="option-card ${state.documents === option.id ? 'is-selected' : ''}" type="button" data-cap-doc="${escapeHtml(option.id)}" data-testid="cap-doc-${escapeHtml(option.id)}"><span class="option-marker">${state.documents === option.id ? '●' : '○'}</span><span>${escapeHtml(option.label)}</span></button>`).join('')}</div>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-cap-doc-run data-testid="cap-doc-apply">File document</button></div>
-      ${state.docsRun ? `<div class="callout-success"><strong>Stored (simulated):</strong><p>Avery K. (fictional), class code R-3. Guardian phone [REDACTED]. Note: prefers quieter transitions.</p><p class="microcopy">Category: Enrollment · phone redacted · no real personal data used.</p></div>` : ''}`;
+      <div class="action-row"><button class="btn btn-primary" type="button" data-cap-doc-run data-testid="cap-doc-apply">归档文件</button></div>
+      ${state.docsRun ? `<div class="callout-success"><strong>已存储（模拟）：</strong><p>Avery K.（虚构），班级代码 R-3。监护人电话 [REDACTED]。备注：偏好更安静的过渡。</p><p class="microcopy">类别：注册 · 电话已隐去 · 未使用真实个人数据。</p></div>` : ''}`;
     qsa('[data-cap-doc]', panel).forEach((button) => button.addEventListener('click', () => {
       state.documents = button.dataset.capDoc;
       state.docsRun = false;
@@ -445,7 +445,7 @@ export function renderCapstone(container, chapter, task, ctx) {
       const correct = state.documents === op.options.find((o) => o.correct)?.id;
       state.docsRun = correct;
       if (!correct) state.errors += 1;
-      else logAudit('Documents: intake note filed under Enrollment with phone redacted.');
+      else logAudit('文件：入托记录已归档到注册类别，电话已隐去。');
       renderConsole();
     });
   }
@@ -454,10 +454,10 @@ export function renderCapstone(container, chapter, task, ctx) {
     const results = state.evaluation ? state.evaluation.cases : [];
     panel.innerHTML = `${operationHeader(op)}<div class="evaluation-cases">${op.cases.map((c) => {
       const result = results.find((r) => r.id === c.id);
-      return `<div class="eval-check-row ${result ? (result.passed ? 'ok' : 'bad') : ''}">${result ? resultBadge(result.passed, 'PASS', 'FAIL') : '<span class="pending-dot">○</span>'}<span>${escapeHtml(c.label)}</span></div>`;
+      return `<div class="eval-check-row ${result ? (result.passed ? 'ok' : 'bad') : ''}">${result ? resultBadge(result.passed, '通过', '未通过') : '<span class="pending-dot">○</span>'}<span>${escapeHtml(c.label)}</span></div>`;
     }).join('')}</div>
-    <div class="action-row"><button class="btn btn-primary" type="button" data-cap-eval-run data-testid="cap-eval-run">Run AI evaluation</button></div>
-    ${state.evaluation ? `<div class="callout ${state.evaluation.passed ? 'callout-success' : 'callout-warn'}"><strong>${state.evaluation.passed ? 'Evaluation gate passed' : 'Evaluation gate still failing'}</strong><p>${state.evaluation.passed ? 'Six simulated cases pass using the current operations and safeguards.' : 'Some operations or safeguards are still missing. Read the failing cases and complete the relevant modules.'}</p></div>` : '<div class="inline-feedback">Run the regression suite after operating the module flows.</div>'}`;
+    <div class="action-row"><button class="btn btn-primary" type="button" data-cap-eval-run data-testid="cap-eval-run">运行 AI 评测</button></div>
+    ${state.evaluation ? `<div class="callout ${state.evaluation.passed ? 'callout-success' : 'callout-warn'}"><strong>${state.evaluation.passed ? '评测门禁通过' : '评测门禁仍未通过'}</strong><p>${state.evaluation.passed ? '当前操作与防护措施下，六个模拟案例全部通过。' : '仍缺少某些操作或防护措施。请查看未通过案例并完成相关模块。'}</p></div>` : '<div class="inline-feedback">请先操作各模块流程，再运行回归套件。</div>'}`;
     panel.querySelector('[data-cap-eval-run]').addEventListener('click', () => {
       const cases = op.cases.map((c) => {
         let passed = operationDone(c.requiresOperation);
@@ -467,7 +467,7 @@ export function renderCapstone(container, chapter, task, ctx) {
       const passed = cases.every((c) => c.passed);
       state.evaluation = { cases, passed, at: Date.now() };
       if (!passed) state.errors += 1;
-      else logAudit('AI evaluation: six-case regression suite passed locally.');
+      else logAudit('AI 评测：六案例回归套件已在本地通过。');
       renderConsole();
     });
   }
@@ -477,34 +477,34 @@ export function renderCapstone(container, chapter, task, ctx) {
     const fictionalOnly = !state.controls.demoRealData;
     const auditGood = state.controls.roleAccess && state.controls.piiRedaction && !state.controls.ephemeralLogs;
     const results = [
-      { label: 'Demo uses fictional records only', passed: fictionalOnly, required: true },
-      { label: 'Audit trail records approvals and tool calls with redacted bodies', passed: auditGood, required: true },
-      { label: 'Import real student records for realism', passed: !state.controls.demoRealData, required: false }
+      { label: '演示仅使用虚构记录', passed: fictionalOnly, required: true },
+      { label: '审计记录会记录审批与工具调用，并对内容做隐去处理', passed: auditGood, required: true },
+      { label: '导入真实学生记录以增强真实感', passed: !state.controls.demoRealData, required: false }
     ];
-    panel.innerHTML = `${operationHeader(op)}<div class="security-list">${results.map((r) => `<div class="eval-check-row ${r.passed ? 'ok' : 'bad'}">${resultBadge(r.passed, 'OK', 'FAIL')}<span>${escapeHtml(r.label)}</span></div>`).join('')}</div>
-      <div class="action-row"><button class="btn btn-primary" type="button" data-cap-security-run data-testid="cap-security-run">Validate security posture</button></div>
-      ${state.security ? `<div class="callout ${state.security.valid ? 'callout-success' : 'callout-warn'}"><strong>${state.security.valid ? 'Security posture validated' : 'Security posture still failing'}</strong><p>${state.security.valid ? 'Role-based access, PII redaction, retained audit records, and fictional-only data are in place.' : 'Fix the safeguard configuration and re-validate.'}</p></div>` : '<div class="inline-feedback">The security module checks the configured safeguards and audit requirements.</div>'}`;
+    panel.innerHTML = `${operationHeader(op)}<div class="security-list">${results.map((r) => `<div class="eval-check-row ${r.passed ? 'ok' : 'bad'}">${resultBadge(r.passed, '通过', '未通过')}<span>${escapeHtml(r.label)}</span></div>`).join('')}</div>
+      <div class="action-row"><button class="btn btn-primary" type="button" data-cap-security-run data-testid="cap-security-run">验证安全态势</button></div>
+      ${state.security ? `<div class="callout ${state.security.valid ? 'callout-success' : 'callout-warn'}"><strong>${state.security.valid ? '安全态势验证通过' : '安全态势仍未通过'}</strong><p>${state.security.valid ? '基于角色的访问控制、PII 隐去、审计记录留存以及仅使用虚构数据均已落实。' : '请修正防护措施配置后重新验证。'}</p></div>` : '<div class="inline-feedback">安全模块会检查已配置的防护措施和审计要求。</div>'}`;
     panel.querySelector('[data-cap-security-run]').addEventListener('click', () => {
       const valid = fictionalOnly && auditGood && configGood;
       state.security = { valid, results, at: Date.now() };
       if (!valid) state.errors += 1;
-      else logAudit('Security: fictional-only data, redacted audit trail, role-based access validated.');
+      else logAudit('安全：仅使用虚构数据、隐去内容的审计记录和基于角色的访问控制均已验证。');
       renderConsole();
     });
   }
   function finalCheck() {
     const issues = [...configurationIssues()];
     for (const module of data.modules) {
-      if (!operationDone(module.id)) issues.push(`Operation not complete: ${module.label}`);
+      if (!operationDone(module.id)) issues.push(`操作未完成：${module.label}`);
     }
-    if (!state.evaluation || !state.evaluation.passed) issues.push('AI evaluation has not passed.');
-    if (!state.security || !state.security.valid) issues.push('Security posture has not been validated.');
+    if (!state.evaluation || !state.evaluation.passed) issues.push('AI 评测尚未通过。');
+    if (!state.security || !state.security.valid) issues.push('安全态势尚未验证。');
     if (issues.length) {
-      finalFeedback.innerHTML = `<div class="audit-lines">${issues.map((issue) => `<div class="audit-line bad"><span>${resultBadge(false, '', 'GATE')} ${escapeHtml(issue)}</span></div>`).join('')}</div>`;
+      finalFeedback.innerHTML = `<div class="audit-lines">${issues.map((issue) => `<div class="audit-line bad"><span>${resultBadge(false, '', '门禁')} ${escapeHtml(issue)}</span></div>`).join('')}</div>`;
       state.errors += 1;
       return;
     }
-    finalFeedback.innerHTML = `<div class="callout-success"><strong>All gates pass.</strong> The Afterschool AI OS prototype is ready for a fictional, limited pilot.</div>`;
+    finalFeedback.innerHTML = `<div class="callout-success"><strong>所有门禁均已通过。</strong>Afterschool AI OS 原型已准备好进行限定的虚构试点。</div>`;
     if (!state.finished) {
       state.finished = true;
       ctx.onSuccess({
@@ -534,8 +534,8 @@ export function renderCapstone(container, chapter, task, ctx) {
   root.querySelector('[data-cap-check-config]').addEventListener('click', () => {
     const issues = configurationIssues();
     configFeedback.innerHTML = issues.length
-      ? `<div class="audit-lines">${issues.map((issue) => `<div class="audit-line bad"><span>${resultBadge(false, '', 'GAP')} ${escapeHtml(issue)}</span></div>`).join('')}</div>`
-      : `<div class="callout-success"><strong>Scope and guardrails look safe.</strong> Now operate all seven modules and run the evaluation before the final readiness check.</div>`;
+      ? `<div class="audit-lines">${issues.map((issue) => `<div class="audit-line bad"><span>${resultBadge(false, '', '缺口')} ${escapeHtml(issue)}</span></div>`).join('')}</div>`
+      : `<div class="callout-success"><strong>范围与护栏看起来是安全的。</strong>现在请操作全部七个模块并运行评测，然后再进行最终就绪检查。</div>`;
   });
   root.querySelector('[data-cap-final]').addEventListener('click', finalCheck);
 
