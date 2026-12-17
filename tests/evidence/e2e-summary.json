@@ -1,6 +1,6 @@
 {
   "result": "pass",
-  "generatedAt": "2026-12-16T03:54:41.093Z",
+  "generatedAt": "2026-12-16T12:22:52.408Z",
   "baseUrl": "http://127.0.0.1:4399",
   "browser": "Chrome via Playwright",
   "viewports": [
@@ -13,37 +13,37 @@
     "deepseek": false,
     "nativeClaude": false
   },
-  "durationMs": 60681,
+  "durationMs": 61431,
   "results": [
     {
       "name": "first run: onboarding → ch00 six stages → reload → ch01",
       "status": "pass",
-      "ms": 10286
+      "ms": 11524
     },
     {
       "name": "hints, solution, local tutor, and secure API boundary",
       "status": "pass",
-      "ms": 1795
+      "ms": 1407
     },
     {
       "name": "all ten chapters: every stage completes in a real browser",
       "status": "pass",
-      "ms": 38412
+      "ms": 38835
     },
     {
       "name": "library, glossary, sources, and 3 viewports",
       "status": "pass",
-      "ms": 4088
+      "ms": 3766
     },
     {
       "name": "settings mode switch, no-key boundary, progress export, and reset",
       "status": "pass",
-      "ms": 1315
+      "ms": 1281
     },
     {
       "name": "font settings: size and family apply, persist, reset, and survive 130% reflow",
       "status": "pass",
-      "ms": 2008
+      "ms": 1958
     },
     {
       "name": "no external network requests",

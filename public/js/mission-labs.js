@@ -46,7 +46,7 @@ export function renderLabView(host, ctx, chapter, meta, { replaying = false } = 
       <div class="lab-badges">
         <span class="mode-badge mode-simulation">本地模拟</span>
         <span class="tag tag-required">无需付费 API</span>
-        <span class="tag">${mode === 'simulation' ? '模拟模式' : mode === 'deepseek' ? 'DeepSeek 模式已启用（本实验不调用 API）' : '原生 Claude 模式已启用（原始实验在应用之外进行）'}</span>
+        <span class="tag">${mode === 'simulation' ? '模拟模式' : mode === 'deepseek' ? 'DeepSeek 模式已启用（本实验不调用 API）' : "原生 Claude 模式已启用（原版实验需要在应用之外进行）"}</span>
       </div>
       ${replaying ? '<div class="callout-neutral compact">重玩模式：本阶段已完成。新的运行可以改进你的证据。</div>' : ''}
     </div>
@@ -86,7 +86,7 @@ export function renderLabView(host, ctx, chapter, meta, { replaying = false } = 
       </section>
       <section class="lab-doc lab-native">
         <div class="section-kicker">原生边界</div>
-        <h3>${escapeHtml(lab.native?.title || '原始 Anthropic 实验')}</h3>
+        <h3>${escapeHtml(lab.native?.title || "Anthropic 原版实验")}</h3>
         <p class="callout-warn compact">本应用不会运行该实验。此页面不会向 Anthropic 发起请求。</p>
         <p>${escapeHtml(lab.native?.boundary || '')}</p>
         <details>
@@ -157,7 +157,7 @@ export function renderLabView(host, ctx, chapter, meta, { replaying = false } = 
       resultMeta.innerHTML = `<span class="result-stamp good">本地运行</span><span class="sim-pill">模拟数据</span><span>${escapeHtml(new Date(data.executedAt).toLocaleString())}</span><span>Python 退出状态 ${escapeHtml(data.result?.ok ? '成功' : '失败')}</span>`;
       resultJson.textContent = JSON.stringify(data.result, null, 2);
       if (data.result?.ok) {
-        feedback.innerHTML = `<div class="callout-success"><strong>模拟已验证。</strong><p>${escapeHtml(lab.validation?.[0] || '验证检查已通过。')}</p></div>`;
+        feedback.innerHTML = `<div class="callout-success"><strong>模拟已验证。</strong><p>${escapeHtml(lab.validation?.[0] || "验证已通过。")}</p></div>`;
         ctx.completeLabStage(chapter, { params, response: data });
       } else {
         feedback.innerHTML = `<div class="callout-warn"><strong>模拟已运行，但检查未通过。</strong><p>读取 JSON 中失败的字段，并调整参数。这是真实的本地输出，而不是 API 错误。</p></div>`;

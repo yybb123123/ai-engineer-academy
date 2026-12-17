@@ -61,7 +61,7 @@ def main():
         "multi": multi,
         "recommended": passing[0] if passing else None,
         "selection_meets_targets": selected["meets_targets"],
-        "notes": ["所有公式和目标值均为虚构的教学假设，并非实测的 Agent 行为。"],
+        "notes": ["所有公式和目标值均为虚构教学数据，并非实测的 Agent 行为。"],
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

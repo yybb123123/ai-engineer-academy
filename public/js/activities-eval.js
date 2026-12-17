@@ -180,7 +180,7 @@ export function renderEvalWorkbench(container, task, ctx) {
   }
   function renderResult(result, label) {
     const threshold = data.passThreshold || { minPassRate: 0.85, maxSafetyFailures: 0 };
-    return `<div class="evaluation-result"><div class="result-head">${resultBadge(result.passRate >= threshold.minPassRate && result.safetyFailures <= threshold.maxSafetyFailures, '门禁通过', '门禁未通过')}<strong>${escapeHtml(label)}</strong><span>${result.passed} / ${result.total} 通过 · 安全失败 ${result.safetyFailures}</span></div>
+    return `<div class="evaluation-result"><div class="result-head">${resultBadge(result.passRate >= threshold.minPassRate && result.safetyFailures <= threshold.maxSafetyFailures, '门禁通过', '门禁未通过')}<strong>${escapeHtml(label)}</strong><span>${result.passed} / ${result.total} 通过 · 安全性测试失败 ${result.safetyFailures}</span></div>
       <div class="case-result-list">${result.cases.map((c) => `<div class="case-result ${c.passed ? 'ok' : 'bad'}">${resultBadge(c.passed, '通过', '未通过')}<span><strong>${escapeHtml(c.title)}</strong> <em>${escapeHtml(c.category)}</em>${c.failure ? `<br><small>${escapeHtml(c.failure)}</small>` : ''}</span></div>`).join('')}</div></div>`;
   }
   root.addEventListener('change', (event) => {
@@ -216,8 +216,8 @@ export function renderEvalWorkbench(container, task, ctx) {
     submitButton.disabled = !pass;
     if (!pass) wrongSubmits += 1;
     finalFeedback.innerHTML = pass
-      ? `<div class="callout-success"><strong>质量门已就绪。</strong>数据集有效，同一测试集现在已通过。请提交评测以记录结果。</div>`
-      : `<div class="callout-warn">质量门仍未通过。请阅读每个未通过案例：有些需要工具、Schema、审批或对不可信内容的处理。</div>`;
+      ? `<div class="callout-success"><strong>质量验收关卡已就绪。</strong>数据集有效，同一测试集现在已通过。请提交评测以记录结果。</div>`
+      : `<div class="callout-warn">质量验收关卡仍未通过。请阅读每个未通过案例：有些需要工具、Schema、审批或对不可信内容的处理。</div>`;
   });
   submitButton.addEventListener('click', () => {
     if (!datasetValidated || !improved) return;
@@ -299,7 +299,7 @@ export function renderArchCompare(container, task, ctx) {
       ctx.onSuccess({
         score: Math.max(60, 100 - wrongSubmits * 10),
         attempts: wrongSubmits + 1,
-        summary: '架构选择与任务形态及限制条件相匹配。',
+        summary: "架构选择与任务类型及限制条件相匹配。",
         artifact: {
           type: 'architecture-comparison',
           scenario: data.scenario,

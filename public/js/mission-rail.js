@@ -8,7 +8,7 @@ export function renderChapterRail(host, ctx, currentChapterId) {
     <div class="rail-head">
       <div class="kicker">章节地图</div>
       <h2>10 个章节</h2>
-      <p>证据解锁下一章节。</p>
+      <p>完成当前章的学习与复盘，即可解锁下一章。</p>
     </div>
     <nav class="chapter-list" aria-label="章节地图">
       ${chapters.map((chapter) => {
@@ -31,7 +31,7 @@ export function renderChapterRail(host, ctx, currentChapterId) {
       }).join('')}
     </nav>
     <div class="rail-foot">
-      <div class="rail-progress"><span>本地进度</span><strong>${Object.values(progress.chapters).filter((c) => c.stages?.review?.completed).length} / ${chapters.length} 个章节</strong></div>
+      <div class="rail-progress"><span>本地学习进度</span><strong>${Object.values(progress.chapters).filter((c) => c.stages?.review?.completed).length} / ${chapters.length} 个章节</strong></div>
       <p>仅保存在此浏览器中。无需账号、云端或付费数据库。</p>
     </div>`;
 }
@@ -55,7 +55,7 @@ export function renderMissionRail(host, ctx, chapter, stage, meta, completed) {
     const showSolution = Boolean(meta.solution) && hintsUsed >= 4 && (solutionShown || completed);
     host.innerHTML = `
       <div class="rail-brief-head">
-        <div class="kicker">阶段简报 · ${escapeHtml(meta.stageLabel.toUpperCase())}</div>
+        <div class="kicker">任务说明 · ${escapeHtml(meta.stageLabel.toUpperCase())}</div>
         <h2>${escapeHtml(chapter.title)}</h2>
         <div class="rail-status-row">
           <span class="status-tag">${escapeHtml(meta.difficulty)}</span>
@@ -65,11 +65,11 @@ export function renderMissionRail(host, ctx, chapter, stage, meta, completed) {
       </div>
 
       <section class="rail-section">
-        <h3>当前目标</h3>
+        <h3>当前任务</h3>
         <p>${escapeHtml(meta.objective)}</p>
       </section>
       <section class="rail-section">
-        <h3>为什么重要</h3>
+        <h3>为什么要学习这个知识</h3>
         <p>${escapeHtml(meta.why)}</p>
       </section>
       <section class="rail-section">
@@ -77,7 +77,7 @@ export function renderMissionRail(host, ctx, chapter, stage, meta, completed) {
         <ol class="rail-steps">${(meta.whatToDo || []).map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
       </section>
       <section class="rail-section rail-done-when">
-        <h3>完成标准</h3>
+        <h3>任务完成标准</h3>
         <p>${escapeHtml(meta.completion)}</p>
       </section>
       <section class="rail-section rail-skills">
@@ -89,16 +89,16 @@ export function renderMissionRail(host, ctx, chapter, stage, meta, completed) {
       </section>
       <section class="rail-section hints-box">
         <div class="hints-title"><h3>可用提示</h3><span class="hint-count">${hintsUsed} / ${Math.min(4, hints.length)}</span></div>
-        <p class="microcopy">提示会逐步揭示。可以使用提示，但会减少独立性证据。</p>
+        <p class="microcopy">提示将逐级解锁。遇到困难时可以查看提示，但系统会据此调整对你独立解决问题能力的评估。</p>
         <div class="revealed-hints">${hints.slice(0, hintsUsed).map((hint, i) => `<div class="revealed-hint"><span>${i + 1}</span><p>${escapeHtml(hint)}</p></div>`).join('')}</div>
-        ${completed ? '<div class="callout-neutral compact">你使用过的提示会被保留。重玩本阶段可以独立尝试。</div>' : `<button class="btn btn-quiet" type="button" data-testid="hint-button" ${hintsUsed >= 4 ? 'disabled' : ''}>${hintsUsed >= 4 ? '已显示全部提示' : `显示提示 ${hintsUsed + 1} / 4`}</button>`}
-        ${meta.solution && hintsUsed >= 4 ? `<button class="btn btn-quiet" type="button" data-testid="solution-button" ${solutionShown || completed ? 'disabled' : ''}>${solutionShown || completed ? '已显示完整解答' : '显示完整解答'}</button>` : ''}
+        ${completed ? "<div class=\"callout-neutral compact\">本次使用的提示已记录。你可以重新完成本阶段，尝试独立解决问题。</div>" : `<button class="btn btn-quiet" type="button" data-testid="hint-button" ${hintsUsed >= 4 ? 'disabled' : ''}>${hintsUsed >= 4 ? "已展开全部提示" : `显示提示 ${hintsUsed + 1} / 4`}</button>`}
+        ${meta.solution && hintsUsed >= 4 ? `<button class="btn btn-quiet" type="button" data-testid="solution-button" ${solutionShown || completed ? 'disabled' : ''}>${solutionShown || completed ? '已显示完整解答' : "查看解答"}</button>` : ''}
         ${showSolution ? `<div class="solution-box"><strong>完整解答</strong><p>${escapeHtml(meta.solution)}</p></div>` : ''}
         ${meta.solution && hintsUsed < 4 ? '<p class="microcopy">使用完全部四个提示后才会解锁完整解答。请先尝试完成任务。</p>' : ''}
       </section>
       <section class="rail-tutor">
         <h3>AI 导师</h3>
-        <p>${ctx.progress.settings.mode === 'simulation' ? '模拟导师可用，不会调用 API。' : ctx.progress.settings.mode === 'deepseek' ? 'DeepSeek 模式仅在你确认付费 API 请求后，才会使用可选的本地服务器代理。' : '原生 Claude 模式：本应用不代理 Anthropic；本地苏格拉底式引导仍然可用。'}每次只问一个主要问题。</p>
+        <p>${ctx.progress.settings.mode === 'simulation' ? "可使用离线导师，不会发起 API 请求。" : ctx.progress.settings.mode === 'deepseek' ? 'DeepSeek 模式仅在你确认付费 API 请求后，才会使用可选的本地服务器代理。' : '原生 Claude 模式：本应用不代理 Anthropic；本地苏格拉底式引导仍然可用。'}每次只问一个主要问题。</p>
         <button class="btn btn-dark" type="button" data-testid="ask-tutor">向导师提问</button>
       </section>
     `;

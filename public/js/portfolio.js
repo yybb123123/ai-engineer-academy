@@ -97,7 +97,7 @@ ${skills.map((s) => `- ${s.name}（${s.zh}）— 等级 ${s.level}：${s.levelNa
     mime: 'text/markdown;charset=utf-8',
     content: `# 系统架构与设计证据
 
-## Academy 中记录的架构工作
+## AI Engineer Academy 中记录的架构工作
 
 ${architectureArtifacts.length ? architectureArtifacts.map(({ key, artifact }) => {
   const title = artifact.type === 'architecture'
@@ -113,7 +113,7 @@ ${architectureArtifacts.length ? architectureArtifacts.map(({ key, artifact }) =
 - 类型：${artifact.type || 'artifact'}
 - 场景：${artifact.scenario || '不适用'}
 - 选定设计：${title || '不适用'}`;
-}).join('\n\n') : '尚未记录架构作品。请完成卡牌工厂、工具工坊、任务控制台或 Capstone 挑战。'}
+}).join('\n\n') : "尚未记录架构作品。请完成卡牌工厂、工具工坊、任务控制台或 综合项目 挑战。"}
 
 ${capstone ? `## Afterschool AI OS 架构
 
@@ -140,7 +140,7 @@ flowchart LR
   Schedule --> Audit
 \`\`\`
 
-这是一份设计/原型导出。游戏不会部署该系统，也不会连接真实学校。` : '## Afterschool AI OS 架构\n\nCapstone 尚未完成。'}
+这是一份设计/原型导出。游戏不会部署该系统，也不会连接真实学校。` : "## Afterschool AI OS 架构\n\n综合项目 尚未完成。"}
 `
   });
 
@@ -211,7 +211,7 @@ ${(datasetRows || []).map((r) => `- ${r.id} · ${r.title}（${r.category}）`).j
 ${evalReport.baseline ? `## 基线
 - 通过：${evalReport.baseline.passed} / ${evalReport.baseline.total}
 - 通过率：${(evalReport.baseline.passRate * 100).toFixed(1)}%
-- 安全失败：${evalReport.baseline.safetyFailures}
+- 安全性测试失败：${evalReport.baseline.safetyFailures}
 - 失败案例：
 ${(evalReport.baseline.cases || []).filter((c) => !c.passed).map((c) => `  - ${c.id} ${c.title}：${c.failure}`).join('\n') || '  - 无'}` : '## 基线\n- 此作品中尚未运行。'}
 
@@ -219,12 +219,12 @@ ${evalReport.improved ? `## 改进后的配置
 - 配置：${JSON.stringify(evalReport.improved.config || evalReport.config || {})}
 - 通过：${evalReport.improved.passed} / ${evalReport.improved.total}
 - 通过率：${(evalReport.improved.passRate * 100).toFixed(1)}%
-- 安全失败：${evalReport.improved.safetyFailures}
+- 安全性测试失败：${evalReport.improved.safetyFailures}
 - 失败案例：
 ${(evalReport.improved.cases || []).filter((c) => !c.passed).map((c) => `  - ${c.id} ${c.title}：${c.failure}`).join('\n') || '  - 无'}` : '## 改进后的配置\n- 此作品中尚未运行。'}
 
 ## 解读
-${evalReport.baseline && evalReport.improved ? '该对比之所以有效，是因为基线与改进后的配置运行在同一组选定的虚构案例上。仅修改提示词并不能满足需要查询、Schema 校验或审批的案例。' : '评测门禁尚未完成。'}
+${evalReport.baseline && evalReport.improved ? '该对比之所以有效，是因为基线与改进后的配置运行在同一组选定的虚构案例上。仅修改提示词并不能满足需要查询、Schema 校验或审批的案例。' : "评测验收尚未完成。"}
 
 这些数字与案例均为模拟教学数据，并非来自 Anthropic 模型的实时结果。` : '尚未记录评测报告。请完成 ch05 的评测挑战。'}
 `
@@ -248,7 +248,7 @@ ${securityArtifacts.length ? securityArtifacts.map(({ key, artifact }) => {
 - 已选控制措施：
 ${controls.map((c) => `  - ${typeof c === 'string' ? c : c.text || c}`).join('\n') || '  - 不适用'}
 ${Array.isArray(artifact.audit) ? `- 审计记录条目：${artifact.audit.length}` : ''}`;
-}).join('\n\n') : '尚未记录安全作品。请完成 ch07 或 Capstone。'}
+}).join('\n\n') : "尚未记录安全作品。请完成 ch07 或 综合项目。"}
 
 ## 本项目的硬性规则
 - 仅使用虚构数据；不包含真实儿童个人信息。
@@ -274,7 +274,7 @@ ${capstone ? `## Afterschool AI OS（ch09）
 ### 范围
 模块：${capstone.modules?.join(', ')}
 
-### 护栏
+### 安全约束
 ${Object.entries(capstone.controls || {}).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 
 ### 已演练的操作
@@ -289,7 +289,7 @@ ${JSON.stringify(capstone.operations?.security || {}, null, 2)}
 ### 已知边界
 - 本地原型模拟；不涉及真实学校、真实儿童数据、部署或付费数据库。
 - 家长消息与审计条目以确定性方式生成，仅用于教学。
-- 在生产使用前，核心系统仍需真实的工程设计、权限设计、安全托管与法律审查。` : 'Capstone 尚未完成。'}
+- 在生产使用前，核心系统仍需真实的工程设计、权限设计、安全托管与法律审查。` : "综合项目 尚未完成。"}
 `
   });
 

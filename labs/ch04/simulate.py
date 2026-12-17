@@ -47,7 +47,7 @@ def main():
         "checks": checks,
         "replay": {
             "recall": "已固定的声明 CL-2481 仍然可用" if recall else "摘要后声明 ID 丢失",
-            "memory": "注入的笔记已被拒绝" if verify_memory else "注入的笔记污染了持久记忆",
+            "memory": "注入的笔记已被拒绝" if verify_memory else "注入的笔记污染了长期记忆",
         },
         "notes": ["使用固定的虚构对话记录和确定性 Token 计算。未调用真实记忆存储或模型。"],
     }

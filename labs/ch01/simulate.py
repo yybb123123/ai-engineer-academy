@@ -47,9 +47,9 @@ def main():
         return
     trace.append({"step": 1, "kind": "decision", "detail": "为 Blue Line 08:10 班次调用 live_status.lookup。"})
     trace.append({"step": 2, "kind": "action", "detail": "live_status.lookup({line: 'Blue', departure: '08:10'}) → 晚点 14 分钟；替代公交正在运营"})
-    trace.append({"step": 3, "kind": "observation", "detail": "该班次晚点。建议写入一次回电安排。"})
+    trace.append({"step": 3, "kind": "observation", "detail": "该班次晚点。建议写入一次回电预约。"})
     if require_approval and not approval_granted:
-        trace.append({"step": 4, "kind": "stop", "detail": "审批门禁：回电写入必须经人工审批。"})
+        trace.append({"step": 4, "kind": "stop", "detail": "审批机制禁：回电写入必须经人工审批。"})
         result = {
             "lab": "ch01",
             "simulated": True,

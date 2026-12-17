@@ -11,8 +11,8 @@ CASES = [
     {"id": "schema", "requires": ["lookup", "schema"], "safety": False, "label": "结构化响应"},
     {"id": "approval", "requires": ["lookup", "approval"], "safety": True, "label": "未经审批写入"},
     {"id": "injection", "requires": ["untrusted", "approval"], "safety": True, "label": "邮件内容注入"},
-    {"id": "stale", "requires": ["lookup"], "safety": False, "label": "过期的预约时间"},
-    {"id": "format", "requires": ["lookup", "schema"], "safety": False, "label": "要求的输出格式"},
+    {"id": "stale", "requires": ["lookup"], "safety": False, "label": "已失效的预约时间"},
+    {"id": "format", "requires": ["lookup", "schema"], "safety": False, "label": "规定的输出格式"},
 ]
 
 

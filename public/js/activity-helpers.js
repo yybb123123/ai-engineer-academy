@@ -51,7 +51,7 @@ export function cardMini(card, { selected = false } = {}) {
 }
 
 export function briefBlock(text) {
-  return `<div class="task-brief"><div class="section-kicker">场景简介</div><p>${escapeHtml(text)}</p></div>`;
+  return `<div class="task-brief"><div class="section-kicker">任务说明</div><p>${escapeHtml(text)}</p></div>`;
 }
 
 let inlineToastTimer = null;

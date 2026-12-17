@@ -48,7 +48,7 @@ def main():
         "approximate_input_tokens": approximate_tokens(system_prompt + " " + user_message),
         "issues": issues,
         "notes": [
-            "approximate_input_tokens 仅为示意性切分结果，并非真实分词器。",
+            "approximate_input_tokens 仅为示意性分词结果，并非真实分词器。",
             "未调用任何模型 API。这是本地 Python 模拟的输出。",
         ],
     }

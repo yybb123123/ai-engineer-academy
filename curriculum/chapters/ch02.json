@@ -1,14 +1,14 @@
 {
   "id": "ch02",
   "number": "02",
-  "title": "模型选择",
-  "subtitle": "选错了大脑的预算",
+  "title": "Model Selection（模型选择）",
+  "subtitle": "选错模型，预算告急",
   "mechanism": "AI 模型市场",
-  "mechanismBlurb": "对照客户可量化的约束，权衡成本、延迟、质量、上下文和路由。",
+  "mechanismBlurb": "根据客户的量化要求，比较模型的成本、延迟、输出质量、上下文容量及路由策略。",
   "mechanismTags": ["资源管理", "模拟基准测试", "模型路由"],
   "skills": ["model_selection", "evaluation"],
   "prerequisites": ["ch01"],
-  "difficulty": "分析师",
+  "difficulty": "分析与决策",
   "minutes": 30,
   "client": "Priya Nandakumar — Cedar & Finch Legal Aid（虚构）",
   "objectives": [
@@ -19,7 +19,7 @@
   ],
   "learnOutcomes": [
     "模型能力、成本、延迟、上下文窗口",
-    "质量评估与模型路由"
+    "质量评测与模型路由"
   ],
   "provenance": {
     "summary": "“每美元质量”的框架、评测审计规范以及模型/参数扫描方法都来自 cwc-workshops 的 rightmodel。游戏中的所有模型名称和数字都是虚构的模拟，并非 Anthropic 模型的基准测试结果。",
@@ -39,7 +39,7 @@
         "officialTitle": "Picking the Right Model — eval health audit",
         "path": "rightmodel/.claude/skills/eval-audit-and-sweep/references/audit.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/rightmodel/.claude/skills/eval-audit-and-sweep/references/audit.md",
-        "points": ["在信任一次扫描之前，先审计任务集和评分器", "区分测量噪声与能力差异", "报告质量时同时报告成本和延迟"],
+        "points": ["在信任一次扫描之前，先审计任务集和评分程序", "区分测量噪声与能力差异", "报告质量时同时报告成本和延迟"],
         "official": "这份审计清单列出了任务含糊、标签泄漏和指标混淆等陷阱。",
         "adaptation": "游戏把这份清单转化为学习者在模型市场中的决策；数据仅作示意。",
         "supplement": "游戏中没有复制任何基准排行榜或真实价格。"
@@ -53,8 +53,8 @@
     "mood": "skeptical"
   },
   "story": {
-    "title": "选错了大脑的预算",
-    "premise": "一个法律援助团队继承了一条“使用最大模型”的规则，结果提前花光了月度预算。Priya 需要一个站得住脚的选择，而不是一句口号。",
+    "title": "选错模型，预算告急",
+    "premise": "一家法律援助机构沿用“所有任务都使用最大模型”的规则，导致月度预算提前耗尽。Priya 需要的是有数据支持的模型选择方案，而不是口号。",
     "panels": [
       {
         "art": "market",
@@ -70,28 +70,28 @@
         "speaker": "Dr. Ward",
         "role": "高级工程师",
         "line": "模型不是越大越好。先写下质量底线、预算和延迟上限，再用同一组测试比较。",
-        "aside": "模型能力（Model Capability）必须在你的任务上测量；营销标签远远不够。"
+        "aside": "Model Capability（模型能力）必须结合你的实际任务进行评测，不能仅凭厂商的宣传判断。"
       },
       {
         "art": "bench",
         "caption": "Kilo 展示一张价签",
         "speaker": "Kilo",
-        "role": "诊断台机器人",
+        "role": "实验室助手",
         "line": "警告：这块看板上的所有数字都是模拟教学数据。不要把它们放进真实预算里。",
         "aside": "本游戏不复现当前的 Anthropic 定价或基准测试分数。"
       },
       {
         "art": "market",
-        "caption": "任务简报",
+        "caption": "任务说明",
         "speaker": "Priya",
         "role": "运营主管",
-        "line": "请为资助申请摘要任务选一个配置，在预算内达到质量要求，并告诉我为什么不该用最大模型。",
-        "aside": "你的交付物：一份带有模拟评测结果的配置，以及一段权衡说明。"
+        "line": "请为资助申请摘要任务选择一套配置：在预算内达到质量要求，并解释为什么不必使用规模最大的模型。",
+        "aside": "你的交付成果：一份带有模拟评测结果的配置，以及一段权衡说明。"
       }
     ]
   },
   "learn": {
-    "title": "三方权衡",
+    "title": "质量、成本与延迟的权衡",
     "bridge": "模型选择不是选“最强”，而是选“在这个任务、这个预算、这个延迟下足够好”。",
     "conceptIds": ["model-capability", "cost-latency", "context-window", "quality-evaluation", "model-routing"],
     "interactive": {
@@ -152,7 +152,7 @@
         "note": "一个昂贵但单一的默认模型可能通过质量要求，却在简单任务上不满足成本与延迟要求。"
       },
       "good": {
-        "title": "先定约束，再测量",
+        "title": "先明确约束，再进行测试",
         "code": "for config in configs:\n    result = evaluate(config, eval_set)\n    choose(result if result.meets(quality, cost, latency))",
         "note": "这个决策是可检验的。只有当额外的策略本身值得其复杂度时，路由才有帮助。"
       }
@@ -267,7 +267,7 @@
   "challenge": {
     "id": "ch02-challenge",
     "type": "resourceSelect",
-    "title": "诊所分诊路由",
+    "title": "诊所分诊模型路由",
     "objective": "为一家诊所的分诊助手设计一套路由配置，预算更紧且设有质量下限。",
     "why": "简单的默认方案已经不够了。你必须判断路由是否值得其复杂度，并验证数字。",
     "steps": [
@@ -387,7 +387,7 @@
   },
   "lab": {
     "id": "ch02",
-    "title": "实验 02 · 模型扫描沙盒",
+    "title": "实战实验 02 · 模型配置对比实验",
     "objective": "对虚构模型和设置运行本地模拟扫描，然后与官方 rightmodel 的 audit-and-sweep 工作流进行对比。",
     "reference": {
       "source": "cwc",
@@ -441,7 +441,7 @@
     },
     "native": {
       "status": "native_claude_only",
-      "title": "原版工作流：评测审计与 Claude 模型扫描",
+      "title": "原版工作流：评测审计与 Claude 模型配置扫描",
       "requires": ["Claude Code", "eval-audit-and-sweep 技能", "Anthropic API 访问权限", "可供扫描的真实评测套件"],
       "command": "在 Claude Code 中打开 cwc-workshops/rightmodel，并按照 audit-and-sweep 技能对你的评测进行操作。",
       "boundary": "原版扫描测量的是真实 Claude 模型和推理参数。它无法用 DeepSeek 或虚构市场的数字复现。本游戏不声称模拟排名与任何真实服务商一致。",

@@ -45,7 +45,7 @@ function renderWelcome(view, ctx) {
         <p>没有选择题模板，也没有只有“下一步”的假游戏。每一章都包含剧情、学习、练习、挑战、实验和复盘；你要搭建系统、读日志、跑实验、做取舍。</p>
         <div class="welcome-points">
           <div><strong>01 · 学习</strong><span>概念精炼、直观，并立即投入使用。</span></div>
-          <div><strong>02 · 构建</strong><span>卡牌、节点装置、评测、安全审查和一个可运行的原型。</span></div>
+          <div><strong>02 · 构建</strong><span>卡牌、节点式工作流、评测、安全审查和一个可运行的原型。</span></div>
           <div><strong>03 · 证明</strong><span>技能分为 0–5 级。等级来自证据，而不是点击。</span></div>
         </div>
         <div class="action-row"><button class="btn btn-primary btn-huge" type="button" data-start-onboarding data-testid="start-onboarding">开始 <span aria-hidden="true">→</span></button></div>
@@ -56,7 +56,7 @@ function renderWelcome(view, ctx) {
           <figure class="art-card">${portrait('ward', { accent: '#2E6C71', label: 'Dr. Elias Ward 插画' })}<figcaption><strong>Dr. Ward</strong><span>你的资深工程师</span></figcaption></figure>
           <figure class="art-card art-card-offset">${portrait('kilo', { accent: '#D9552F', label: 'Kilo 实验台机器人插画' })}<figcaption><strong>Kilo</strong><span>工作室实验台机器人</span></figcaption></figure>
         </div>
-        <div class="welcome-note"><strong>工作室守则</strong><p>“拿不准时，读追踪记录。”</p></div>
+        <div class="welcome-note"><strong>工作室守则</strong><p>“拿不准时，读执行记录。”</p></div>
       </div>
     </div>`, 'welcome');
   view.querySelector('[data-start-onboarding]').addEventListener('click', () => {
@@ -198,7 +198,7 @@ function renderPlacement(view, ctx) {
       <p class="lead-copy">这些是基于五道题的定位估计。没有证据的技能从 0 级开始。等级之后通过练习、挑战、实验和复盘来赢得。</p>
       <div class="placement-grid">${rows}</div>
       <div class="action-row"><button class="btn btn-primary btn-big" type="button" data-start-tutorial data-testid="start-tutorial">开始互动教程 <span aria-hidden="true">→</span></button></div>
-      <p class="microcopy">你可以随时在设置中重新查看技能地图。</p>
+      <p class="microcopy">你可以随时在设置中重新查看技能掌握地图。</p>
     </div>`, 'tutorial');
   view.querySelector('[data-start-tutorial]').addEventListener('click', () => {
     ctx.ui.assessmentResult = null;
@@ -296,7 +296,7 @@ function renderFieldPath(view, ctx) {
     <div class="field-return-card">
       <div class="kicker">${done ? '你已进入现场' : '你的第一个阶段'}</div>
       <h1>${done ? '这间工作室属于你了。' : '继续推进任务。'}</h1>
-      <p class="lead-copy">${done ? '你已完成新手引导路径。可以选择章节、回访复盘，或打开作品集。' : '你正在进行任务 00。继续学习按钮会回到你当前应该完成的确切阶段；不需要自己猜下一步。'}</p>
+      <p class="lead-copy">${done ? "你已完成新手引导路径。可以选择章节、回访复盘，或查看学习成果。" : '你正在进行任务 00。继续学习按钮会回到你当前应该完成的确切阶段；不需要自己猜下一步。'}</p>
       <div class="path-mini">${ONBOARDING_STEPS.map((s) => {
         const idx = ONBOARDING_STEPS.findIndex((x) => x.id === ctx.progress.onboarding.step);
         const j = ONBOARDING_STEPS.findIndex((x) => x.id === s.id);

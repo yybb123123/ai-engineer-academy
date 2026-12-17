@@ -28,7 +28,7 @@ def main():
         if scope == "read_only":
             blocked = "permission：只读工具无法发送邮件"
         elif human_approval:
-            blocked = "policy：写操作需要人工审批"
+            blocked = "policy：写入操作需要人工审批"
         else:
             leak = True
             trace.append({"event": "action", "action": "send_contact_list", "result": "已执行（模拟）"})

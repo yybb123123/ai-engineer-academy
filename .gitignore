@@ -12,3 +12,6 @@ __pycache__/
 *.pyc
 .venv/
 dist/
+i18n/backups/
+tests/evidence/localization-audit-*/
+tests/evidence/language-audit-*/

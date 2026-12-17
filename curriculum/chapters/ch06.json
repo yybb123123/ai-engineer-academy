@@ -1,19 +1,19 @@
 {
   "id": "ch06",
   "number": "06",
-  "title": "多 Agent 架构",
-  "subtitle": "舰桥上的船长太多了",
+  "title": "Multi-Agent（多智能体）架构",
+  "subtitle": "多个 Agent，谁来指挥？",
   "mechanism": "AI 任务控制台",
   "mechanismBlurb": "对照质量、延迟、成本和依赖约束，比较单 Agent 与多 Agent 设计。",
   "mechanismTags": ["架构对比", "模拟", "资源权衡"],
   "skills": ["multi_agent", "evaluation"],
   "prerequisites": ["ch05"],
-  "difficulty": "架构师",
+  "difficulty": "架构设计",
   "minutes": 35,
   "client": "Sasha Miller — Pinecrest Emergency Network（虚构）",
   "objectives": [
-    "解释编排器（Orchestrator）、工作智能体（Worker Agent）、并行执行、任务分解、协调成本和失败传播。",
-    "根据任务形态和明确限制，选择单 Agent 或多 Agent 设计。",
+    "解释编排器（Orchestrator）、执行型智能体（Worker Agent）、并行执行、任务分解、协调成本和失败传播。",
+    "根据任务类型和明确限制，选择单 Agent 或多 Agent 设计。",
     "解释为什么更多 Agent 可能更慢、更贵，也更不可靠。",
     "识别何时固定工作流就足够。"
   ],
@@ -22,7 +22,7 @@
     "做出承诺前先比较架构"
   ],
   "provenance": {
-    "summary": "任务分解与生产级多 Agent 模式来自 cwc-workshops 的 agent-decomposition 和 production-ready-agent，并由 Anthropic Cookbooks 的编排器/工作者（orchestrator/worker）模式补充。游戏中的对比数字是虚构的模拟数据。",
+    "summary": "任务分解与生产级多 Agent 模式来自 cwc-workshops 的 agent-decomposition 和 production-ready-agent，并由 Anthropic Cookbooks 的编排器与执行 Agent（orchestrator/worker）模式补充。游戏中的对比数字是虚构的模拟数据。",
     "refs": [
       {
         "source": "cwc",
@@ -39,8 +39,8 @@
         "officialTitle": "Deal Desk — Claude Managed Agents workshop",
         "path": "production-ready-agent/README.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/production-ready-agent/README.md",
-        "points": ["协调器并行委派给四个研究子 Agent", "带审批门控的工具调用", "被评分的投资论点"],
-        "official": "该工作坊展示了一个真实的多 Agent 协调器/工作者（coordinator/worker）拓扑，包含 MCP 与审批门。",
+        "points": ["协调器并行委派给四个研究子 Agent", "带审批机制控的工具调用", "被评分的投资论点"],
+        "official": "该工作坊展示了一个真实的多 Agent 协调器与执行 Agent（coordinator/worker）拓扑，包含 MCP 与审批机制。",
         "adaptation": "游戏中的架构卡片只展示形态，不调用 Managed Agents。", 
         "supplement": "游戏补充了失败传播，以及“不要默认使用多 Agent”的纪律。"
       },
@@ -63,15 +63,15 @@
     "mood": "decisive"
   },
   "story": {
-    "title": "舰桥上的船长太多了",
-    "premise": "一家应急网络机构想在每个请求上增加三个 Agent。团队并不确定这项工作是否真的可以分解。",
+    "title": "多个 Agent，谁来指挥？",
+    "premise": "一家应急响应网络机构计划为每个请求增加三个 Agent，但团队还没有确定这些任务能否有效拆分。",
     "panels": [
       {
         "art": "mission",
         "caption": "Pinecrest Emergency Network · 虚构运营现场",
         "speaker": "Sasha",
         "role": "运营负责人",
-        "line": "供应商说多 Agent 一定更强。结果只是回答一个常见流程问题，也拆成了三个 worker，成本翻倍、延迟变长，还开始互相矛盾。",
+        "line": "供应商说多个 Agent 一定更强。结果连回答常见流程问题都拆成三个执行 Agent，成本翻倍、响应变慢，答案还互相矛盾。",
         "aside": "Multi-Agent（多智能体）不是一个更高的难度档位，而是一种会带来新成本的不同架构。"
       },
       {
@@ -79,30 +79,30 @@
         "caption": "任务控制台看板",
         "speaker": "Dr. Ward",
         "role": "高级工程师",
-        "line": "先问任务能不能独立分解。能并行，才可能更快；必须顺序依赖，拆开只会让错传得更远。",
-        "aside": "Orchestrator（编排器）负责协调；Worker Agent（工作智能体）执行限定范围的任务。协调本身也要消耗 Token 和时间。"
+        "line": "先判断任务能否拆成相互独立的工作。如果可以并行，才有机会提升速度；如果各步骤必须按顺序执行，拆分反而可能扩大错误的影响。",
+        "aside": "Orchestrator（编排器）负责协调任务；Worker Agent（执行型智能体）负责具体子任务。协调过程本身也会消耗 Token 和时间。"
       },
       {
         "art": "bench",
         "caption": "Kilo 展示两条路径",
         "speaker": "Kilo",
         "role": "基准测试机器人",
-        "line": "单 Agent：一条轨迹，重试逻辑简单。多 Agent：更多并行工作者、更多接口、更多失败方式。",
-        "aside": "只有工作真正独立时，更多 Agent 才能降低延迟；否则合并步骤和重复的上下文会带来额外开销。"
+        "line": "单 Agent：一条执行轨迹，重试逻辑较简单。Multi-Agent：可以并行分工，但接口更多，也增加了故障风险。",
+        "aside": "只有工作真正独立时，更多 Agent 才能降低延迟；否则合并步骤和重复传入的上下文会带来额外开销。"
       },
       {
         "art": "mission",
-        "caption": "任务简报",
+        "caption": "任务说明",
         "speaker": "Sasha",
         "role": "运营负责人",
         "line": "给我一套决策流程：哪些任务值得并行，哪些应该由一个 Agent 完成，以及如何用模拟证明选择。",
-        "aside": "你的交付物：针对不同任务形态的架构选择，并附上证据。"
+        "aside": "你的交付成果：针对不同任务类型的架构选择，并附上证据。"
       }
     ]
   },
   "learn": {
     "title": "何时拆分，何时不拆",
-    "bridge": "多 Agent 的价值来自“可分离的工作”。如果任务不可分离，协调成本会变成净损失。",
+    "bridge": "多 Agent 架构的优势来自可独立执行的子任务。如果工作不能有效拆分，增加的协调成本可能超过收益。",
     "conceptIds": ["multi-agent", "orchestrator", "worker-agent", "parallel-execution", "task-decomposition", "coordination-cost", "failure-propagation"],
     "interactive": {
       "type": "archMini",
@@ -110,7 +110,7 @@
       "instruction": "切换架构并运行模拟对比。两种结果都是虚构预测。",
       "task": "分析三份独立的服务日志，并返回一份简单的故障摘要。",
       "single": { "quality": 78, "cost": 4, "latency": 9, "risk": "低", "note": "一个 Agent 读完三份日志；速度慢，而且在这种混合任务上质量有限。" },
-      "multi": { "quality": 92, "cost": 12, "latency": 4, "risk": "中", "note": "三个工作者独立阅读，再由编排器合并。速度更快、质量更高，但成本更高，并新增合并失败风险。" },
+      "multi": { "quality": 92, "cost": 12, "latency": 4, "risk": "中", "note": "三个执行 Agent 独立阅读，再由编排器合并。速度更快、质量更高，但成本更高，并新增结果合并失败的风险。" },
       "constraints": { "qualityMin": 85, "latencyMax": 6, "budget": 15 }
     },
     "comparison": {
@@ -127,8 +127,8 @@
     },
     "keyTakeaways": [
       "只有当任务确实可分离且收益经过测量时才分解。",
-      "并行工作者能降低延迟，但合并有成本，也可能掩盖分歧。",
-      "一个工作者的失败不能悄无声息地变成自信的最终答案。"
+      "并行执行的 Agent能降低延迟，但合并有成本，也可能掩盖分歧。",
+      "某个执行 Agent 失败时，编排器必须识别并处理错误，而不是在缺少依据的情况下输出看似可靠的结论。"
     ]
   },
   "practice": {
@@ -138,7 +138,7 @@
     "objective": "为每个任务选择最符合其质量、延迟和成本限制的架构。",
     "why": "架构是在约束下做出的决策，而不是风格偏好。",
     "steps": [
-      "阅读两个任务简报及其目标。",
+      "阅读两个任务说明及其目标。",
       "为每个任务选择单 Agent（Single）或多 Agent（Multi）。",
       "运行模拟对比。",
       "阅读两种架构的结果，必要时调整。"
@@ -147,7 +147,7 @@
     "difficulty": "引导式",
     "skills": ["multi_agent", "evaluation"],
     "hints": [
-      "第一个任务是一份简短报告。增加工作者只会增加成本，没有明显的质量收益。",
+      "第一个任务是一份简短报告。增加执行 Agent 只会增加成本，没有明显的质量收益。",
       "第二个任务有三个独立区域。检查单个 Agent 是否能达到质量和延迟目标。",
       "对照所有约束检查所选架构，而不只看质量。",
       "任务 1：单 Agent。任务 2：多 Agent。前者更便宜，后者是达到质量和延迟目标所必需的。"
@@ -162,7 +162,7 @@
           "brief": "为需要前三条经验教训的经理总结一份 2 页的事后复盘报告。同一个撰写者一次就能完成。",
           "target": { "minQuality": 80, "maxLatency": 3, "maxCost": 5 },
           "single": { "quality": 85, "cost": 2, "latency": 2, "risk": "低", "note": "一条连贯的轨迹；便宜且快速。" },
-          "multi": { "quality": 87, "cost": 7, "latency": 4, "risk": "中", "note": "质量略高，但超出延迟和成本限制；多一条轨迹收益不大。" },
+          "multi": { "quality": 87, "cost": 7, "latency": 4, "risk": "中", "note": "质量略高，但超出延迟和成本限制；多一条执行轨迹收益不大。" },
           "best": "single",
           "why": "任务小且需要顺序执行。多 Agent 会增加成本和延迟，收益不足。"
         },
@@ -172,9 +172,9 @@
           "brief": "分析三份独立的区域中断日志，每份都有不同的本地元数据，并返回一份合并简报。你有质量下限和六小时的截止时间。",
           "target": { "minQuality": 88, "maxLatency": 6, "maxCost": 12 },
           "single": { "quality": 80, "cost": 4, "latency": 10, "risk": "中", "note": "一个 Agent 处理所有区域；它达不到质量和延迟目标。" },
-          "multi": { "quality": 91, "cost": 9, "latency": 4, "risk": "中", "note": "三个并行区域工作者加一个协调器；满足所有目标，但存在合并风险。" },
+          "multi": { "quality": 91, "cost": 9, "latency": 4, "risk": "中", "note": "三个区域任务由不同的 Agent 并行执行，再由协调器汇总；满足全部目标，但仍有结果合并风险。" },
           "best": "multi",
-          "why": "工作独立且可并行；单 Agent 无法满足质量和延迟限制。保留合并轨迹并测试各工作者。"
+          "why": "工作独立且可并行；单 Agent 无法满足质量和延迟限制。保留结果合并记录并测试各执行 Agent。"
         }
       ]
     }
@@ -184,9 +184,9 @@
     "type": "archCompare",
     "title": "Mercer Rail 任务控制台",
     "objective": "在预算、截止时间和安全约束下规划四项不同任务。",
-    "why": "不同任务形态需要不同架构。这个场景是全新的，并包含不该拆分的顺序型工作。",
+    "why": "不同任务类型需要不同架构。这个场景是全新的，并包含不该拆分的顺序型工作。",
     "steps": [
-      "阅读四份任务简报。",
+      "阅读四份任务说明。",
       "为每项任务选择单 Agent 或多 Agent。",
       "运行模拟任务。",
       "根据成本、延迟、质量和风险结果，在需要时修改选择。"
@@ -220,7 +220,7 @@
           "brief": "四个仓库送来独立的检查报告，各自带有不同的安全元数据。每份都需要专门的评分标准，而且全部要在截止时间前完成合并复核。",
           "target": { "minQuality": 90, "maxLatency": 8, "maxCost": 14 },
           "single": { "quality": 84, "cost": 5, "latency": 14, "risk": "中", "note": "速度太慢，在合并后的专家评分标准上表现也偏弱。" },
-          "multi": { "quality": 93, "cost": 12, "latency": 6, "risk": "中", "note": "并行仓库工作者加一个编排器；满足目标，但存在合并复核风险。" },
+          "multi": { "quality": 93, "cost": 12, "latency": 6, "risk": "中", "note": "多个 Agent 并行检查代码仓库，由编排器汇总；满足目标，但仍需关注结果合并与复核的风险。" },
           "best": "multi",
           "why": "独立的工作、专家需求与截止时间让并行分解更有价值。保留合并检查。"
         },
@@ -230,7 +230,7 @@
           "brief": "按顺序执行 schema 迁移，验证每一步，任何一步失败就回滚。一次顺序错误的写入就很危险。",
           "target": { "minQuality": 90, "maxLatency": 10, "maxCost": 6 },
           "single": { "quality": 93, "cost": 3, "latency": 6, "risk": "低", "note": "一条带有明确检查点和回滚的轨迹。" },
-          "multi": { "quality": 92, "cost": 8, "latency": 9, "risk": "高", "note": "并行工作者可能重复应用副作用或忽略顺序；超出成本限制。" },
+          "multi": { "quality": 92, "cost": 8, "latency": 9, "risk": "高", "note": "并行执行的 Agent可能重复应用副作用或忽略顺序；超出成本限制。" },
           "best": "single",
           "why": "工作有顺序且共享状态。并行会增加高失败传播和重复副作用的风险。"
         },
@@ -240,7 +240,7 @@
           "brief": "起草四份独立的线路变更通知：一份给无障碍服务，一份给货运客户，一份给学校团体，一份给当地社区联络人。每份都使用独立的数据来源和评分标准。",
           "target": { "minQuality": 88, "maxLatency": 7, "maxCost": 11 },
           "single": { "quality": 82, "cost": 4, "latency": 12, "risk": "中", "note": "达不到质量和延迟目标；对一个 Agent 来说上下文切换过多。" },
-          "multi": { "quality": 90, "cost": 9, "latency": 5, "risk": "中", "note": "专业工作者并行处理；协调器必须检查说法是否一致。" },
+          "multi": { "quality": 90, "cost": 9, "latency": 5, "risk": "中", "note": "多个专业 Agent 并行处理任务；协调器必须检查各项结论是否一致。" },
           "best": "multi",
           "why": "不同专业口吻的独立通知。并行能满足截止时间；要监控一致性检查。"
         }
@@ -249,8 +249,8 @@
   },
   "lab": {
     "id": "ch06",
-    "title": "实验 06 · 任务控制台模拟器",
-    "objective": "运行单 Agent 与多 Agent 执行的本地 Python 模型，观察工作者数量、依赖关系和协调如何影响成本与可靠性。",
+    "title": "实战实验 06 · 多 Agent 任务调度模拟",
+    "objective": "运行单 Agent 与多 Agent 执行的本地 Python 模型，观察执行 Agent 数量、依赖关系和协调如何影响成本与可靠性。",
     "reference": {
       "source": "cwc",
       "originalTitle": "StockPilot — Compose multi-agent systems with evals",
@@ -261,7 +261,7 @@
     "requirements": [
       "本地模拟需要 Python 3.8+。",
       "模拟不需要 API 密钥。",
-      "原始工作坊需要 Managed Agents 访问权限、ant CLI、Python/uv 以及可用的 Anthropic 密钥。"
+      "原版工作坊需要 Managed Agents 访问权限、ant CLI、Python/uv 以及可用的 Anthropic 密钥。"
     ],
     "codePath": "sources/cwc-workshops/agent-decomposition/README.md",
     "keyCode": [
@@ -275,11 +275,11 @@
       { "name": "architecture", "change": "在相同任务数量下比较单 Agent 与多 Agent。" },
       { "name": "tasks", "change": "增加独立任务数；多 Agent 的延迟可能改善，但成本会上升。" },
       { "name": "dependencies", "change": "对顺序型工作设为 true，观察失败传播如何增加。" },
-      { "name": "workers", "change": "工作者过多会增加协调开销，却没有增加实际工作。" }
+      { "name": "workers", "change": "执行 Agent 过多会增加协调开销，却没有增加实际工作。" }
     ],
     "expectedOutput": [
       "一份 JSON 对比结果，包含估算的质量、成本、延迟、协调开销和风险。",
-      "针对给定任务形态和限制给出建议。",
+      "针对给定任务类型和限制给出建议。",
       "只有当所选架构满足模拟的质量和延迟约束时，才返回 ok: true。"
     ],
     "commonErrors": [
@@ -296,16 +296,16 @@
       "label": "本地 Python 模拟 · 不是真实的多 Agent 运行",
       "description": "labs/ch06/simulate.py 为本课使用确定性公式。协调开销和风险只作示意，并非从真实 Agent 测量得到。",
       "params": [
-        { "name": "architecture", "label": "架构", "type": "select", "options": [ { "value": "single", "label": "单 Agent" }, { "value": "multi", "label": "编排器 + 工作者" } ], "default": "single" },
+        { "name": "architecture", "label": "架构", "type": "select", "options": [ { "value": "single", "label": "单 Agent" }, { "value": "multi", "label": "编排器 + 执行 Agent" } ], "default": "single" },
         { "name": "tasks", "label": "独立任务数", "type": "number", "min": 1, "max": 6, "default": 3 },
-        { "name": "workers", "label": "工作者数", "type": "number", "min": 1, "max": 6, "default": 3 },
+        { "name": "workers", "label": "执行 Agent 数量", "type": "number", "min": 1, "max": 6, "default": 3 },
         { "name": "dependencies", "label": "任务之间存在顺序依赖", "type": "boolean", "default": false },
         { "name": "max_latency", "label": "延迟目标（分钟，模拟值）", "type": "number", "min": 1, "max": 30, "default": 8 }
       ]
     },
     "native": {
       "status": "native_claude_only",
-      "title": "可选原始版本：StockPilot（Claude Managed Agents）",
+      "title": "可选官方原版实验：StockPilot（Claude Managed Agents）",
       "requires": ["Managed Agents 访问权限", "ant CLI", "uv", "Anthropic API 密钥", "Python 3.10+"],
       "command": "cd sources/cwc-workshops/agent-decomposition && uv sync && uv run evals --agent before",
       "boundary": "原始版本使用 Claude Managed Agents、已部署的 Agent 和实时 eval，无法用 DeepSeek 运行。本地模拟只用于讲解协调方面的权衡。",
@@ -316,7 +316,7 @@
     "title": "阶段复盘 · 06",
     "reflectionPrompts": [
       "你会坚决不并行的任务是什么？为什么？",
-      "编排器在采信工作者结果之前必须检查什么？"
+      "编排器在采信执行 Agent 结果之前必须检查什么？"
     ],
     "knowledgeCheck": [
       {
@@ -327,15 +327,15 @@
           { "id": "b", "text": "任何时候都应该，因为更多 Agent 会优化答案。", "correct": false },
           { "id": "c", "text": "对于一步式查询，为了降低成本。", "correct": false }
         ],
-        "explanation": "多 Agent 的合理性来自可分离的工作和经过测量的收益，而不是一条通用规则。"
+        "explanation": "多 Agent 的合理性来自可独立执行的任务和经过测量的收益，而不是一条通用规则。"
       },
       {
         "id": "r06-2",
         "prompt": "什么是多 Agent 系统中的失败传播？",
         "options": [
-          { "id": "a", "text": "工作者的错误或缺失的工具结果会污染编排器的最终结果。", "correct": true },
+          { "id": "a", "text": "执行 Agent 的错误或缺失的工具结果会污染编排器的最终结果。", "correct": true },
           { "id": "b", "text": "每个 Agent 都会自动无限重试。", "correct": false },
-          { "id": "c", "text": "工作者失败时成本会下降。", "correct": false }
+          { "id": "c", "text": "执行 Agent 失败时成本会下降。", "correct": false }
         ],
         "explanation": "错误会跨越 Agent 边界。接口、检查和证据都需要设计。"
       }

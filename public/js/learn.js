@@ -225,24 +225,24 @@ export function renderLearnInteractive(container, interactive, onDone) {
         const constraints = interactive.constraints || {};
         const meets = value.quality >= constraints.qualityMin && value.latency <= constraints.latencyMax && value.cost <= constraints.budget;
         return `<div class="arch-result">
-          <h4>${key === 'single' ? '单个 Agent' : '编排器 + 工作者'} <span class="result-stamp ${meets ? 'good' : 'bad'}">${meets ? '符合限制' : '超出某项限制'}</span></h4>
+          <h4>${key === 'single' ? '单个 Agent' : "编排器 + 执行 Agent"} <span class="result-stamp ${meets ? 'good' : 'bad'}">${meets ? '符合限制' : '超出某项限制'}</span></h4>
           <div class="metric-line"><span>质量</span><strong>${value.quality}</strong><span>成本 ${value.cost}</span><span>延迟 ${value.latency}</span><span>风险 ${value.risk}</span></div>
           <p>${escapeHtml(value.note)}</p>
         </div>`;
       };
       body.innerHTML = `<p class="choice-prompt">${escapeHtml(interactive.task)}</p>
         <div class="arch-compare-grid">
-          <button class="arch-card" type="button" data-arch-mini="single" data-testid="arch-single"><span class="arch-card-kicker">选项 A</span><strong>单个 Agent</strong><span>一条轨迹、一个上下文。更便宜，重试更简单。</span></button>
-          <button class="arch-card" type="button" data-arch-mini="multi" data-testid="arch-multi"><span class="arch-card-kicker">选项 B</span><strong>编排器 + 工作者</strong><span>并行工作，并带有协调/合并层。</span></button>
+          <button class="arch-card" type="button" data-arch-mini="single" data-testid="arch-single"><span class="arch-card-kicker">选项 A</span><strong>单个 Agent</strong><span>一条执行轨迹、一个上下文。更便宜，重试更简单。</span></button>
+          <button class="arch-card" type="button" data-arch-mini="multi" data-testid="arch-multi"><span class="arch-card-kicker">选项 B</span><strong>编排器 + 执行 Agent</strong><span>并行工作，并带有协调/合并层。</span></button>
         </div>
-        <div class="callout-neutral" data-arch-feedback>选择前先运行两个模拟选项。</div>`;
+        <div class="callout-neutral" data-arch-feedback>请先分别运行两种方案的模拟实验，再做出选择。</div>`;
       body.addEventListener('click', (event) => {
         const button = event.target.closest('[data-arch-mini]');
         if (!button) return;
         const key = button.dataset.archMini;
         seen.add(key);
         qsa('[data-arch-mini]', body).forEach((b) => b.classList.toggle('is-selected', b === button));
-        body.querySelector('[data-arch-feedback]').innerHTML = renderOutcome(key) + (seen.size < 2 ? '<p class="microcopy">现在对比另一个选项。</p>' : '<p class="microcopy">两者都是模拟结果。更好的选择取决于任务形态与限制。</p>');
+        body.querySelector('[data-arch-feedback]').innerHTML = renderOutcome(key) + (seen.size < 2 ? '<p class="microcopy">现在对比另一个选项。</p>' : "<p class=\"microcopy\">两者都是模拟结果。更好的选择取决于任务类型与限制。</p>");
         if (seen.size === 2) finish();
       });
       break;

@@ -79,9 +79,9 @@
       "license": "MIT",
       "localPath": "sources/claude-cookbooks",
       "usedFor": [
-        "Agent 安全审查与提示注入审查概念",
-        "人工参与（Human-in-the-loop）审批模式",
-        "编排器/工作者与延迟预算模式",
+        "Agent 安全审查与提示词注入审查概念",
+        "人工介入机制（Human-in-the-Loop）审批模式",
+        "编排器与执行 Agent 的协作模式，以及延迟预算模式",
         "评测与工具使用示例"
       ]
     },

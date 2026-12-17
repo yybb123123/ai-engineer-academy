@@ -366,7 +366,7 @@ async function testLibraryAndViewports() {
     await gotoHash(page, '#/glossary');
     await page.waitForSelector('[data-testid="glossary-search"]');
     await page.fill('[data-testid="glossary-search"]', 'Prompt Injection');
-    assert((await bodyText(page)).includes('提示注入'), 'glossary search should find Chinese term');
+    assert((await bodyText(page)).includes('提示词注入'), 'glossary search should find Chinese term');
     await assertNoHorizontalOverflow(page, `glossary ${key}`);
     await page.screenshot({ path: path.join(EVIDENCE, `glossary-${key}.png`) });
     await gotoHash(page, '#/sources');

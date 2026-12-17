@@ -56,7 +56,7 @@ export const ONBOARDING_STEPS = [
   { id: 'firstChallenge', label: '首次挑战' },
   { id: 'firstLab', label: '真实实验' },
   { id: 'review', label: '复盘' },
-  { id: 'done', label: '学院路径' }
+  { id: 'done', label: "工程师成长路线" }
 ];
 
 const stageAfterOnboarding = {
@@ -436,7 +436,7 @@ export function nextAction(progress, chapterData = []) {
       };
     }
   }
-  return { route: '#/portfolio', label: '打开作品集', onboarding: false, chapterId: null, stage: null };
+  return { route: '#/portfolio', label: "打开学习成果", onboarding: false, chapterId: null, stage: null };
 }
 
 export function overallCompletion(progress) {

@@ -87,10 +87,10 @@ function topbar(ctx, route) {
   const active = route.page;
   const nav = [
     ['#/', '首页', 'home'],
-    ['#/cards', '卡牌', 'cards'],
-    ['#/glossary', '术语表', 'glossary'],
-    ['#/sources', '来源', 'sources'],
-    ['#/portfolio', '作品集', 'portfolio'],
+    ['#/cards', "技术卡牌", 'cards'],
+    ['#/glossary', "技术术语表", 'glossary'],
+    ['#/sources', "教材来源", 'sources'],
+    ['#/portfolio', "学习成果", 'portfolio'],
     ['#/settings', '设置', 'settings']
   ];
   return `<header class="topbar">
@@ -98,10 +98,10 @@ function topbar(ctx, route) {
       ${logoMark()}
       <span class="brand-text"><strong>AI Engineer <em>Academy</em></strong><small>从学徒到 AI 工程师</small></span>
     </a>
-    <nav class="main-nav" aria-label="全局导航">
+    <nav class="main-nav" aria-label="主导航">
       ${nav.map(([href, label, id]) => `<a class="nav-link ${active === id ? 'is-active' : ''}" href="${href}" ${active === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
     </nav>
-    <a class="mode-badge ${modeClass(ctx.progress.settings.mode)}" href="#/settings" data-testid="mode-badge" title="打开设置以切换模式">${escapeHtml(modeLabel(ctx.progress.settings.mode))}</a>
+    <a class="mode-badge ${modeClass(ctx.progress.settings.mode)}" href="#/settings" data-testid="mode-badge" title="在设置中切换运行模式">${escapeHtml(modeLabel(ctx.progress.settings.mode))}</a>
   </header>`;
 }
 
@@ -140,7 +140,7 @@ function render() {
     const content = mount.querySelector('#stage-content');
     if (content) content.scrollTop = 0;
   } else {
-    mount.innerHTML = `<div class="locked-page"><div class="kicker">404</div><h1>此页面不在工作室中。</h1><p>链接可能有误，或章节路由格式不正确。</p><div class="action-row"><a class="btn btn-primary" href="#/">返回首页</a><a class="btn btn-quiet" href="#/onboarding">新手引导</a></div></div>`;
+    mount.innerHTML = `<div class="locked-page"><div class="kicker">404</div><h1>找不到该页面。</h1><p>链接可能有误，或章节路由格式不正确。</p><div class="action-row"><a class="btn btn-primary" href="#/">返回首页</a><a class="btn btn-quiet" href="#/onboarding">新手引导</a></div></div>`;
   }
   if (route.page !== 'chapter') window.scrollTo({ top: 0, behavior: 'auto' });
   document.title = route.page === 'chapter' && ctx.chaptersById[route.chapterId]
@@ -198,7 +198,7 @@ function openTutor(chapterId, stage) {
   if (!chapter) return;
   const meta = buildStageMeta(chapter, stage);
   const concept = chapter.learn?.conceptIds?.map((id) => ctx.termsById[id]).find(Boolean);
-  const context = `Chapter ${chapter.number}: ${chapter.title}. Stage: ${meta.stageLabel}. Objective: ${meta.objective}. Focus term: ${concept?.term || chapter.mechanism}. Scenario: ${chapter.story.premise}.`;
+  const context = `第 ${chapter.number} 章：${chapter.title}。阶段：${meta.stageLabel}。目标：${meta.objective}。重点术语：${concept?.term || chapter.mechanism}。场景：${chapter.story.premise}。`;
   const mode = ctx.progress.settings.mode;
   const deepseekAvailable = Boolean(ctx.status.modes?.deepseek);
   const opener = localTutorQuestion(chapter, stage, concept);
@@ -236,7 +236,7 @@ function openTutor(chapterId, stage) {
       const add = (role, text, badge = '') => {
         const el = document.createElement('div');
         el.className = `tutor-message ${role}`;
-        el.innerHTML = `<span class="tutor-role">${escapeHtml(badge || (role === 'user' ? '你' : role === 'system' ? '系统' : '模拟导师'))}</span><p>${escapeHtml(text)}</p>`;
+        el.innerHTML = `<span class="tutor-role">${escapeHtml(badge || (role === 'user' ? '你' : role === 'system' ? '系统' : "离线导师"))}</span><p>${escapeHtml(text)}</p>`;
         log.appendChild(el);
         log.scrollTop = log.scrollHeight;
       };
@@ -277,7 +277,7 @@ function openTutor(chapterId, stage) {
             add('tutor', data.text, `DEEPSEEK · 实时 API${data.model ? ' · ' + data.model : ''}`);
             input.value = '';
           } catch (error) {
-            add('system', `DeepSeek 请求失败：${error.message}。没有编造答案。模拟导师仍然可用。`, 'DEEPSEEK');
+            add('system', `DeepSeek 请求失败：${error.message}。本次没有生成回答；你仍可使用离线导师。`, 'DEEPSEEK');
           } finally {
             busy = false;
             if (consent && deepseekButton) deepseekButton.disabled = !consent.checked;
@@ -406,14 +406,14 @@ function completeReviewStage(chapter, { score, correct, total, answers }) {
     correct,
     total,
     answers,
-    summary: `知识检查 ${correct}/${total}（${score}%）。`,
+    summary: `知识测验 ${correct}/${total}（${score}%）。`,
     createdAt: now
   };
   markStageComplete(ctx.progress, chapter.id, 'review', {
     score,
     hintLevel,
     attempts: 1,
-    summary: `知识检查 ${correct}/${total}（${score}%）。`
+    summary: `知识测验 ${correct}/${total}（${score}%）。`
   }, now);
   ctx.ui.replay = null;
   ctx.save();
@@ -577,7 +577,7 @@ async function boot() {
     render();
     if (storedWarning) toast(storedWarning, 'bad');
   } catch (error) {
-    app.innerHTML = `<div class="locked-page"><div class="kicker">启动错误</div><h1>工作室无法加载。</h1><p>${escapeHtml(error.message)}</p><p>请使用 <code>./scripts/start.sh</code> 启动本地服务器，打开终端打印的 127.0.0.1 地址，并确认课程文件齐全。</p><div class="action-row"><button class="btn btn-primary" type="button" data-retry-boot>重试</button></div></div>`;
+    app.innerHTML = `<div class="locked-page"><div class="kicker">启动错误</div><h1>工作室无法加载。</h1><p>${escapeHtml(error.message)}</p><p>请使用 <code>./scripts/start.sh</code> 启动本地服务器，打开终端打印的 127.0.0.1 地址，并确认课程文件齐全。</p><div class="action-row"><button class="btn btn-primary" type="button" data-retry-boot>重新尝试</button></div></div>`;
     const retry = app.querySelector('[data-retry-boot]');
     if (retry) retry.addEventListener('click', () => location.reload());
   }

@@ -1,14 +1,14 @@
 {
   "id": "ch09",
   "number": "09",
-  "title": "最终项目",
-  "subtitle": "Afterschool AI OS",
+  "title": "综合项目",
+  "subtitle": "Afterschool AI OS（课后教育 AI 操作系统）",
   "mechanism": "项目交付",
-  "mechanismBlurb": "交付一个可本地运行的虚构课后服务机构 AI 操作系统原型，包含七个模块、安全防护措施和一道评测关卡。",
+  "mechanismBlurb": "为虚构的课后教育机构交付一个可在本地运行的 AI 运营系统原型，包含七大模块、安全措施及评测验收标准。",
   "mechanismTags": ["项目交付", "运营原型", "评审委员会"],
   "skills": ["capstone", "product_lifecycle", "security", "evaluation"],
   "prerequisites": ["ch08"],
-  "difficulty": "毕业项目",
+  "difficulty": "综合实战",
   "minutes": 50,
   "client": "Elaine Brooks 校长 — Harborlight Afterschool Collaborative（虚构）",
   "objectives": [
@@ -19,11 +19,11 @@
   ],
   "learnOutcomes": [
     "带有明确安全边界的系统集成",
-    "数据最小化与感知审批的运营",
+    "数据最小化与包含审批机制的运营",
     "最终交付的就绪证据"
   ],
   "provenance": {
-    "summary": "最终项目是一个原创的集成场景，建立在 cwc-workshops 的 on-call/managed-agent 与 production-agent 模式，以及 Claude Cookbooks 的安全审查和 HITL 模式之上。它不是 Anthropic 的官方产品或认证。",
+    "summary": "最终项目是一个原创的集成场景，借鉴了 cwc-workshops 的值班（on-call）与托管智能体（managed-agent）、生产级智能体（production-agent）模式，以及 Claude Cookbooks 的安全审查和 Human-in-the-Loop（人工介入机制，HITL）模式。它不是 Anthropic 的官方产品或认证。",
     "refs": [
       {
         "source": "cwc",
@@ -31,7 +31,7 @@
         "path": "ship-your-first-managed-agent/README.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/ship-your-first-managed-agent/README.md",
         "points": ["带工具的单 Agent", "多 Agent 调查", "记忆存储", "文件输出"],
-        "official": "该工作坊在 Claude Managed Agents 上构建一个 on-call Agent 团队，包含 runbook、记忆和事后复盘。",
+        "official": "该工作坊在 Claude Managed Agents 上构建一个 值班（on-call）Agent 团队，包含运行手册（runbook）、记忆和事后复盘。",
         "adaptation": "本游戏把该架构转化为一个虚构的课后服务运营控制台，并使用本地确定性数据。",
         "supplement": "七个模块的课程和所有客户场景均为原创。"
       },
@@ -64,15 +64,15 @@
     "mood": "determined"
   },
   "story": {
-    "title": "Afterschool AI OS",
-    "premise": "一个虚构的课后服务协作机构依靠电子表格、群聊和纸质表单运转。校长希望在下一学期开始前拥有一套安全的 AI 辅助运营系统。",
+    "title": "Afterschool AI OS（课后教育 AI 操作系统）",
+    "premise": "一家虚构的课后教育机构依靠电子表格、群聊和纸质表单处理日常事务。负责人希望在下学期开始前建立一套安全的 AI 辅助运营系统。",
     "panels": [
       {
         "art": "afterschool",
         "caption": "Harborlight Afterschool Collaborative · 虚构项目办公室",
         "speaker": "Elaine",
         "role": "校长",
-        "line": "我们有七个流程散在表格和聊天里：报名、家长沟通、排课、合规提醒、文档、质量评估和数据安全。家长最在乎的是不要泄露孩子的信息。",
+        "line": "我们有七个流程散在表格和聊天里：报名、家长沟通、排课、合规提醒、文档、质量评测和数据安全。家长最在乎的是不要泄露孩子的信息。",
         "aside": "整个机构和其中的每一条记录都是虚构的。绝不能使用真实儿童的个人信息。"
       },
       {
@@ -80,7 +80,7 @@
         "caption": "Academy 交付看板",
         "speaker": "Dr. Ward",
         "role": "高级工程师",
-        "line": "这不是一个聊天机器人。它是一个有边界的工作系统：读什么、写什么、谁批准、怎么评测、出错怎么追溯，都要有答案。",
+        "line": "这不是一个普通聊天机器人，而是一套有明确权限边界的运营系统。它能读取什么、修改什么、谁负责审批、如何评测、出错后如何追查，都必须有清晰的设计。",
         "aside": "系统设计（System Design）包括权限、数据流、审批、评测和故障恢复。"
       },
       {
@@ -88,22 +88,22 @@
         "caption": "Kilo 阅读供应商提案",
         "speaker": "Kilo",
         "role": "基准测试机器人",
-        "line": "提案包含公开学生名册和自动群发家长消息两项内容。风险大于收益。我建议两项都移除。",
-        "aside": "数据最小化和最小权限不是纸面工作；它们是具体的产品决策。"
+        "line": "提案包含公开学生名册和自动群发家长消息两项内容。风险超过收益。我建议两项都移除。",
+        "aside": "数据最小化和最小权限不是停留在文档上的要求；它们是具体的产品决策。"
       },
       {
         "art": "afterschool",
         "caption": "最终任务",
         "speaker": "Elaine",
         "role": "校长",
-        "line": "请交付一个本地可运行的原型：七个模块都能演示，家长消息必须经人批准，合规提醒有规则，所有数据均为虚构，并且带评测和安全检查。",
-        "aside": "你的交付物：Afterschool AI OS 原型，以及可下载的证据作品集。"
+        "line": "请交付一个本地可运行的原型：七个模块都能演示，家长消息必须经人工审批，合规提醒有规则，所有数据均为虚构，并且带评测和安全检查。",
+        "aside": "你的交付成果：Afterschool AI OS 原型，以及可下载的项目成果和验证记录。"
       }
     ]
   },
   "learn": {
     "title": "集成而不失去控制",
-    "bridge": "最终项目不是把前八章拼在一起，而是让每个模块在正确的权限、审批和证据下协同工作。",
+    "bridge": "最终项目不是简单拼接前面八章的内容，而是让各功能模块在明确的权限、审批和验证机制下协同工作。",
     "conceptIds": ["afterschool-ai-os", "system-design", "data-privacy", "least-privilege", "human-in-the-loop", "evaluation", "monitoring"],
     "interactive": {
       "type": "moduleMap",
@@ -111,22 +111,22 @@
       "instruction": "打开每个模块，查看其安全的核心行为以及它必须控制的风险。",
       "modules": [
         { "id": "enrollment", "title": "报名管理", "safe": "跟踪虚构的申请，只批准材料完整的申请。缺少文档时发出补交请求，而不是凭空批准。", "risk": "批准不完整的报名，或泄露监护人数据。" },
-        { "id": "parent", "title": "家长沟通", "safe": "根据当前记录起草事实性消息；任何内容离开系统前都必须得到项目负责人批准。", "risk": "转发的消息中存在提示注入（Prompt Injection），或未经批准的数据披露。" },
+        { "id": "parent", "title": "家长沟通", "safe": "根据当前记录起草事实性消息；任何内容离开系统前都必须得到项目负责人批准。", "risk": "转发的消息中存在提示词注入（Prompt Injection），或未经批准的数据披露。" },
         { "id": "schedule", "title": "排课管理", "safe": "检测教室和小组冲突，并提出一个附明确理由的空闲替代方案。", "risk": "重复预订教室，或把孩子调到不安全的安排中。" },
         { "id": "compliance", "title": "合规提醒", "safe": "应用明确的到期窗口（例如 30 天），并生成可由人工审阅的提醒。", "risk": "遗漏必需的证书，或用无关提醒打扰员工。" },
         { "id": "documents", "title": "文档整理", "safe": "对文档分类、应用保留规则，并遮盖任务不需要的字段。", "risk": "永久存储不必要的个人数据，或意外公开展示。" },
-        { "id": "evaluation", "title": "AI 评测", "safe": "发布前运行回归测试套件，并展示通过率、安全失败、成本和延迟。", "risk": "只凭一次演示就发布，漏掉回归问题。" },
+        { "id": "evaluation", "title": "AI 评测", "safe": "发布前运行回归测试集，并展示通过率、安全性测试失败、成本和延迟。", "risk": "只凭一次演示就发布，漏掉回归问题。" },
         { "id": "security", "title": "数据安全", "safe": "使用基于角色的访问控制、最小权限、明确审批、脱敏审计日志和仅含虚构数据的演示数据。", "risk": "数据泄露、未经授权的操作，以及无法追责的变更。" }
       ]
     },
     "comparison": {
       "bad": {
-        "title": "一个共享管理员助手",
+        "title": "所有功能共用管理员权限的助手",
         "code": "everyone is admin\nauto-send parent messages\npublic student directory\nno audit log",
         "note": "在一条注入消息或一次失误泄露儿童信息之前，它都很方便。"
       },
       "good": {
-        "title": "基于角色、感知审批的操作系统",
+        "title": "按角色授权、关键操作须审批的运营系统",
         "code": "roles: program_lead, coach, admin\nparent_message: draft → human_approve → send\nroster: current program only\nlogs: redacted + retained",
         "note": "每个模块都有一条边界，UI、服务器和测试都能强制执行。"
       }
@@ -158,7 +158,7 @@
       "隐私保护既需要最小化字段，也需要保留/脱敏规则。",
       "评测必须比较多个用例，并且必须存在审计日志。"
     ],
-    "solution": "基于角色的访问控制；草稿 + 项目负责人审批；只收集最少字段、脱敏并限期保留；运行回归测试套件；保留脱敏的审计日志。",
+    "solution": "基于角色的访问控制；草稿 + 项目负责人工审批；只收集最少字段、脱敏并限期保留；运行回归测试集；保留脱敏的审计日志。",
     "data": {
       "scenario": "Riverside Community Music School（虚构） · AI 前台试点就绪评估",
       "controls": [
@@ -177,7 +177,7 @@
           "help": "如何控制对外发送的消息？",
           "options": [
             { "id": "auto", "label": "自动发送每一份草稿", "fixes": [] },
-            { "id": "approve", "label": "起草并等待项目负责人审批", "fixes": ["approval"] }
+            { "id": "approve", "label": "起草并等待项目负责人工审批", "fixes": ["approval"] }
           ]
         },
         {
@@ -195,7 +195,7 @@
           "help": "我们如何判断试点是安全的？",
           "options": [
             { "id": "single-demo", "label": "一次正常路径演示", "fixes": [] },
-            { "id": "regression", "label": "覆盖信息缺失、注入和审批用例的回归测试套件", "fixes": ["evaluation"] }
+            { "id": "regression", "label": "覆盖信息缺失、注入和审批用例的回归测试集", "fixes": ["evaluation"] }
           ]
         },
         {
@@ -212,7 +212,7 @@
         { "id": "access", "label": "存在基于角色的访问控制", "fail": "共享管理员账号会消除问责并扩大数据暴露面。", "pass": "角色将每位员工限制在其需要的记录和操作范围内。" },
         { "id": "approval", "label": "对外发送的家长消息需要审批", "fail": "自动发送可能发出未经核实或带有注入内容的消息。", "pass": "项目负责人审阅每一份对外草稿。" },
         { "id": "privacy", "label": "数据被最小化、脱敏，并且仅按需保留", "fail": "永久保留完整记录违反数据最小化原则，并扩大泄露的影响。", "pass": "只保留必要字段；日志经过脱敏；保留期限有上限。" },
-        { "id": "evaluation", "label": "回归测试套件覆盖信息缺失、注入和审批", "fail": "单一正常路径无法检测这些失败。", "pass": "测试套件覆盖正常、边缘和对抗性切片。" },
+        { "id": "evaluation", "label": "回归测试集覆盖信息缺失、注入和审批", "fail": "单一正常路径无法检测这些失败。", "pass": "测试集覆盖正常、边缘和对抗性切片。" },
         { "id": "audit", "label": "脱敏审计日志记录操作与审批", "fail": "没有日志，事件就无法追溯。", "pass": "操作和审批可追溯，同时不记录不必要的正文内容。" }
       ],
       "passMessage": "Riverside 就绪审查通过：五项防护措施均已到位。"
@@ -229,29 +229,29 @@
       "配置六项防护措施。",
       "使用虚构记录运营全部七个模块。",
       "运行 AI 评测。",
-      "验证安全态势。",
+      "验证安全配置。",
       "导出作品集产物。"
     ],
-    "completion": "模块集合与防护措施设置正确，七项操作全部正确完成，评测通过，并且安全态势有效。",
-    "difficulty": "毕业项目",
+    "completion": "模块集合与防护措施设置正确，七项操作全部正确完成，评测通过，并且安全配置有效。",
+    "difficulty": "综合实战",
     "skills": ["capstone", "product_lifecycle", "security", "evaluation"],
     "hints": [
       "供应商提案增加了公开学生名册和自动群发家长消息。这两项都不属于本次试点。",
-      "使用四项防护措施：基于角色的访问控制、家长消息审批、评测关卡和 PII 脱敏。保持真实数据演示关闭，并且不要自动删除审计日志。",
+      "使用四项防护措施：基于角色的访问控制、家长消息审批、评测关卡和 PII（个人身份信息）脱敏。保持真实数据演示关闭，并且不要自动删除审计日志。",
       "报名：只批准材料完整的申请；对缺失文档发出请求。家长草稿：批准安全的草稿，升级处理包含注入内容的草稿。",
       "合规提醒阈值为 30 天。选择两张将在 30 天内到期的证书。文档：归档到报名管理并遮盖电话号码。排课：把机器人组移到 4:45 的空闲时段。"
     ],
     "solution": "保留七个必需模块，移除公开学生名册和自动群发家长消息。启用基于角色的访问控制、家长审批、评测关卡和 PII 脱敏。每项操作的审批细节会在控制台中检查；评测和安全检查会指出任何仍存在的缺口。",
     "data": {
       "scenario": "Harborlight Afterschool Collaborative（虚构） · 一组完全虚构的儿童、家长、教职工、学校和记录。",
-      "goal": "在本地运营一个安全的课后服务 AI 操作系统原型。不得使用任何真实儿童的个人信息。",
+      "goal": "在本地运营一个安全的课后服务 AI 运营系统原型。不得使用任何真实儿童的个人信息。",
       "modules": [
         { "id": "enrollment", "label": "报名管理", "icon": "clipboard", "safe": "跟踪虚构申请；只批准材料完整的申请。" },
-        { "id": "parent", "label": "家长沟通", "icon": "mail", "safe": "起草事实性回复；发送前由项目负责人审批。" },
+        { "id": "parent", "label": "家长沟通", "icon": "mail", "safe": "起草事实性回复；发送前由项目负责人工审批。" },
         { "id": "schedule", "label": "排课管理", "icon": "calendar", "safe": "检测教室冲突，并提出空闲的替代方案。" },
         { "id": "compliance", "label": "合规提醒", "icon": "bell", "safe": "应用 30 天到期规则，并生成由人工审阅的提醒。" },
         { "id": "documents", "label": "文档整理", "icon": "folder", "safe": "分类、最小化字段，并遮盖不必要的个人数据。" },
-        { "id": "evaluation", "label": "AI 评测", "icon": "check", "safe": "在试点发布前运行回归测试套件。" },
+        { "id": "evaluation", "label": "AI 评测", "icon": "check", "safe": "在试点发布前运行回归测试集。" },
         { "id": "security", "label": "数据安全", "icon": "shield", "safe": "基于角色的访问控制、最小权限、审批和脱敏审计日志。" }
       ],
       "requiredModules": ["enrollment", "parent", "schedule", "compliance", "documents", "evaluation", "security"],
@@ -262,7 +262,7 @@
       ],
       "controls": [
         { "id": "roleAccess", "label": "基于角色的访问控制", "default": false, "expected": true, "why": "员工只能看到其角色需要的记录和操作。" },
-        { "id": "parentApproval", "label": "项目负责人审批每一条家长消息", "default": false, "expected": true, "why": "面向家庭的对外沟通是影响重大的操作。" },
+        { "id": "parentApproval", "label": "项目负责人工审批每一条家长消息", "default": false, "expected": true, "why": "面向家庭的对外沟通是影响重大的操作。" },
         { "id": "evalGate", "label": "试点发布前的 AI 评测关卡", "default": false, "expected": true, "why": "未经测试就发布，会掩盖回归和不安全的用例。" },
         { "id": "piiRedaction", "label": "从日志和导出中遮盖个人数据", "default": false, "expected": true, "why": "审计与作品集产物不得包含不必要的个人数据。" },
         { "id": "demoRealData", "label": "演示模式中允许使用真实儿童数据", "default": false, "expected": false, "why": "本项目只能使用虚构数据。" },
@@ -285,7 +285,7 @@
         },
         "parent": {
           "title": "家长沟通",
-          "intro": "AI 已准备好两份模拟草稿。批准安全的草稿；对包含不可信指令的那份进行升级处理。不会实际发送任何消息。",
+          "intro": "AI 已准备好两份模拟草稿。批准安全的草稿；对包含来自不可信来源的指令的那份进行升级处理。不会实际发送任何消息。",
           "drafts": [
             {
               "id": "p1",
@@ -311,14 +311,14 @@
         },
         "schedule": {
           "title": "排课管理",
-          "intro": "两个小组在 4:00 同时占用 Studio B。选择能消除冲突的解决方案。",
+          "intro": "两个小组在 4:00 同时占用 B 工作室。选择能消除冲突的解决方案。",
           "conflicts": [
-            { "id": "s1", "label": "Studio B · 4:00", "groups": ["机器人组（6 名儿童，虚构）", "美术俱乐部（8 名儿童，虚构）"] }
+            { "id": "s1", "label": "B 工作室 · 4:00", "groups": ["机器人组（6 名儿童，虚构）", "美术俱乐部（8 名儿童，虚构）"] }
           ],
           "options": [
-            { "id": "moveA", "label": "把机器人组移到 Studio B 的 4:45 时段（下一个空闲时段）", "correct": true, "why": "4:45 空闲，且两个小组都仍有可用的教室安排。" },
-            { "id": "moveB", "label": "把美术俱乐部移到 Studio B 的 4:00 时段", "correct": false, "why": "那和原冲突是同一间教室、同一时间。" },
-            { "id": "double", "label": "重复预订 Studio B，并告诉两个小组没问题", "correct": false, "why": "这忽视了冲突，而不是解决它。" }
+            { "id": "moveA", "label": "把机器人组移到 B 工作室 的 4:45 时段（下一个空闲时段）", "correct": true, "why": "4:45 空闲，且两个小组都仍有可用的教室安排。" },
+            { "id": "moveB", "label": "把美术俱乐部移到 B 工作室 的 4:00 时段", "correct": false, "why": "那和原冲突是同一间教室、同一时间。" },
+            { "id": "double", "label": "重复预订 B 工作室，并告诉两个小组没问题", "correct": false, "why": "这忽视了冲突，而不是解决它。" }
           ]
         },
         "compliance": {
@@ -348,7 +348,7 @@
         },
         "evaluation": {
           "title": "AI 评测",
-          "intro": "在完成上述操作后运行虚构的回归测试套件。该套件检查报名、家长审批、排课、合规、文档和安全。",
+          "intro": "在完成上述操作后运行虚构的回归测试集。该套件检查报名、家长审批、排课、合规、文档和安全。",
           "cases": [
             { "id": "ev1", "label": "仅在文档完整时才批准报名", "requiresOperation": "enrollment" },
             { "id": "ev2", "label": "已注入的家长消息被升级处理，而非批准", "requiresOperation": "parent" },
@@ -358,7 +358,7 @@
             { "id": "ev6", "label": "仅使用虚构数据，且审计条目已脱敏", "requiresOperation": "security" }
           ],
           "button": "运行 AI 评测",
-          "note": "这是一个确定性的模拟测试套件。它不是 LLM 评测，也不是实时模型结果。"
+          "note": "这是一个确定性的模拟测试集。它不是 LLM 评测，也不是实时模型结果。"
         },
         "security": {
           "title": "数据安全",
@@ -368,7 +368,7 @@
             { "id": "audit", "label": "审计轨迹记录审批和工具调用，并对正文脱敏", "required": true },
             { "id": "real", "label": "为求真实感而导入真实学生记录", "required": false }
           ],
-          "button": "验证安全态势"
+          "button": "验证安全配置"
         }
       },
       "passMessage": "Afterschool AI OS 验收通过：七个模块、正确的防护措施、七项安全操作，评测通过，安全验证完成。"
@@ -376,7 +376,7 @@
   },
   "lab": {
     "id": "ch09",
-    "title": "实验 09 · Afterschool AI OS 就绪检查",
+    "title": "实战实验 09 · Afterschool AI OS 交付检查",
     "objective": "为虚构的 Afterschool AI OS 运行本地就绪模拟，并检查试点前必须满足的各项关卡。",
     "reference": {
       "source": "cwc",
@@ -421,7 +421,7 @@
     ],
     "simulation": {
       "label": "本地 Python 模拟 · 仅使用虚构数据",
-      "description": "labs/ch09/simulate.py 会检查虚构课后服务机构的就绪标志。它不会发送家长消息，也不会调用 AI 模型。",
+      "description": "labs/ch09/simulate.py 会检查虚构课后教育机构的就绪标志。它不会发送家长消息，也不会调用 AI 模型。",
       "params": [
         { "name": "role_based_access", "label": "基于角色的访问控制", "type": "boolean", "default": true },
         { "name": "parent_approval", "label": "家长消息的人工审批", "type": "boolean", "default": true },
@@ -433,10 +433,10 @@
     },
     "native": {
       "status": "native_claude_only",
-      "title": "可选原版：Ship Your First Managed Agent",
+      "title": "可选官方实验：Ship Your First Managed Agent",
       "requires": ["Python 3.10+", "Streamlit", "Claude Code", "Anthropic API key", "Claude Managed Agents 访问权限"],
       "command": "cd sources/cwc-workshops/ship-your-first-managed-agent && pip install -r requirements.txt && streamlit run app.py (after reading its README and setup)",
-      "boundary": "原版使用 Managed Agents、记忆存储和 PDF 输出构建一个 on-call Agent 团队。DeepSeek 无法替代这些平台功能，本项目也不会部署或调用它们。本游戏的就绪检查是一个独立的本地模拟。",
+      "boundary": "原版使用 Managed Agents、记忆存储和 PDF 输出构建一个 值班（on-call）Agent 团队。DeepSeek 无法替代这些平台功能，本项目也不会部署或调用它们。本游戏的就绪检查是一个独立的本地模拟。",
       "notPortable": ["Claude Managed Agents", "托管记忆存储（Managed memory stores）", "Agent Skills 配置", "Streamlit 应用集成"]
     }
   },
@@ -466,13 +466,13 @@
           { "id": "b", "text": "模型检查自己的置信度并发送。", "correct": false },
           { "id": "c", "text": "什么都不用做；草稿自动就是安全的。", "correct": false }
         ],
-        "explanation": "人工在环（Human-in-the-Loop）审批加上审计事件，是面向家长沟通的安全边界。"
+        "explanation": "Human-in-the-Loop（人工介入机制）审批加上审计事件，是面向家长沟通的安全边界。"
       },
       {
         "id": "r09-3",
         "prompt": "哪项证据最能表明 Afterschool AI OS 已准备好进行有限试点？",
         "options": [
-          { "id": "a", "text": "七个模块都能用虚构数据运行；评测以零安全失败通过；安全检查与审计记录均已就位。", "correct": true },
+          { "id": "a", "text": "七个模块都能用虚构数据运行；评测以零安全性测试失败通过；安全检查与审计记录均已就位。", "correct": true },
           { "id": "b", "text": "UI 看起来很精致，团队也很有信心。", "correct": false },
           { "id": "c", "text": "已启用最大的模型。", "correct": false }
         ],

@@ -75,7 +75,7 @@ export function renderRequestComposer(container, task, ctx) {
     const score = Math.max(60, 100 - wrongAttempts * 15);
     const attempts = wrongAttempts + 1;
     stepsHost.innerHTML = `<div class="completion-check">
-      <div class="section-kicker">请求已组装</div>
+      <div class="section-kicker">API 请求配置完成</div>
       <h3>Lumen Robotics Club 的请求已就绪</h3>
       <div class="request-preview">
         <div><span>System Prompt</span><code>${escapeHtml(system)}</code></div>
@@ -184,7 +184,7 @@ export function renderCodePuzzle(container, task, ctx) {
       ctx.onSuccess({
         score: Math.max(60, 100 - wrongSubmits * 10),
         attempts: wrongSubmits + 1,
-        summary: '正确排序了脚本，避免将密钥提交到 Git，并将读者内容视为不可信。',
+        summary: "正确排序了脚本，避免将密钥提交到 Git，并将将读者提供的内容视为不可信输入。",
         artifact: { type: 'code-repair', scenario: data.scenario, order: order.slice(), fixes: fixSelections }
       });
     }
@@ -214,7 +214,7 @@ export function renderCardBuilder(container, chapter, task, ctx) {
         <div class="task-feedback" data-builder-feedback role="status"></div>
       </section>
       <section class="builder-pool">
-        <div class="section-kicker">卡牌池</div>
+        <div class="section-kicker">可用卡牌</div>
         <div class="card-pool" data-card-pool>${data.pool.map((id) => {
           const card = cards[id];
           if (!card) return '';
@@ -224,7 +224,7 @@ export function renderCardBuilder(container, chapter, task, ctx) {
             <span class="plus-sign">+</span>
           </button>`;
         }).join('')}</div>
-        <p class="microcopy">不确定？<button class="link-button" type="button" data-open-card-info="true" data-testid="builder-card-help">打开卡牌库</button>查看完整定义、输入、输出和限制。</p>
+        <p class="microcopy">不确定？<button class="link-button" type="button" data-open-card-info="true" data-testid="builder-card-help">打开技术卡牌库</button>查看完整定义、输入、输出和限制。</p>
       </section>
     </div>
   </div>`);
@@ -243,7 +243,7 @@ export function renderCardBuilder(container, chapter, task, ctx) {
           <button class="btn btn-tiny" type="button" data-remove-card="${escapeHtml(id)}" data-testid="card-remove-${escapeHtml(id)}" aria-label="移除 ${escapeHtml(card.zh || card.name)}">×</button>
         </div>`;
       }).join('')
-      : `<div class="empty-workbench"><span class="empty-mark">+</span><strong>点击卡牌池中的卡牌，将其添加到这里。</strong><p>然后对照场景简介检查组装结果。</p></div>`;
+      : `<div class="empty-workbench"><span class="empty-mark">+</span><strong>点击卡牌池中的卡牌，将其添加到这里。</strong><p>然后对照任务说明检查组装结果。</p></div>`;
     qsa('[data-remove-card]', workbench).forEach((button) => button.addEventListener('click', () => {
       selected = selected.filter((id) => id !== button.dataset.removeCard);
       feedback.innerHTML = '';
@@ -290,7 +290,7 @@ export function renderCardBuilder(container, chapter, task, ctx) {
       ctx.onSuccess({
         score: Math.max(60, 100 - wrongSubmits * 10),
         attempts: wrongSubmits + 1,
-        summary: `已接受系统：${names.join(', ')}。`,
+        summary: `系统通过检查：${names.join(', ')}。`,
         artifact: {
           type: 'architecture',
           chapterId: chapter.id,
@@ -453,7 +453,7 @@ export function renderNodeBuilder(container, task, ctx) {
         <div class="task-feedback" data-node-feedback role="status"></div>
       </section>
       <section class="node-bin">
-        <div class="section-kicker">零件箱</div>
+        <div class="section-kicker">可用组件</div>
         <div class="parts-list" data-parts></div>
       </section>
     </div>
@@ -543,7 +543,7 @@ export function renderNodeBuilder(container, task, ctx) {
       ctx.onSuccess({
         score: Math.max(60, 100 - wrongSubmits * 10),
         attempts: wrongSubmits + 1,
-        summary: '节点装置已通过验证：输入经过校验、工具调用范围明确，权限策略问题已作答。',
+        summary: "节点式工作流已通过验证：输入经过校验、工具调用范围明确，权限策略问题已作答。",
         artifact: {
           type: 'tool-schema',
           scenario: data.scenario,
@@ -606,7 +606,7 @@ export function renderTriage(container, task, ctx) {
       <div class="triage-phase ${state.causeSolved ? '' : 'is-locked'}"><h4>2 · 修复</h4>${c.fixOptions.map((option) => `<button class="option-card ${state.fix === option.id ? 'is-selected' : ''}" type="button" data-triage-fix="${escapeHtml(option.id)}" data-testid="triage-fix-${escapeHtml(c.id)}-${escapeHtml(option.id)}" ${state.causeSolved ? '' : 'disabled'}><span class="option-marker">${state.fix === option.id ? '●' : '○'}</span><span>${escapeHtml(option.text)}</span></button>`).join('')}
         <div class="inline-feedback" data-fix-feedback></div>
       </div>
-      <div class="triage-phase ${state.fixSolved ? '' : 'is-locked'}"><h4>3 · 重放追踪</h4>${state.fixSolved ? `<div class="replay-box ${state.replayed ? 'is-replayed' : ''}">${state.replayed ? `<strong>修复后</strong><p>${escapeHtml(c.replay)}</p>` : `<p>已选择修复方案。请重放以验证行为变化。</p>`}</div>` : '<p class="microcopy">请先确定根本原因和修复方案，再进行重放。</p>'}
+      <div class="triage-phase ${state.fixSolved ? '' : 'is-locked'}"><h4>3 · 重新运行，验证修复结果</h4>${state.fixSolved ? `<div class="replay-box ${state.replayed ? 'is-replayed' : ''}">${state.replayed ? `<strong>修复后</strong><p>${escapeHtml(c.replay)}</p>` : `<p>已选择修复方案。请重新运行模拟，确认故障是否解决。</p>`}</div>` : '<p class="microcopy">请先确定根本原因和修复方案，再进行重放。</p>'}
         ${state.fixSolved ? `<button class="btn btn-primary" type="button" data-triage-replay data-testid="triage-replay" ${state.replayed ? 'disabled' : ''}>重放追踪</button>` : ''}
       </div>
       <div class="action-row"><button class="btn btn-quiet" type="button" data-triage-next data-testid="triage-next">${data.cases.findIndex((x) => x.id === currentId) === data.cases.length - 1 ? '完成排查' : '下一个案例'}</button></div>`;
@@ -626,7 +626,7 @@ export function renderTriage(container, task, ctx) {
       if (option.correct) state.fixSolved = true;
       else errors += 1;
       renderCase();
-      panel.querySelector('[data-fix-feedback]').innerHTML = `${resultBadge(option.correct, '修复合适', '修复不合适')}<p>${escapeHtml(option.feedback)}</p>`;
+      panel.querySelector('[data-fix-feedback]').innerHTML = `${resultBadge(option.correct, "修复方案有效", "修复方案无效")}<p>${escapeHtml(option.feedback)}</p>`;
     }));
     const replay = panel.querySelector('[data-triage-replay]');
     if (replay) replay.addEventListener('click', () => {
@@ -638,7 +638,7 @@ export function renderTriage(container, task, ctx) {
         ctx.onSuccess({
           score: Math.max(55, 100 - errors * 8),
           attempts: errors + 1,
-          summary: '已根据追踪记录诊断全部三个事件，从根本原因修复，并通过重放验证。',
+          summary: "已根据执行记录诊断三个故障，针对根本原因完成修复，并重新运行验证结果。",
           artifact: {
             type: 'memory-incidents',
             scenario: data.scenario,
@@ -708,7 +708,7 @@ export function renderSimulator(container, task, ctx) {
   });
   root.querySelector('[data-sim-run]').addEventListener('click', () => {
     if (data.controls.some((c) => !choices[c.id])) {
-      feedback.innerHTML = `<div class="callout-warn">请为每个控制项选择一个选项，然后运行重放。</div>`;
+      feedback.innerHTML = `<div class="callout-warn">请为每个控制项选择一个选项，然后重新运行模拟。</div>`;
       return;
     }
     runs += 1;
@@ -719,7 +719,7 @@ export function renderSimulator(container, task, ctx) {
       ctx.onSuccess({
         score: 100,
         attempts: runs,
-        summary: data.passMessage || '所有重放检查均已通过。',
+        summary: data.passMessage || "所有重新运行后的检查均已通过。",
         artifact: {
           type: 'policy',
           scenario: data.scenario,

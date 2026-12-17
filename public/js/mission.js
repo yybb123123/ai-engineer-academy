@@ -57,7 +57,7 @@ export function renderMissionView(view, ctx, chapterId, stage) {
         </div>
         <div class="mission-head-actions">
           <span class="mechanism-badge">${escapeHtml(chapter.mechanism)}</span>
-          <button class="btn btn-quiet btn-small" type="button" data-open-sources data-testid="sources-button">来源</button>
+          <button class="btn btn-quiet btn-small" type="button" data-open-sources data-testid="sources-button">教材来源</button>
         </div>
       </header>
       <nav class="stage-tabs" aria-label="任务阶段">
@@ -129,7 +129,7 @@ function nextInfoFor(ctx, chapter, stage, isComplete, unlocked) {
     const next = ctx.chaptersById[nextChapterId];
     return { route: `#/chapter/${nextChapterId}/story`, label: `${next.number} · ${next.title}` };
   }
-  return { route: '#/portfolio', label: '作品集' };
+  return { route: '#/portfolio', label: "学习成果" };
 }
 
 function renderStageContent(host, ctx, chapter, stage, meta, { isComplete, replaying }) {
@@ -180,7 +180,7 @@ function renderStoryStage(host, ctx, chapter, meta, { isComplete }) {
       <section class="mission-brief-strip">
         <div><span class="kicker">客户</span><strong>${escapeHtml(chapter.client)}</strong></div>
         <div><span class="kicker">机制</span><strong>${escapeHtml(chapter.mechanism)}</strong></div>
-        <div><span class="kicker">交付物</span><p>${escapeHtml(chapter.story.premise)}</p></div>
+        <div><span class="kicker">交付成果</span><p>${escapeHtml(chapter.story.premise)}</p></div>
       </section>`;
     const prev = root.querySelector('[data-story-prev]');
     if (prev) prev.addEventListener('click', () => {
@@ -346,12 +346,12 @@ function renderCompletedStageSummary(host, ctx, chapter, stage, meta) {
   const summary = state.summary || (task ? task.objective : meta.completion);
   const completedTitle = stage === 'review' ? chapter.review.title : stage === 'lab' ? chapter.lab.title : (task?.title || meta.completion);
   const learned = stage === 'review'
-    ? '你检查了记忆，更新了技能地图，并安排了间隔复习。'
+    ? "你检查了记忆，更新了技能掌握地图，并安排了间隔复习。"
     : stage === 'lab'
       ? `你在本地运行了 Python 模拟，并验证了预期行为。${chapter.lab.validation?.[0] || ''}`
       : (chapter.learnOutcomes || []).join(' · ');
   const replayLabel = stage === 'lab' ? '再次运行实验' : stage === 'review' ? '再次复盘' : '重玩本任务';
-  const nextText = nextInfo ? nextInfo.label : '作品集';
+  const nextText = nextInfo ? nextInfo.label : "学习成果";
   host.innerHTML = `
     <div class="completed-stage">
       <div class="completion-banner">
@@ -359,7 +359,7 @@ function renderCompletedStageSummary(host, ctx, chapter, stage, meta) {
         <div>
           <div class="kicker">阶段完成</div>
           <h2>${escapeHtml(summary)}</h2>
-          <p>本阶段已记录到你的本地进度。你可以重玩，也可在准备好后继续。</p>
+          <p>本阶段已记录到你的本地学习进度。你可以重玩，也可在准备好后继续。</p>
         </div>
       </div>
       <div class="debrief-grid">
@@ -381,14 +381,14 @@ function renderCompletedStageSummary(host, ctx, chapter, stage, meta) {
         <article class="debrief-card">
           <span class="kicker">下一步</span>
           <h3>${escapeHtml(nextText)}</h3>
-          <p>${nextInfo ? `证据清晰后，继续前往${escapeHtml(nextInfo.label)}。` : '打开作品集，导出你积累的作品。'}</p>
+          <p>${nextInfo ? `证据清晰后，继续前往${escapeHtml(nextInfo.label)}。` : "打开学习成果，导出你积累的成果。"}</p>
         </article>
       </div>
       ${stage === 'review' ? renderReviewSummary(ctx, chapter) : ''}
       ${stage === 'lab' && artifact?.result ? `<details class="last-run"><summary>查看上次本地实验输出</summary><pre class="code-block">${escapeHtml(JSON.stringify(artifact.result, null, 2))}</pre></details>` : ''}
       <div class="completion-actions">
         <button class="btn btn-quiet" type="button" data-replay-stage data-testid="replay-stage">${escapeHtml(replayLabel)}</button>
-        ${nextInfo ? `<a class="btn btn-primary btn-big" href="${escapeHtml(nextInfo.route)}" data-testid="completion-next">下一步：${escapeHtml(nextInfo.label)}</a>` : `<a class="btn btn-primary btn-big" href="#/portfolio" data-testid="completion-next">打开作品集</a>`}
+        ${nextInfo ? `<a class="btn btn-primary btn-big" href="${escapeHtml(nextInfo.route)}" data-testid="completion-next">下一步：${escapeHtml(nextInfo.label)}</a>` : `<a class="btn btn-primary btn-big" href="#/portfolio" data-testid="completion-next">打开学习成果</a>`}
       </div>
     </div>`;
   host.querySelector('[data-replay-stage]').addEventListener('click', () => {
@@ -414,7 +414,7 @@ function renderReviewSummary(ctx, chapter) {
     ? `自适应调整：${maxHints > 0 ? '使用了提示' : '部分技能的掌握依据仍然有限'}；下次复盘会安排得更早。`
     : '自适应检查：本章所有证据均为独立完成；下次复盘按更长的间隔安排。';
   return `<div class="review-summary-card">
-    <div class="section-kicker">技能地图更新</div>
+    <div class="section-kicker">技能掌握地图更新</div>
     <p>${escapeHtml(levels.join(' · '))}</p>
     <p class="microcopy">${schedule ? `下次间隔复习安排在 ${escapeHtml(new Date(schedule).toLocaleDateString())}。` : '复盘完成后会安排间隔复习。'}</p>
     <p class="microcopy">${escapeHtml(adaptive)}</p>

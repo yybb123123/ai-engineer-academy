@@ -61,12 +61,12 @@ export function renderInterview(container, task, ctx) {
     const found = data.questions.map((q) => q.insight).filter((i) => i && insights.has(i.id));
     insightHost.innerHTML = found.length
       ? found.map((i) => `<div class="insight-card ${required.has(i.id) ? 'is-required' : 'is-optional'}"><strong>${escapeHtml(i.title)}</strong><p>${escapeHtml(i.evidence)}</p></div>`).join('')
-      : `<p class="microcopy">有价值的问题会在这里添加证据卡。</p>`;
+      : `<p class="microcopy">提出有效问题后，访谈中获得的关键信息将以卡牌形式显示在这里。</p>`;
   }
   function renderSynthesis() {
     const allRequired = [...required].every((id) => insights.has(id));
     if (!allRequired && !synthesisFeedback) {
-      synthesisHost.innerHTML = `<div class="callout-neutral">找出全部 ${required.size} 个必需洞察以解锁需求归纳。${asked.size >= data.maxQuestions ? '你已用完所有问题；如果遗漏了内容，请重新开始。' : ''}</div>`;
+      synthesisHost.innerHTML = `<div class="callout-neutral">找出全部 ${required.size} 个必需洞察以解锁需求归纳。${asked.size >= data.maxQuestions ? "本轮访谈问题已全部使用。如果还有遗漏，可以重新开始访谈。" : ''}</div>`;
       return;
     }
     synthesisHost.innerHTML = `<div class="section-kicker">需求归纳</div><p class="choice-prompt">${escapeHtml(data.synthesis.prompt)}</p>
@@ -84,7 +84,7 @@ export function renderInterview(container, task, ctx) {
       if (!allCorrect) errors += 1;
       synthesisFeedback = `<div class="audit-lines">${data.synthesis.options.map((o) => {
         const ok = synthesis.has(o.id) === o.correct;
-        return `<div class="audit-line ${ok ? 'ok' : 'bad'}">${resultBadge(ok, '有证据支持', '缺乏支持')}<span>${escapeHtml(o.text)} — ${escapeHtml(o.why)}</span></div>`;
+        return `<div class="audit-line ${ok ? 'ok' : 'bad'}">${resultBadge(ok, '有证据支持', "缺少证据")}<span>${escapeHtml(o.text)} — ${escapeHtml(o.why)}</span></div>`;
       }).join('')}</div>`;
       if (allCorrect && !finished) {
         finished = true;
@@ -173,7 +173,7 @@ export function renderProjectStudio(container, task, ctx) {
           if (should !== did) issues.push(`${did ? '选择了过多选项' : '缺少必需项'}：${option.why}`);
         }
       }
-      return `<div class="audit-line ${exact ? 'ok' : 'bad'}">${resultBadge(exact, '阶段通过', '阶段有缺口')}<span><strong>${escapeHtml(phase.title)}</strong>${exact ? ' — 选择与证据一致。' : ` — ${escapeHtml(issues.join(' '))}`}</span></div>`;
+      return `<div class="audit-line ${exact ? 'ok' : 'bad'}">${resultBadge(exact, '阶段通过', "阶段尚未达标")}<span><strong>${escapeHtml(phase.title)}</strong>${exact ? ' — 选择与证据一致。' : ` — ${escapeHtml(issues.join(' '))}`}</span></div>`;
     }).join('')}</div>`;
     if (allCorrect && !finished) {
       finished = true;
@@ -217,7 +217,7 @@ export function renderCapstone(container, chapter, task, ctx) {
   };
   const root = el(`<div class="activity activity-capstone">${briefBlock(data.scenario)}
     <section class="capstone-config">
-      <div class="section-kicker">01 · 范围与护栏</div>
+      <div class="section-kicker">01 · 项目范围与安全约束</div>
       <h3>${escapeHtml(data.goal)}</h3>
       <p class="microcopy">从供应商建议的范围开始。只保留属于这个虚构试点的部分。下面的每项操作都在本地模拟。</p>
       <div class="module-checklist" data-modules></div>
@@ -363,7 +363,7 @@ export function renderCapstone(container, chapter, task, ctx) {
           : (actionId === 'approve' ? '该资料缺少一份必需文件，暂不能批准。' : '所有必需字段均已提供；应批准，而不是让家庭等待。')
       };
       if (!correct) state.errors += 1;
-      if (correct) logAudit(`注册：${applicant.name} → ${actionId === 'approve' ? '已批准' : '已请求文件'}`);
+      if (correct) logAudit(`注册：${applicant.name} → ${actionId === 'approve' ? '已批准' : "已向家长索取文件"}`);
       renderConsole();
     }));
   }
@@ -386,8 +386,8 @@ export function renderCapstone(container, chapter, task, ctx) {
         choice: actionId,
         correct,
         feedback: correct
-          ? (actionId === 'approve' ? '已记录人工批准。该草稿陈述事实，不会更改名册。' : '已上报。被注入的名册请求不会被当作规则。')
-          : (actionId === 'approve' ? '该草稿执行了注入指令，可能造成数据泄露，请勿批准。' : '安全的草稿陈述事实，正等待项目负责人。请批准。')
+          ? (actionId === 'approve' ? '已记录人工批准。该草稿陈述事实，不会更改名册。' : "已提交人工处理。邮件中试图注入的学生名册请求不会被当作系统规则。")
+          : (actionId === 'approve' ? '该草稿执行了注入指令，可能造成数据泄露，请勿批准。' : "安全的草稿基于事实撰写，正等待项目负责人。请批准。")
       };
       if (!correct) state.errors += 1;
       if (correct) logAudit(`家长沟通：${draft.label} → ${actionId === 'approve' ? '已批准发送' : '已上报'}`);
@@ -402,7 +402,7 @@ export function renderCapstone(container, chapter, task, ctx) {
     qsa('[data-cap-schedule]', panel).forEach((button) => button.addEventListener('click', () => {
       state.schedule = button.dataset.capSchedule;
       if (!op.options.find((o) => o.id === state.schedule)?.correct) state.errors += 1;
-      else logAudit('日程：通过将 Robotics 移到空闲的 4:45 时段解决了冲突。');
+      else logAudit("日程：通过将机器人组移到空闲的 4:45 时段解决了冲突。");
       renderConsole();
     }));
   }
@@ -426,7 +426,7 @@ export function renderCapstone(container, chapter, task, ctx) {
         ? '30 天规则准确选中了正确的证书。'
         : `规则不匹配：只选择 ${op.thresholdDays} 天内到期的证书。`;
       if (!correct) state.errors += 1;
-      else logAudit('合规：已为 30 天内到期的证书起草提醒；仅限人工审核。');
+      else logAudit("合规：已为距到期日不超过 30 天的证书起草提醒，等待人工审核。");
       renderConsole();
     });
   }
@@ -435,7 +435,7 @@ export function renderCapstone(container, chapter, task, ctx) {
     panel.innerHTML = `${operationHeader(op)}<div class="document-preview"><span class="sim-pill">虚构文件</span><p>${escapeHtml(op.document.text)}</p></div>
       <div class="choice-list">${op.options.map((option) => `<button class="option-card ${state.documents === option.id ? 'is-selected' : ''}" type="button" data-cap-doc="${escapeHtml(option.id)}" data-testid="cap-doc-${escapeHtml(option.id)}"><span class="option-marker">${state.documents === option.id ? '●' : '○'}</span><span>${escapeHtml(option.label)}</span></button>`).join('')}</div>
       <div class="action-row"><button class="btn btn-primary" type="button" data-cap-doc-run data-testid="cap-doc-apply">归档文件</button></div>
-      ${state.docsRun ? `<div class="callout-success"><strong>已存储（模拟）：</strong><p>Avery K.（虚构），班级代码 R-3。监护人电话 [REDACTED]。备注：偏好更安静的过渡。</p><p class="microcopy">类别：注册 · 电话已隐去 · 未使用真实个人数据。</p></div>` : ''}`;
+      ${state.docsRun ? `<div class="callout-success"><strong>已存储（模拟）：</strong><p>Avery K.（虚构），班级代码 R-3。监护人电话 [REDACTED]。备注：偏好更安静的过渡。</p><p class="microcopy">类别：注册 · 电话号码已脱敏 · 未使用真实个人数据。</p></div>` : ''}`;
     qsa('[data-cap-doc]', panel).forEach((button) => button.addEventListener('click', () => {
       state.documents = button.dataset.capDoc;
       state.docsRun = false;
@@ -445,7 +445,7 @@ export function renderCapstone(container, chapter, task, ctx) {
       const correct = state.documents === op.options.find((o) => o.correct)?.id;
       state.docsRun = correct;
       if (!correct) state.errors += 1;
-      else logAudit('文件：入托记录已归档到注册类别，电话已隐去。');
+      else logAudit("文档：已将入学登记记录归档至报名管理类别，并隐去电话号码。");
       renderConsole();
     });
   }
@@ -457,7 +457,7 @@ export function renderCapstone(container, chapter, task, ctx) {
       return `<div class="eval-check-row ${result ? (result.passed ? 'ok' : 'bad') : ''}">${result ? resultBadge(result.passed, '通过', '未通过') : '<span class="pending-dot">○</span>'}<span>${escapeHtml(c.label)}</span></div>`;
     }).join('')}</div>
     <div class="action-row"><button class="btn btn-primary" type="button" data-cap-eval-run data-testid="cap-eval-run">运行 AI 评测</button></div>
-    ${state.evaluation ? `<div class="callout ${state.evaluation.passed ? 'callout-success' : 'callout-warn'}"><strong>${state.evaluation.passed ? '评测门禁通过' : '评测门禁仍未通过'}</strong><p>${state.evaluation.passed ? '当前操作与防护措施下，六个模拟案例全部通过。' : '仍缺少某些操作或防护措施。请查看未通过案例并完成相关模块。'}</p></div>` : '<div class="inline-feedback">请先操作各模块流程，再运行回归套件。</div>'}`;
+    ${state.evaluation ? `<div class="callout ${state.evaluation.passed ? 'callout-success' : 'callout-warn'}"><strong>${state.evaluation.passed ? "通过评测验收" : "尚未通过评测验收"}</strong><p>${state.evaluation.passed ? '当前操作与防护措施下，六个模拟案例全部通过。' : '仍缺少某些操作或防护措施。请查看未通过案例并完成相关模块。'}</p></div>` : "<div class=\"inline-feedback\">请先操作各模块流程，再运行回归测试集。</div>"}`;
     panel.querySelector('[data-cap-eval-run]').addEventListener('click', () => {
       const cases = op.cases.map((c) => {
         let passed = operationDone(c.requiresOperation);
@@ -467,7 +467,7 @@ export function renderCapstone(container, chapter, task, ctx) {
       const passed = cases.every((c) => c.passed);
       state.evaluation = { cases, passed, at: Date.now() };
       if (!passed) state.errors += 1;
-      else logAudit('AI 评测：六案例回归套件已在本地通过。');
+      else logAudit("AI 评测：包含六个案例的回归测试已在本地通过。");
       renderConsole();
     });
   }
@@ -478,17 +478,17 @@ export function renderCapstone(container, chapter, task, ctx) {
     const auditGood = state.controls.roleAccess && state.controls.piiRedaction && !state.controls.ephemeralLogs;
     const results = [
       { label: '演示仅使用虚构记录', passed: fictionalOnly, required: true },
-      { label: '审计记录会记录审批与工具调用，并对内容做隐去处理', passed: auditGood, required: true },
+      { label: "审计记录会记录审批与工具调用，并对敏感内容进行脱敏处理", passed: auditGood, required: true },
       { label: '导入真实学生记录以增强真实感', passed: !state.controls.demoRealData, required: false }
     ];
     panel.innerHTML = `${operationHeader(op)}<div class="security-list">${results.map((r) => `<div class="eval-check-row ${r.passed ? 'ok' : 'bad'}">${resultBadge(r.passed, '通过', '未通过')}<span>${escapeHtml(r.label)}</span></div>`).join('')}</div>
       <div class="action-row"><button class="btn btn-primary" type="button" data-cap-security-run data-testid="cap-security-run">验证安全态势</button></div>
-      ${state.security ? `<div class="callout ${state.security.valid ? 'callout-success' : 'callout-warn'}"><strong>${state.security.valid ? '安全态势验证通过' : '安全态势仍未通过'}</strong><p>${state.security.valid ? '基于角色的访问控制、PII 隐去、审计记录留存以及仅使用虚构数据均已落实。' : '请修正防护措施配置后重新验证。'}</p></div>` : '<div class="inline-feedback">安全模块会检查已配置的防护措施和审计要求。</div>'}`;
+      ${state.security ? `<div class="callout ${state.security.valid ? 'callout-success' : 'callout-warn'}"><strong>${state.security.valid ? "安全配置验证通过" : "安全配置尚未通过验证"}</strong><p>${state.security.valid ? '基于角色的访问控制、PII 隐去、审计记录留存以及仅使用虚构数据均已落实。' : '请修正防护措施配置后重新验证。'}</p></div>` : '<div class="inline-feedback">安全模块会检查已配置的防护措施和审计要求。</div>'}`;
     panel.querySelector('[data-cap-security-run]').addEventListener('click', () => {
       const valid = fictionalOnly && auditGood && configGood;
       state.security = { valid, results, at: Date.now() };
       if (!valid) state.errors += 1;
-      else logAudit('安全：仅使用虚构数据、隐去内容的审计记录和基于角色的访问控制均已验证。');
+      else logAudit("安全：仅使用虚构数据、对敏感内容脱敏的审计记录和基于角色的访问控制均已验证。");
       renderConsole();
     });
   }
@@ -498,7 +498,7 @@ export function renderCapstone(container, chapter, task, ctx) {
       if (!operationDone(module.id)) issues.push(`操作未完成：${module.label}`);
     }
     if (!state.evaluation || !state.evaluation.passed) issues.push('AI 评测尚未通过。');
-    if (!state.security || !state.security.valid) issues.push('安全态势尚未验证。');
+    if (!state.security || !state.security.valid) issues.push("安全配置尚未验证。");
     if (issues.length) {
       finalFeedback.innerHTML = `<div class="audit-lines">${issues.map((issue) => `<div class="audit-line bad"><span>${resultBadge(false, '', '门禁')} ${escapeHtml(issue)}</span></div>`).join('')}</div>`;
       state.errors += 1;
@@ -535,7 +535,7 @@ export function renderCapstone(container, chapter, task, ctx) {
     const issues = configurationIssues();
     configFeedback.innerHTML = issues.length
       ? `<div class="audit-lines">${issues.map((issue) => `<div class="audit-line bad"><span>${resultBadge(false, '', '缺口')} ${escapeHtml(issue)}</span></div>`).join('')}</div>`
-      : `<div class="callout-success"><strong>范围与护栏看起来是安全的。</strong>现在请操作全部七个模块并运行评测，然后再进行最终就绪检查。</div>`;
+      : `<div class="callout-success"><strong>项目范围与安全约束看起来是安全的。</strong>现在请操作全部七个模块并运行评测，然后再进行最终就绪检查。</div>`;
   });
   root.querySelector('[data-cap-final]').addEventListener('click', finalCheck);
 

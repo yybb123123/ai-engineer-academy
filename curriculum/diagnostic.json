@@ -62,7 +62,7 @@
       "options": [
         { "id": "a", "text": "总是如此——Agent 越多，答案总是越好。", "correct": false },
         { "id": "b", "text": "当工作可以拆解为有用的独立部分，且质量或延迟收益超过协调成本时。", "correct": true },
-        { "id": "c", "text": "只要任务简单就应该用，因为工作者更便宜。", "correct": false },
+        { "id": "c", "text": "只要任务简单就应该用，因为执行 Agent 更便宜。", "correct": false },
         { "id": "d", "text": "当你想要更少的故障模式时。", "correct": false }
       ],
       "explanation": "多 Agent 系统会增加 Token、延迟、协调和故障传播。它们是针对特定问题形态的工具，而不是默认选择。"

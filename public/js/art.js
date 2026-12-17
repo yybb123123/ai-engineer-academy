@@ -49,7 +49,7 @@ const CHARACTERS = {
     jacket: '#8C3F2C', shirt: '#F1E1C1', accent: '#E4B54C', hairStyle: 'bun', accessory: 'glasses'
   },
   kilo: {
-    name: 'Kilo', role: '实验台机器人', skin: '#D9D2C1', hair: '#24332F',
+    name: 'Kilo', role: "实验室助手", skin: '#D9D2C1', hair: '#24332F',
     jacket: '#D9D2C1', shirt: '#24332F', accent: '#5CB6AD', hairStyle: 'robot', accessory: 'antenna'
   }
 };
@@ -128,14 +128,14 @@ export function portrait(id, { accent = '#D9552F', label = '' } = {}) {
       ${body}
       ${isRobot ? '' : `<path d="M77 145 Q58 142 70 174 L91 184" fill="${c.skin}" stroke="#1C1715" stroke-width="3.5"/><path d="M197 145 Q214 143 203 174 L184 184" fill="${c.skin}" stroke="#1C1715" stroke-width="3.5"/>`}
       <rect x="0" y="0" width="240" height="300" fill="none" stroke="#1C1715" stroke-width="5"/>
-      <g transform="translate(14 16)"><rect width="90" height="28" fill="#F2E4C7" stroke="#1C1715" stroke-width="2.5"/><text x="45" y="19" text-anchor="middle" fill="#1C1715" font-family="Arial, sans-serif" font-weight="700" font-size="11">${esc(isRobot ? '实验台机器人' : '学院')}</text></g>
+      <g transform="translate(14 16)"><rect width="90" height="28" fill="#F2E4C7" stroke="#1C1715" stroke-width="2.5"/><text x="45" y="19" text-anchor="middle" fill="#1C1715" font-family="Arial, sans-serif" font-weight="700" font-size="11">${esc(isRobot ? "实验室助手" : '学院')}</text></g>
     </g>
   </svg>`;
 }
 
 export function sceneStamp(scene) {
   const labels = {
-    coop: '学习合作社', studio: '工作室', bench: '实验台', transit: '交通调度',
+    coop: "学习合作机构", studio: '工作室', bench: '实验台', transit: '交通调度',
     market: '模型市场', fieldnote: '现场办公室', claims: '理赔服务台', lab: '质量实验室',
     mission: '任务控制台', soc: '安全运营', bookshop: '书店', afterschool: '课后中心'
   };

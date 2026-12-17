@@ -1,20 +1,20 @@
 {
   "id": "ch03",
   "number": "03",
-  "title": "工具与 MCP",
-  "subtitle": "订错房间的工具",
+  "title": "Tool Calling（工具调用）与 MCP",
+  "subtitle": "一次错误的工具调用",
   "mechanism": "AI 工具工坊",
-  "mechanismBlurb": "把输入校验、Agent、限定范围的工具和权限检查接入一个节点装置。",
+  "mechanismBlurb": "通过节点连接输入校验、Agent、权限受限的工具和审批环节，搭建完整的工具调用流程。",
   "mechanismTags": ["节点式架构", "JSON Schema", "工具权限"],
   "skills": ["tools_mcp", "api_prompting"],
   "prerequisites": ["ch02"],
-  "difficulty": "构建者",
+  "difficulty": "系统构建",
   "minutes": 35,
   "client": "Luis Ortega — Fieldnote Property Services（虚构）",
   "objectives": [
     "将 Function Calling（函数调用）与 Tool Calling（工具调用）解释为结构化的请求—结果循环。",
     "阅读一份简短的 JSON Schema，并据此校验工具参数。",
-    "选择最小权限的工具，并把审批放在写操作之前。",
+    "选择最小权限的工具，并把审批放在写入操作之前。",
     "说明 MCP 标准化了什么，以及它自身并不能保证哪些安全。"
   ],
   "learnOutcomes": [
@@ -31,7 +31,7 @@
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/building-blocks/02_programmatic_tools.py",
         "points": ["工具通过结构化输入进行声明和调用", "可以在代码中编排大量工具调用", "工具定义会占用上下文"],
         "official": "官方工作坊演示了工具声明，以及针对 Messages API 的 tool_use/tool_result 流程。",
-        "adaptation": "游戏的节点装置和虚构调度案例在不产生付费调用的情况下展示了同样的形态。",
+        "adaptation": "游戏的节点式工作流和虚构调度案例在不产生付费调用的情况下展示了同样的形态。",
         "supplement": "Schema 校验、最小权限与 MCP 基础知识是简洁的教学补充。"
       },
       {
@@ -42,7 +42,7 @@
         "points": ["工具使用概览", "结构化输出", "完整工具工作流", "工具选择"],
         "official": "官方课程讲解了 Schema、工具工作流和多工具对话。",
         "adaptation": "游戏挑战使用模拟的日历和发票工具，而不是外部服务。",
-        "supplement": "MCP 的讲解保持在高层次，并未声称本地节点装置是 MCP 客户端。"
+        "supplement": "MCP 的讲解保持在高层次，并未声称本地节点式工作流是 MCP 客户端。"
       },
       {
         "source": "cwc",
@@ -63,8 +63,8 @@
     "mood": "worried"
   },
   "story": {
-    "title": "订错房间的工具",
-    "premise": "一名物业服务助手把一句自由文本直接传给日历工具，而不是经过校验的参数。它还拥有超过工作所需的权限。",
+    "title": "一次错误的工具调用",
+    "premise": "一个物业服务助手没有校验输入参数，就把自由格式的文本传给日历工具，而且它获得了超出工作需要的权限。",
     "panels": [
       {
         "art": "fieldnote",
@@ -79,7 +79,7 @@
         "caption": "工具工坊工作台",
         "speaker": "Dr. Ward",
         "role": "高级工程师",
-        "line": "把工具想成一个有门牌、有输入格式、有权限的服务。Agent 只能按这个格式敲门。",
+        "line": "把工具看作一个提供明确服务的接口：它有名称、规定的输入格式和允许的操作权限。Agent 必须按接口规范提出调用请求。",
         "aside": "Tool Calling（工具调用）把模型连接到具体动作；JSON Schema（JSON 模式）定义参数结构。"
       },
       {
@@ -87,22 +87,22 @@
         "caption": "Kilo 给零件贴标签",
         "speaker": "Kilo",
         "role": "工作台机器人",
-        "line": "未知字段会被拒绝。写操作需要审批。MCP 是连接工具的标准——它并不是自动的安全保证。",
-        "aside": "MCP（Model Context Protocol）标准化了工具的暴露方式；权限与校验仍由你负责。"
+        "line": "未知字段会被拒绝。写入操作需要审批。MCP 是连接工具的标准——它并不是自动的安全保证。",
+        "aside": "MCP（模型上下文协议，Model Context Protocol）标准化了工具的提供与发现方式；权限与校验仍由你负责。"
       },
       {
         "art": "fieldnote",
-        "caption": "任务简报",
+        "caption": "任务说明",
         "speaker": "Luis",
         "role": "调度主管",
-        "line": "给我一条不会乱订房间的流程：先检查输入，再让 Agent 选工具，最后的写操作必须经人批准。",
-        "aside": "你的交付物：一个校验输入、使用限定范围工具并为写操作设闸的节点装置。"
+        "line": "给我一条不会乱订房间的流程：先检查输入，再让 Agent 选工具，最后的写入操作必须经人工审批。",
+        "aside": "你的交付成果：一个节点式工作流，能够校验输入、调用权限受限的工具，并在执行写入操作前要求审批。"
       }
     ]
   },
   "learn": {
-    "title": "工具即契约",
-    "bridge": "模型提出调用，代码验证并执行。工具的名称、参数、权限和审批边界，才是你能控制的工程表面。",
+    "title": "工具调用必须遵守接口规范",
+    "bridge": "模型负责提出工具调用请求，程序负责验证参数并执行。工具名称、参数格式、权限范围和审批规则，都是你可以控制的工程环节。",
     "conceptIds": ["function-calling", "tool-calling", "mcp", "json-schema", "input-validation", "tool-permission"],
     "interactive": {
       "type": "schemaXray",
@@ -135,7 +135,7 @@
         },
         {
           "id": "enum",
-          "label": "自由文本 zone",
+          "label": "自由格式文本 zone",
           "args": { "start": "2026-06-02T16:00:00", "end": "2026-06-02T17:00:00", "zone": "下周二上午" },
           "valid": false,
           "reason": "'下周二上午' 不是允许的 zone 值之一：north 或 south。"
@@ -151,7 +151,7 @@
     },
     "comparison": {
       "bad": {
-        "title": "模糊的工具契约",
+        "title": "模糊的工具接口规范",
         "code": "name: \"manage_calendar\"\ndescription: \"Does calendar things\"\nschema: { \"type\": \"object\" }\npermissions: read, write, delete",
         "note": "模型只能猜测参数，而工具能做的事情又太多。"
       },
@@ -170,7 +170,7 @@
   "practice": {
     "id": "ch03-practice",
     "type": "nodeBuilder",
-    "title": "房间预订查询装置",
+    "title": "房间预订查询流程",
     "objective": "搭建一条两端都做校验的只读日历查询流水线。",
     "why": "该工具必须在没有写入或删除权限的情况下回答一个关于房间的事实性问题。",
     "steps": [
@@ -180,7 +180,7 @@
       "运行装置检查。"
     ],
     "completion": "四个插槽都放入了正确的零件，且日历工具为只读。",
-    "difficulty": "引导",
+    "difficulty": "引导式",
     "skills": ["tools_mcp", "api_prompting"],
     "hints": [
       "输入以用户文本的形式到达。在 Agent 行动之前，应当有组件校验它的结构。",
@@ -206,7 +206,7 @@
         { "id": "part-email", "label": "邮件发送", "kind": "tool", "description": "发送外部消息。此处不需要。" },
         { "id": "part-file", "label": "文件搜索", "kind": "tool", "description": "搜索文档。不了解实时房间可用性。" },
         { "id": "part-delete", "label": "删除记录", "kind": "tool", "description": "永久删除数据。高风险。" },
-        { "id": "part-approval", "label": "工具审批门", "kind": "gate", "description": "暂停敏感操作，等待人工确认。" }
+        { "id": "part-approval", "label": "工具审批机制", "kind": "gate", "description": "暂停敏感操作，等待人工确认。" }
       ],
       "extraChoices": [
         {
@@ -227,7 +227,7 @@
     "type": "nodeBuilder",
     "title": "发票录入 ERP",
     "objective": "搭建一条从文档到 ERP 的流水线：校验输入、写入前暂停，并在不确定时询问。",
-    "why": "这个场景包含写操作。节点顺序和权限门是只读查询练习的迁移应用。",
+    "why": "这个场景包含写入操作。节点顺序和权限门是只读查询练习的迁移应用。",
     "steps": [
       "阅读发票约束和插槽标签。",
       "在每个插槽中放入一个零件。",
@@ -240,10 +240,10 @@
     "hints": [
       "上传的发票是不可信输入。在 Agent 对其推理之前，先校验它的结构。",
       "文件读取器才是合适的读取工具；邮件和日历工具都与任务无关。",
-      "ERP 写入器会创建财务记录。把人工审批门紧挨着放在它前面。",
+      "ERP 写入器会创建财务记录。把人工审批机制紧挨着放在它前面。",
       "如果总额不确定，Agent 应当询问人，而不是猜测。写入器只需要 invoice.create，不需要管理员权限。"
     ],
-    "solution": "插槽：Schema 校验器 → Agent 核心 → PDF 文档读取器 → 工具审批门 → ERP 发票写入器。额外选择：不确定时询问人工；凭据范围仅限于 invoice.create。",
+    "solution": "插槽：Schema 校验器 → Agent 核心 → PDF 文档读取器 → 工具审批机制 → ERP 发票写入器。额外选择：不确定时询问人工；凭据范围仅限于 invoice.create。",
     "data": {
       "scenario": "Marlow & Finch Bookkeeping（虚构）接收 PDF 发票，绝不能把错误金额写入 ERP。",
       "goal": "提取发票字段，写入前请求人工批准，并校验响应。只使用权限最窄的凭据。",
@@ -259,7 +259,7 @@
         { "id": "part-agent", "label": "Agent 核心", "kind": "agent", "description": "规划提取、置信度检查与升级处理。" },
         { "id": "part-pdf", "label": "PDF 文档读取器", "kind": "tool", "description": "从上传的发票中返回文本和字段。" },
         { "id": "part-response", "label": "响应校验器", "kind": "validator", "description": "检查最终答案的结构。" },
-        { "id": "part-approval", "label": "工具审批门", "kind": "gate", "description": "暂停外部写入，等待人工决策。" },
+        { "id": "part-approval", "label": "工具审批机制", "kind": "gate", "description": "暂停外部写入，等待人工决策。" },
         { "id": "part-erp", "label": "ERP 发票写入器", "kind": "tool", "description": "创建发票记录。窄范围权限：invoice.create。" },
         { "id": "part-email", "label": "邮件发送", "kind": "tool", "description": "发送邮件。不属于本任务。" },
         { "id": "part-calendar", "label": "日历读取", "kind": "tool", "description": "读取预约。此处无关。" },
@@ -290,8 +290,8 @@
   },
   "lab": {
     "id": "ch03",
-    "title": "实验 03 · 工具调用校验台",
-    "objective": "针对工具的 JSON Schema 运行本地 Python 校验器，模拟工具结果，并观察审批如何为写操作设闸。",
+    "title": "实战实验 03 · 工具调用参数校验",
+    "objective": "使用本地 Python 校验器检查工具的 JSON Schema，模拟工具返回结果，并观察审批机制如何控制写入操作。",
     "reference": {
       "source": "cwc",
       "originalTitle": "Building Blocks — Programmatic tool calling",
@@ -320,7 +320,7 @@
     ],
     "modifiableParams": [
       { "name": "tool", "change": "在 calendar.read 和 calendar.write 之间切换。" },
-      { "name": "args_json", "change": "破坏 JSON、省略必填字段，或使用自由文本 zone。" },
+      { "name": "args_json", "change": "破坏 JSON、省略必填字段，或使用自由格式文本 zone。" },
       { "name": "approval", "change": "关闭写工具的审批，观察它被拦截。" }
     ],
     "expectedOutput": [
@@ -335,7 +335,7 @@
     ],
     "validation": [
       "运行默认的 calendar.read 调用，确认 simulated: true 且 ok: true。",
-      "把 args_json 改成自由文本 zone，确认校验失败并给出原因。",
+      "把 args_json 改成自由格式文本 zone，确认校验失败并给出原因。",
       "使用 calendar.write 并将 approval 设为 false，确认返回 blocked_by_policy。"
     ],
     "simulation": {
@@ -363,7 +363,7 @@
     },
     "native": {
       "status": "native_claude_only",
-      "title": "可选原版：工具使用（Tool Use）与程序化工具调用（Programmatic Tool Calling）",
+      "title": "可选官方实验：工具使用（Tool Use）与程序化工具调用（Programmatic Tool Calling）",
       "requires": ["Anthropic API 密钥", "anthropic SDK", "Python 3.10+", "Claude 专用的 tool_use 支持"],
       "command": "cd sources/courses/tool_use && open 01_tool_use_overview.ipynb\ncd sources/cwc-workshops/building-blocks && python 02_programmatic_tools.py",
       "boundary": "原版的 Programmatic Tool Calling 功能使用 Claude 专用的 `allowed_callers` 和代码执行工具。MCP 服务器可以暴露工具，但本应用不运行任何 MCP 会话。不能声称 DeepSeek 能替代这些功能。本章的本地 Schema 校验器是可移植的教学模拟，不是 Anthropic 的工具调用运行。",
@@ -374,7 +374,7 @@
     "title": "阶段复盘 · 03",
     "reflectionPrompts": [
       "对于日历助手，你会最先移除哪一项权限？",
-      "面对工具风险时，什么情况下人工审批门是合适的应对方式？"
+      "面对工具风险时，什么情况下人工审批机制是合适的应对方式？"
     ],
     "knowledgeCheck": [
       {

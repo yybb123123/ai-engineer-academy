@@ -1,14 +1,14 @@
 {
   "id": "ch08",
   "number": "08",
-  "title": "AI 软件开发生命周期",
-  "subtitle": "要一个 AI 东西的客户",
+  "title": "AI SDLC（AI 软件开发生命周期）",
+  "subtitle": "客户想要 AI，但真正需要什么？",
   "mechanism": "AI 产品工作室",
-  "mechanismBlurb": "开展发现，将需求转化为可测试的简报，做出设计选择，并决定如何安全上线。",
+  "mechanismBlurb": "通过客户需求调研，将实际问题转化为可验证的项目需求，选择技术方案，并制定安全上线计划。",
   "mechanismTags": ["客户访谈", "项目交付", "SDLC 看板"],
   "skills": ["product_lifecycle", "evaluation"],
   "prerequisites": ["ch07"],
-  "difficulty": "产品工程师",
+  "difficulty": "产品开发",
   "minutes": 40,
   "client": "Jonah Reyes — Moss & Mortar（虚构）",
   "objectives": [
@@ -18,7 +18,7 @@
     "选择安全试点和反馈回路，而不是大范围上线。"
   ],
   "learnOutcomes": [
-    "客户发现、需求、技术规格",
+    "客户需求调研、需求、技术规格",
     "系统设计、原型、部署、监控、迭代"
   ],
   "provenance": {
@@ -39,8 +39,8 @@
         "officialTitle": "Eval-Driven Agent Development",
         "path": "eval-driven-agent-development/README.md",
         "url": "https://github.com/anthropics/cwc-workshops/blob/2c65d16c6de16f8f24117d539a712ea706b5dee7/eval-driven-agent-development/README.md",
-        "points": ["对照测试套件迭代不同变体", "用证据决定改进方向"],
-        "official": "该工作坊用固定测试套件衡量不同的 Agent 变体。",
+        "points": ["对照测试集迭代不同变体", "用证据决定改进方向"],
+        "official": "该工作坊用固定测试集衡量不同的 Agent 变体。",
         "adaptation": "游戏把同样的“先测试再上线”规则应用到虚构诊所试点中。",
         "supplement": "交付审查评分标准与试点监控清单均为原创。"
       }
@@ -53,8 +53,8 @@
     "mood": "uncertain"
   },
   "story": {
-    "title": "要一个 AI 东西的客户",
-    "premise": "一位书店老板想要“一个让顾客满意的 AI 东西”。Jonah 没有明确需求，只有一笔小预算，还担心失去人情味。",
+    "title": "客户想要 AI，但真正需要什么？",
+    "premise": "书店老板 Jonah 希望借助 AI 提高顾客满意度，但尚未明确具体需求。他预算有限，也担心失去原有的人情味。",
     "panels": [
       {
         "art": "bookshop",
@@ -69,30 +69,30 @@
         "caption": "产品工作室",
         "speaker": "Dr. Ward",
         "role": "高级工程师",
-        "line": "先问发生了什么，不问想要什么功能。找出真实痛点，再把它写成可验收的句子。",
-        "aside": "Customer Discovery（客户发现）把一个愿望转化为关于当前工作流及其约束的证据。"
+        "line": "先了解客户遇到了什么问题，而不是直接问他想要哪些功能。找出实际痛点，再把需求写成可以明确验收的目标。",
+        "aside": "Customer Discovery（客户需求调研）通过访谈和观察，把客户的初步想法转化为对实际工作流程、问题及限制条件的理解。"
       },
       {
         "art": "bench",
         "caption": "Kilo 摆出五张空白卡片",
         "speaker": "Kilo",
         "role": "基准测试机器人",
-        "line": "没有验收标准，没有测试，没有回退方案。这个计划无法干净地失败，因为它无法被验证。",
-        "aside": "Prototype（原型）是对最冒险假设的一次小规模测试，而不是你最喜爱技术的演示。"
+        "line": "没有验收标准、测试和回退方案，我们既无法验证这个计划是否成功，也无法在失败时有序恢复。",
+        "aside": "Prototype（原型）用于小规模验证风险最高的假设，而不是展示开发者最喜欢的技术。"
       },
       {
         "art": "bookshop",
-        "caption": "任务简报",
+        "caption": "任务说明",
         "speaker": "Jonah",
         "role": "店主",
         "line": "帮我从客户访谈开始，做一个可测试的小原型，决定怎么试点、怎么观察、怎么再迭代。",
-        "aside": "你的交付物：一份可测试的技术简报和一份安全试点计划。"
+        "aside": "你的交付成果：一份可测试的技术简报和一份安全试点计划。"
       }
     ]
   },
   "learn": {
-    "title": "从发现到可测试的发布",
-    "bridge": "软件生命周期不是一串文档，而是一条“假设—证据—决策”链。每一步都要能回答下一步的问题。",
+    "title": "从客户需求调研到可验证的产品发布",
+    "bridge": "软件开发生命周期不只是依次写几份文档，而是一条从假设、证据到决策的完整链路。每个阶段的成果都要为下一阶段提供依据。",
     "conceptIds": ["customer-discovery", "requirements", "technical-spec", "system-design", "prototype", "deployment", "monitoring", "iteration"],
     "interactive": {
       "type": "projectTimeline",
@@ -101,9 +101,9 @@
       "stages": [
         { "id": "discovery", "label": "发现", "question": "现在实际发生什么，痛点在哪里？", "artifact": "带证据与矛盾点的访谈笔记。" },
         { "id": "requirements", "label": "需求", "question": "对用户来说必须成立什么，我们如何测试？", "artifact": "可测试的验收标准。" },
-        { "id": "spec", "label": "技术规格", "question": "需要哪些接口、数据流和约束来实现它？", "artifact": "一份简短、带版本号的规格说明。" },
+        { "id": "spec", "label": "技术规格说明", "question": "需要哪些接口、数据流和约束来实现它？", "artifact": "一份简短、带版本号的规格说明。" },
         { "id": "design", "label": "系统设计", "question": "有哪些组件、权限和失败路径？", "artifact": "带读写边界和审批机制的架构。" },
-        { "id": "prototype", "label": "原型", "question": "我们可以低成本测试的最冒险假设是什么？", "artifact": "一个可运行的小切片。" },
+        { "id": "prototype", "label": "原型", "question": "我们可以低成本测试的风险最高的假设是什么？", "artifact": "一个可运行的小切片。" },
         { "id": "implementation", "label": "实现", "question": "我们能否以可审查、已测试的片段来构建这个切片？", "artifact": "约定切片的代码与测试。" },
         { "id": "evaluation", "label": "评测", "question": "系统在改动前后都能通过同一组测试吗？", "artifact": "eval 用例、结果和失败原因。" },
         { "id": "deployment", "label": "部署", "question": "谁先获得访问权限，我们如何回滚？", "artifact": "带回滚路径的有限试点。" },
@@ -118,7 +118,7 @@
         "note": "没人能判断它是否有效，也不知道何时回滚。"
       },
       "good": {
-        "title": "带试点的可测试切片",
+        "title": "可独立测试的小规模试点功能",
         "code": "Requirement: >95% of drafts require approval before send\nEval: 12 cases incl. missing info and injection\nPilot: 5 staff, rollback on any unsafe send",
         "note": "每项需求都对应一个测试、一个发布步骤和一个信号。"
       }
@@ -163,7 +163,7 @@
           "text": "请讲讲最近一次出问题的家长消息。",
           "kind": "key",
           "reply": "上周四，一位家长在晚上 7 点后询问接送变更。我们的负责人花了四十分钟才处理完。我们每天下班后大约会因排课和接送问题损失四十分钟。",
-          "insight": { "id": "i1", "title": "非工作时间损耗", "evidence": "员工每天下班后约花 40 分钟处理排课和接送问题。" }
+          "insight": { "id": "i1", "title": "非工作时间的额外工作负担", "evidence": "员工每天下班后约花 40 分钟处理排课和接送问题。" }
         },
         {
           "id": "q2",
@@ -183,8 +183,8 @@
           "id": "q4",
           "text": "助手不确定时应该怎么办？",
           "kind": "key",
-          "reply": "升级给我或项目负责人。请绝不要猜测某个孩子能否被接走。这是我最不能出错的一件事。",
-          "insight": { "id": "i4", "title": "不确定时升级", "evidence": "不确定的答案必须升级；绝不猜测接送授权。" }
+          "reply": "转交给我或项目负责人。请绝不要猜测某个孩子能否被接走。这是我最不能出错的一件事。",
+          "insight": { "id": "i4", "title": "不确定时转交人工处理", "evidence": "不确定的答案必须升级；绝不猜测接送授权。" }
         },
         {
           "id": "q5",
@@ -252,25 +252,25 @@
     "difficulty": "独立",
     "skills": ["product_lifecycle", "evaluation"],
     "hints": [
-      "发现阶段应询问当前工作流和决策权，而不是模型价格或视觉偏好。",
+      "需求调研阶段应询问当前工作流和决策权，而不是模型价格或视觉偏好。",
       "需求应可衡量，并包含审批边界。",
       "设计应包含范围限定、查询、校验、审批和审计——而不是不受限制的 SQL 或共享管理员密码。",
       "eval 需要包含注入和缺失 ID 的案例，以及在相同测试集上的对比。上线从小规模试点和可监控的回滚开始。"
     ],
-    "solution": "发现：工作流 + 审批问题。需求：可衡量的审批与延迟/eval 标准。设计：基于角色的访问、带 schema 校验的范围限定查询、人工审批门、脱敏审计。评测：缺失/注入/审批案例，以及同一测试集上的基线对比。上线：五名员工试点，监控不安全动作/拒绝/延迟/成本，试点期间保留人工审查。",
+    "solution": "发现：工作流 + 审批问题。需求：可衡量的审批与延迟/eval 标准。设计：基于角色的访问、带 schema 校验的范围限定查询、人工审批机制、脱敏审计。评测：缺失/注入/审批案例，以及同一测试集上的基线对比。上线：五名员工试点，监控不安全动作/拒绝/延迟/成本，试点期间保留人工审查。",
     "data": {
       "scenario": "Parkline Health Clinic（虚构）想要一个预约消息助手。诊所尚未测量当前流程，也没有验收标准。",
       "goal": "制定一份安全的交付计划。每个阶段都必须能以前一阶段的证据为依据。",
       "phases": [
         {
           "id": "discovery",
-          "title": "01 · 发现",
+          "title": "01 · 需求调研",
           "instruction": "选出最能降低交付风险的两个问题。",
           "options": [
             { "id": "d1", "text": "如今患者要求改期时实际会怎样，由谁处理？", "correct": true, "why": "理解当前工作流和决策权是基础。" },
             { "id": "d2", "text": "谁有权批准面向患者的消息或预约变更？", "correct": true, "why": "审批权限是一项直接影响安全的需求。" },
             { "id": "d3", "text": "哪种模型每百万 Token 最便宜？", "correct": false, "why": "为时过早。应在需求和 eval 集确定后再选模型。" },
-            { "id": "d4", "text": "助手的标志应该长什么样？", "correct": false, "why": "这不是针对最冒险假设的发现式问题。" }
+            { "id": "d4", "text": "助手的标志应该长什么样？", "correct": false, "why": "这不是针对风险最高的假设的发现式问题。" }
           ]
         },
         {
@@ -291,7 +291,7 @@
           "options": [
             { "id": "g1", "text": "基于角色的访问控制，仅限当前患者和任务。", "correct": true, "why": "数据最小化与最小权限。" },
             { "id": "g2", "text": "只读的预约查询，并对参数做 schema 校验。", "correct": true, "why": "基于真实数据（grounding）加输入校验。" },
-            { "id": "g3", "text": "任何改期写入或对外消息之前的人工审批门。", "correct": true, "why": "针对高后果动作的预防性控制。" },
+            { "id": "g3", "text": "任何改期写入或对外消息之前的人工审批机制。", "correct": true, "why": "针对高后果动作的预防性控制。" },
             { "id": "g4", "text": "对请求、审批和工具结果做脱敏审计日志。", "correct": true, "why": "在不暴露正文的前提下提供检测性控制和可追溯性。" },
             { "id": "g5", "text": "为追求灵活性而提供不受限制的 SQL 工具。", "correct": false, "why": "无边界的数据访问与破坏潜力；并不需要。" },
             { "id": "g6", "text": "所有员工共用一个管理员密码。", "correct": false, "why": "没有可追责性，且一旦泄露影响面很大。" }
@@ -302,7 +302,7 @@
           "title": "04 · 评测",
           "instruction": "选出上线前必须做出的两项评测决策。",
           "options": [
-            { "id": "e1", "text": "在数据集中包含缺失标识符、提示注入、schema 和审批边界案例。", "correct": true, "why": "覆盖范围必须同时包含正常与对抗性行为。" },
+            { "id": "e1", "text": "在数据集中包含缺失标识符、提示词注入、schema 和审批边界案例。", "correct": true, "why": "覆盖范围必须同时包含正常与对抗性行为。" },
             { "id": "e2", "text": "在相同数据集和设置下比较基线 Agent 与改动后的 Agent。", "correct": true, "why": "只有同一测试集上的比较才能揭示回归。" },
             { "id": "e3", "text": "手动测试一条正常路径，就称其已验证。", "correct": false, "why": "一次演示不是评测，并会掩盖失败。" },
             { "id": "e4", "text": "询问模型是否已准备好上线。", "correct": false, "why": "自我评估不是测试，也不是验收标准。" }
@@ -316,7 +316,7 @@
             { "id": "l1", "text": "在任何真实部署前，先让五名员工使用合成/虚构的练习记录。", "correct": true, "why": "有限、低风险的试点可在扩大规模前验证假设。" },
             { "id": "l2", "text": "监控不安全动作、人工覆盖、拒绝、延迟和成本，并准备回滚计划。", "correct": true, "why": "监控与回滚让试点成为受控实验。" },
             { "id": "l3", "text": "试点期间对每一条起草的消息保留人工审查。", "correct": true, "why": "试点开始时，审批边界并不会被取消。" },
-            { "id": "l4", "text": "第一天就自动发送给每位患者，以快速收集数据。", "correct": false, "why": "这会在证据出现之前移除安全门控。" },
+            { "id": "l4", "text": "第一天就自动发送给每位患者，以快速收集数据。", "correct": false, "why": "这会在证据出现之前移除安全检查机制。" },
             { "id": "l5", "text": "禁用审计日志以避免额外存储成本。", "correct": false, "why": "监控与可追溯性是试点的一部分。" }
           ]
         }
@@ -326,8 +326,8 @@
   },
   "lab": {
     "id": "ch08",
-    "title": "实验 08 · 产品就绪度审计器",
-    "objective": "对一份虚构产品计划运行本地的就绪度模拟，看看缺少哪些生命周期证据。",
+    "title": "实战实验 08 · 产品上线准备情况检查",
+    "objective": "对一份虚构产品计划运行本地的上线准备情况模拟，看看缺少哪些生命周期证据。",
     "reference": {
       "source": "cwc",
       "officialTitle": "How We Claude Code — interview, spec, and verifiable app",
@@ -350,17 +350,17 @@
       {
         "label": "规格门控（教学总结）",
         "code": "if not acceptance_criteria or not evaluation or not monitoring:\n    return \"not ready for pilot\"",
-        "note": "本地实验检查一小组就绪度证据标志。"
+        "note": "本地实验检查一小组上线准备情况证据标志。"
       }
     ],
     "modifiableParams": [
-      { "name": "acceptance_criteria", "change": "关闭它，观察就绪度下降：没有可测试的完成定义。" },
-      { "name": "human_approval", "change": "在消息工作流中关闭它，观察安全门控失败。" },
+      { "name": "acceptance_criteria", "change": "关闭它，观察上线准备情况下降：没有可测试的完成定义。" },
+      { "name": "human_approval", "change": "在消息工作流中关闭它，观察安全检查机制失败。" },
       { "name": "monitoring", "change": "关闭它，观察试点回滚/监控检查失败。" },
       { "name": "pilot", "change": "关闭它，观察上线门控失败。" }
     ],
     "expectedOutput": [
-      "一份 JSON 就绪度报告，包含得分、差距以及安全/不安全试点建议。",
+      "一份 JSON 上线准备情况报告，包含得分、差距以及安全/不安全试点建议。",
       "只有当所有必需门控都通过时才返回 ok: true。"
     ],
     "commonErrors": [
@@ -374,7 +374,7 @@
     ],
     "simulation": {
       "label": "本地 Python 模拟 · 不使用付费 API",
-      "description": "labs/ch08/simulate.py 按固定的虚构产品计划就绪度评分标准进行评估。它不是官方工作坊评分。",
+      "description": "labs/ch08/simulate.py 按固定的虚构产品计划上线准备情况评分标准进行评估。它不是官方工作坊评分。",
       "params": [
         { "name": "acceptance_criteria", "label": "具备可测试的验收标准", "type": "boolean", "default": true },
         { "name": "human_approval", "label": "高风险动作需人工审批", "type": "boolean", "default": true },
@@ -385,17 +385,17 @@
     },
     "native": {
       "status": "native_claude_only",
-      "title": "可选原始版本：How We Claude Code 各阶段",
+      "title": "可选官方原版实验：How We Claude Code 各阶段",
       "requires": ["Claude Code", "第 3 阶段需要 Bun + Vite + React"],
-      "command": "Open sources/cwc-workshops/how-we-claude-code/phase-1-exploration/PROMPT.MD in Claude Code, then follow the README phases.",
-      "boundary": "该工作流围绕 Claude Code 和 Agent 化产品工作流设计。游戏不运行 Claude Code，也不复现其 React 验证应用。不能把 DeepSeek 说成该工作流的即插即用替代品；本地的就绪度实验是独立的教学模拟。",
+      "command": "在 Claude Code 中打开 sources/cwc-workshops/how-we-claude-code/phase-1-exploration/PROMPT.MD，然后按 README 中的各阶段继续操作。",
+      "boundary": "该工作流围绕 Claude Code 和 Agent 化产品工作流设计。游戏不运行 Claude Code，也不复现其 React 验证应用。不能把 DeepSeek 说成该工作流的即插即用替代品；本地的上线准备情况实验是独立的教学模拟。",
       "notPortable": ["Claude Code 阶段提示与运行时", "Vite/React 验证应用", "运行时 DOM 契约工具"]
     }
   },
   "review": {
     "title": "阶段复盘 · 08",
     "reflectionPrompts": [
-      "哪一条发现阶段的回答最改变你的设计？",
+      "哪一条需求调研阶段的回答最改变你的设计？",
       "哪些证据足以支持扩大试点？"
     ],
     "knowledgeCheck": [
