@@ -1,0 +1,18 @@
+[
+  {
+    "check": "API、同步、PWA",
+    "result": "pass"
+  },
+  {
+    "check": "六种宽度",
+    "result": "pass"
+  },
+  {
+    "check": "iPad (gen 7)",
+    "result": "pass"
+  },
+  {
+    "check": "iPhone 13",
+    "result": "pass"
+  }
+]

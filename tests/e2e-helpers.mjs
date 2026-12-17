@@ -17,8 +17,15 @@ export function pause(page, ms = 40) {
   return page.waitForTimeout(ms);
 }
 
+export const touchPages = new WeakSet();
+
+async function activate(page, locator) {
+  if (touchPages.has(page)) await locator.tap();
+  else await locator.click();
+}
+
 export async function click(page, selector) {
-  await page.locator(selector).first().click();
+  await activate(page, page.locator(selector).first());
   await pause(page, 35);
 }
 
@@ -73,7 +80,7 @@ export async function waitStage(page, stage) {
 export async function nextStage(page, next) {
   const button = page.locator('[data-testid="stage-next"]');
   await button.waitFor({ state: 'visible' });
-  await button.click();
+  await activate(page, button);
   if (next) await waitStage(page, next);
   await pause(page);
 }

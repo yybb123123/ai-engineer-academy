@@ -17,6 +17,15 @@ const tutorResponses = [];
 const startedAt = Date.now();
 let server = null;
 let browser = null;
+const singleProcess = process.env.PLAYWRIGHT_SINGLE_PROCESS === '1';
+
+async function openContext(options) {
+  if (singleProcess) {
+    await browser?.close();
+    browser = await chromium.launch({ args: ['--single-process', '--no-zygote', '--disable-gpu'] });
+  }
+  return browser.newContext(options);
+}
 let BASE = process.env.BASE_URL || 'http://127.0.0.1:4399';
 
 async function waitForHealth(url, maxMs = 12000) {
@@ -88,7 +97,7 @@ function track(page, label) {
 }
 
 async function newContext(viewport = { width: 1280, height: 720 }, progress = null) {
-  const context = await browser.newContext({ viewport, acceptDownloads: true });
+  const context = await openContext({ viewport, acceptDownloads: true });
   if (progress) {
     await context.addInitScript(([key, value]) => {
       localStorage.setItem(key, value);
@@ -175,7 +184,7 @@ async function allArtifacts(page) {
 }
 
 async function testFirstRun() {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, acceptDownloads: true });
+  const context = await openContext({ viewport: { width: 1280, height: 720 }, acceptDownloads: true });
   const page = await context.newPage();
   track(page, 'first-run');
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
@@ -421,7 +430,7 @@ async function testSettingsModeSwitchAndReset() {
 async function testFontSizeControl() {
   // Seed once through localStorage rather than addInitScript: addInitScript would
   // overwrite the saved font scale again on reload and hide persistence bugs.
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const context = await openContext({ viewport: { width: 1280, height: 720 } });
   const page = await context.newPage();
   track(page, 'font-size');
   await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
@@ -487,7 +496,7 @@ async function testFontSizeControl() {
 
 async function main() {
   await ensureServer();
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  if (!singleProcess) browser = await chromium.launch({ channel: 'chrome', headless: true });
   const status = await (await fetch(`${BASE}/api/status`)).json();
   await runTest('first run: onboarding → ch00 six stages → reload → ch01', testFirstRun);
   await runTest('hints, solution, local tutor, and secure API boundary', testHintsTutorAndApiBoundary);
@@ -518,7 +527,7 @@ async function main() {
     result: failures.length === 0 && noExternal && !consoleErrors.length && !paidTutorCall.length ? 'pass' : 'fail',
     generatedAt: new Date().toISOString(),
     baseUrl: BASE,
-    browser: 'Chrome via Playwright',
+    browser: singleProcess ? 'Chrome Headless Shell via Playwright' : 'Chrome via Playwright',
     viewports: ['1280x720', '1440x900', '1920x1080'],
     serverModes: status.modes,
     durationMs: Date.now() - startedAt,

@@ -9,22 +9,40 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
+import { createProgressHandler } from './progress-sync.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PUBLIC_DIR = join(ROOT, 'public');
 const CURRICULUM_DIR = join(ROOT, 'curriculum');
 const LABS_DIR = join(ROOT, 'labs');
 const HOST = '127.0.0.1';
-const PORT = Number(process.env.PORT || 4320);
 const VERSION = '1.0.0';
 
 await loadDotEnv(join(ROOT, '.env'));
+const PORT = Number(process.env.PORT || 4320);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) throw new Error('PORT 必须是有效端口。');
+const loopbackOrigins = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
+const allowedOrigins = new Set(loopbackOrigins);
+for (const origin of (process.env.ALLOWED_ORIGINS || '').split(',').map((entry) => entry.trim()).filter(Boolean)) {
+  const url = parseOrigin(origin);
+  if (url?.origin !== origin || url.protocol !== 'https:' ||
+      !/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/.test(url.hostname)) {
+    throw new Error('ALLOWED_ORIGINS 只接受逗号分隔的精确 HTTPS 源。');
+  }
+  allowedOrigins.add(origin);
+}
+const secrets = [process.env.DEEPSEEK_API_KEY, process.env.ANTHROPIC_API_KEY].filter(Boolean);
+const handleProgress = createProgressHandler({
+  directory: process.env.PROGRESS_DIRECTORY || join(ROOT, 'data', 'progress'),
+  originAllowed, readBody, json, secrets
+});
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml; charset=utf-8',
   '.png': 'image/png',
@@ -105,10 +123,14 @@ async function readBody(req, limit) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
+function parseOrigin(value) {
+  try { return new URL(value); } catch { return null; }
+}
+
 function originAllowed(req) {
   const origin = req.headers.origin;
-  if (!origin) return true;
-  return origin === `http://127.0.0.1:${PORT}` || origin === `http://localhost:${PORT}`;
+  if (origin) return allowedOrigins.has(origin);
+  return req.method === 'GET' || loopbackOrigins.has(`http://${req.headers.host}`);
 }
 
 async function serveStatic(req, res, pathname) {
@@ -157,11 +179,9 @@ function socraticSystemPrompt() {
   ].join('\n');
 }
 
-function cleanForLog(value) {
-  return String(value || '')
-    .replace(/sk-[A-Za-z0-9_-]+/g, '[redacted]')
-    .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, 'Bearer [redacted]')
-    .slice(0, 500);
+function redactSecrets(text) {
+  for (const secret of secrets) text = text.replaceAll(secret, '[redacted]');
+  return text;
 }
 
 async function handleTutor(req, res) {
@@ -247,14 +267,14 @@ ${message}`
       ok: true,
       source: 'deepseek',
       model,
-      text: answer.trim().slice(0, 4000),
+      text: redactSecrets(answer).trim().slice(0, 4000),
       usage: payload.usage || null
     });
   } catch (error) {
     if (error?.name === 'AbortError') {
       return json(res, 504, { ok: false, error: 'deepseek_timeout' });
     }
-    console.error(`DeepSeek 请求错误：${cleanForLog(error?.message)}`);
+    console.error('DeepSeek 网络请求失败。');
     return json(res, 502, { ok: false, error: 'deepseek_network_error' });
   } finally {
     clearTimeout(timer);
@@ -382,6 +402,7 @@ async function route(req, res) {
   }
   if (req.method === 'POST' && pathname === '/api/tutor') return handleTutor(req, res);
   if (req.method === 'POST' && pathname === '/api/lab/run') return handleLabRun(req, res);
+  if (pathname === '/api/progress' || pathname === '/api/progress/session') return handleProgress(req, res, pathname);
   if (pathname.startsWith('/api/')) return json(res, 404, { ok: false, error: 'not_found' });
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return json(res, 405, { ok: false, error: 'method_not_allowed' });
@@ -394,7 +415,7 @@ async function route(req, res) {
 
 const server = createServer((req, res) => {
   route(req, res).catch((error) => {
-    console.error(`请求错误：${cleanForLog(error?.message)}`);
+    console.error(`请求错误：${error?.name === 'AbortError' ? 'timeout' : 'internal'}`);
     if (!res.headersSent) json(res, 500, { ok: false, error: 'server_error' });
     else res.end();
   });

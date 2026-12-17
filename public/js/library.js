@@ -1,3 +1,4 @@
+import { bindProgressSync } from './sync.js';
 import { escapeHtml, qsa, downloadText, openModal } from './dom.js';
 import { portrait, icon } from './art.js';
 import {
@@ -311,11 +312,29 @@ export function renderSettingsView(view, ctx) {
       <section class="settings-card">
         <div class="section-kicker">档案</div>
         <dl class="profile-list"><div><dt>姓名</dt><dd>${escapeHtml(missingProfile)}</dd></div><div><dt>编程经验</dt><dd>${escapeHtml(EXPERIENCE_LABELS[progress.learner.codingExperience] || progress.learner.codingExperience || '未设置')}</dd></div><div><dt>目标</dt><dd>${escapeHtml(progress.learner.goal || '未设置')}</dd></div></dl>
-        <p class="microcopy">档案数据保存在本地，绝不会发送给导师或任何 API。</p>
+        <p class="microcopy">档案保存在当前浏览器。启用进度同步后，档案随进度保存到你的 Mac。</p>
       </section>
       <section class="settings-card settings-skills">
         <div class="section-kicker">技能掌握地图</div>
         <div class="settings-skill-list">${skillRows}</div>
+      </section>
+      <section class="settings-card">
+        <div class="section-kicker">设备间进度同步</div>
+        <p>在 Mac 终端运行 <code>node scripts/pair-device.mjs</code> 获取配对码。在每台设备配对一次，换设备前后点“同步进度”。</p>
+        <form data-pair-form class="action-row">
+          <label class="field"><span>Mac 配对码</span><input name="code" type="password" required minlength="64" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button class="btn btn-dark" type="submit">配对</button>
+        </form>
+        <div class="action-row">
+          <button class="btn btn-primary" type="button" data-sync-now>同步进度</button>
+          <button class="btn btn-quiet" type="button" data-sync-export>下载 Mac 进度</button>
+          <button class="btn btn-quiet" type="button" data-sync-unpair>解除配对</button>
+        </div>
+        <div class="callout-warn compact" data-sync-confirm hidden>
+          此浏览器和 Mac 都有进度。下载两个版本留存，或读取 Mac 版本并备份此浏览器进度。
+          <button class="btn btn-quiet" type="button" data-sync-pull>备份本地并读取 Mac 版本</button>
+        </div>
+        <p role="status" data-sync-status></p>
       </section>
       <section class="settings-card">
         <div class="section-kicker">本地数据</div>
@@ -323,6 +342,11 @@ export function renderSettingsView(view, ctx) {
         <div class="action-row">
           <button class="btn btn-dark" type="button" data-download-progress data-testid="download-progress">下载进度 JSON</button>
           <button class="btn btn-danger" type="button" data-reset-progress data-testid="reset-progress">重置本地学习进度</button>
+        </div>
+        <label class="field"><span>导入进度 JSON（先备份当前进度）</span><input type="file" data-import-progress accept=".json,application/json"></label>
+        <div class="action-row" data-local-backups hidden>
+          <label class="field"><span>此浏览器的进度备份</span><select data-backup-select></select></label>
+          <button class="btn btn-quiet" type="button" data-export-backup>下载选中备份</button>
         </div>
         <p class="microcopy">重置不可撤销，且会要求确认。进度中不存储任何 API 密钥。</p>
       </section>
@@ -337,6 +361,7 @@ export function renderSettingsView(view, ctx) {
       </section>
     </div>
   </div>`;
+  bindProgressSync(view, ctx);
   view.querySelectorAll('[data-mode]').forEach((button) => button.addEventListener('click', () => {
     ctx.setMode(button.dataset.mode);
   }));

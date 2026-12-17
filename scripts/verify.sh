@@ -37,7 +37,7 @@ run_step() {
 }
 
 set -e
-run_step static bash -c 'for f in public/js/*.js server/server.mjs tests/e2e.test.mjs tests/e2e-helpers.mjs; do node --check "$f" || exit 1; done'
+run_step static bash -c 'for f in public/js/*.js public/sw.js server/*.mjs tests/e2e.test.mjs tests/e2e-helpers.mjs tests/mobile*.mjs scripts/pair-device.mjs; do node --check "$f" || exit 1; done'
 run_step tests npm test
 
 if [ "$MODE" = "--full" ]; then

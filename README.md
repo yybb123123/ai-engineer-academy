@@ -34,6 +34,37 @@ node --version
 
 这个脚本是可选的；课程内容和实验不依赖源仓库目录。源仓库只用于来源追溯和查看官方原始代码。
 
+## iPhone、iPad 和 Mac 私有访问
+
+Node 始终监听 Mac 的 `127.0.0.1`。默认端口为 4320，可通过项目根目录的 `.env` 或启动时的 `PORT` 环境变量更改。启动后使用终端打印的实际地址。切换端口前，请在旧地址导出已有进度。浏览器会按协议、主机和端口分别保存进度。
+
+1. 在 Mac、iPhone 和 iPad 上安装官方 Tailscale，登录同一 tailnet，并在管理设置中启用 MagicDNS 和 HTTPS 证书。Tailnet 的访问规则决定哪些用户和设备能访问游戏及导师。
+2. 在 Mac 启动项目，记下终端确认绑定的端口。运行 `tailscale serve status` 查看现有路由，再用 `tailscale serve --bg http://127.0.0.1:<项目实际端口>` 配置私有 HTTPS。若 443 已有其他服务，选一个空闲的 HTTPS 端口，例如传入 `--https=8443`。把命令中的占位符替换成实际端口。
+3. 将 Serve 输出的完整 HTTPS 源填入项目根目录 `.env` 的 `ALLOWED_ORIGINS`。可用逗号分隔多个精确来源。填入协议、域名及实际非默认端口，末尾不加斜线。保持 Funnel 关闭。
+4. 重启 Node 后执行 `bash scripts/tailscale-check.sh <项目实际端口>`。脚本检测本地健康状态、Tailscale 登录、私有 Serve 路由、HTTPS 连通性和 API 来源，全部通过后才输出手机访问地址。
+5. 在连接同一 tailnet 的 iPhone 或 iPad 上，用 Safari 打开该地址。用 Safari 的“分享 → 添加到主屏幕”。首次联网打开后，下载好的公共课程及模拟导师可离线使用。Python 实验、DeepSeek 和同步需要连接 Mac。Safari 和主屏幕应用可分别配对。
+
+Tailscale 的 HTTPS 证书签发可能将节点域名记录到公开证书透明度日志。应用访问仍由 tailnet 访问规则控制。
+
+### 迁移和同步学习进度
+
+- 在 Mac 上执行 `node scripts/pair-device.mjs`，从终端取得配对码。分别在各设备的“设置”进行配对。配对创建有效期 30 天的 HttpOnly 会话。若配对码泄露，在 Mac 执行 `node scripts/pair-device.mjs --rotate`，使旧会话失效。
+- 用保存着进度的原浏览器打开原地址，配对后点“同步进度”，将现有 localStorage 档案写入 Mac。然后在新设备上打开私有 HTTPS 地址，配对并同步。也可先导出进度 JSON，再在新地址导入。导入前会保存当前浏览器快照。
+- 换设备前后手动同步。只有一侧发生修改时会上传或读取。两侧都有修改时会保留两份进度并提示冲突。可下载 Mac 和浏览器版本，或选“备份本地并读取 Mac 版本”。浏览器备份可从设置下载。
+- Mac 在 `data/progress/revisions/` 保存连续编号的 JSON 版本。服务器先同步临时文件，再原子发布到新版本路径。并发或过期写入返回冲突。可将该目录纳入 Mac 私有备份，也可通过设置导入某个版本的 JSON。进度目录、配对码和 `.env` 都被 Git 忽略。
+
+### 登录后自动启动
+
+```bash
+cd ~/Projects/ai-engineer-academy
+bash scripts/launch-agent.sh install
+bash scripts/launch-agent.sh uninstall
+```
+
+安装前退出同端口的手动实例。需要自定义端口时将实际 `PORT` 写入项目根目录的 `.env`。LaunchAgent 在当前 Mac 用户登录后启动 Node，进程退出后尝试重新启动。卸载会停止服务并移除该 LaunchAgent。日志位于项目的 `data/logs/`，进度位于 `data/progress/`。
+
+移动端实测范围见 [移动端兼容性报告](./docs/MOBILE_COMPATIBILITY_REPORT.md)。
+
 ## 项目位置
 
 `~/Projects/ai-engineer-academy`
