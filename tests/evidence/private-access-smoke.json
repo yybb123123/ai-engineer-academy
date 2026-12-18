@@ -1,0 +1,27 @@
+{
+  "testedAt": "2026-12-18T18:29:21.302Z",
+  "transport": "tailscale-serve-private-https",
+  "funnel": false,
+  "browser": "Chromium, devices[iPhone 13]",
+  "title": "AI Engineer Academy — 从学徒到 AI 工程师",
+  "nav": [
+    "首页",
+    "技术卡牌",
+    "技术术语表",
+    "教材来源",
+    "学习成果",
+    "设置"
+  ],
+  "serviceWorker": "ready",
+  "manifest": {
+    "name": "AI Engineer Academy",
+    "display": "standalone"
+  },
+  "health": {
+    "ok": true,
+    "version": "1.0.0",
+    "mode": "simulation-ready"
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

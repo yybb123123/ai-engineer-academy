@@ -1,7 +1,7 @@
 {
   "result": "pass",
   "mode": "--full",
-  "generatedAt": "2026-12-17T21:02:15.653605+00:00",
+  "generatedAt": "2026-12-18T18:30:39.292235+00:00",
   "steps": [
     {
       "name": "static",
@@ -24,9 +24,9 @@
   ],
   "e2e": {
     "result": "pass",
-    "generatedAt": "2026-12-17T21:02:15.268Z",
+    "generatedAt": "2026-12-18T18:30:38.280Z",
     "baseUrl": "http://127.0.0.1:4399",
-    "browser": "Chrome Headless Shell via Playwright",
+    "browser": "Chrome via Playwright",
     "viewports": [
       "1280x720",
       "1440x900",
@@ -37,37 +37,37 @@
       "deepseek": false,
       "nativeClaude": false
     },
-    "durationMs": 60669,
+    "durationMs": 56977,
     "results": [
       {
         "name": "first run: onboarding \u2192 ch00 six stages \u2192 reload \u2192 ch01",
         "status": "pass",
-        "ms": 9156
+        "ms": 8434
       },
       {
         "name": "hints, solution, local tutor, and secure API boundary",
         "status": "pass",
-        "ms": 1608
+        "ms": 1391
       },
       {
         "name": "all ten chapters: every stage completes in a real browser",
         "status": "pass",
-        "ms": 39464
+        "ms": 38056
       },
       {
         "name": "library, glossary, sources, and 3 viewports",
         "status": "pass",
-        "ms": 5235
+        "ms": 3765
       },
       {
         "name": "settings mode switch, no-key boundary, progress export, and reset",
         "status": "pass",
-        "ms": 1615
+        "ms": 1327
       },
       {
         "name": "font settings: size and family apply, persist, reset, and survive 130% reflow",
         "status": "pass",
-        "ms": 2454
+        "ms": 1984
       },
       {
         "name": "no external network requests",
